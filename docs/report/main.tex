@@ -27,9 +27,8 @@ keeps only 0.03\% of all question pairs as candidates and reaches a Recall@10 of
 that moderators labelled. The main limit is the text: 71.3\% of labelled pairs have a title
 similarity below 0.2. On one laptop, 8 cores ran the pipeline on a quarter of the questions 3.47
 % source: results/error_analysis/README.md
-times as fast as one core.
-% source: results/e8_scaling/analysis/README.md
-% TODO(#43): add the data-size result to the abstract, if the test is run.
+times as fast as one core, and scaling the data tenfold from 10\% to 100\% on two laptops (8+8 cores) increased median runtime 6.09$\times$ (601.9\,s to 3,663.7\,s) with 10.03$\times$ shuffle output.
+% source: results/e8_scaling/analysis/README.md; results/e8_scaling/analysis/summary.csv
 \end{abstract}
 
 % Section 2: Introduction (WS1)
