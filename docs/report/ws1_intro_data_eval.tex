@@ -99,6 +99,10 @@ and random pairs.
 
 \paragraph{Parameters.} Settings and seeds are in \texttt{configs/} or command-line arguments. Spark
 event logs give run and stage times, shuffle volume, peak memory and slowest and median tasks (E8).
+E8 varies cores and machines on 25\% of the \texttt{python} subset, and data size on both laptops
+% source: src/scaling/commands.py (PLAN); results/e8_scaling/runs.csv, runs_data_scaling.csv
+with 8 cores each, with three runs per setting.
+% source: results/e8_scaling/runs.csv, runs_data_scaling.csv
 
 \paragraph{Hardware and software.} Development and tests run in Spark local mode on Super User on two
 lighter laptops. Full-scale runs use two laptops as a standalone Spark cluster with HDFS (replication 2)
@@ -171,8 +175,6 @@ the longest task alone is 19\% of the run. Shuffle write stays at 28.0~GB. With 
 laptops were 2.01 times as fast as the Intel laptop alone, but only 1.20 times as fast as with 4
 cores each.
 % source: results/e8_scaling/analysis/README.md, summary.csv
-The effect of data size (test C) has not been measured.
-% TODO(#43): add test C, or state that it was cut.
 }
 
 \newcommand{\wsoneContribution}{%

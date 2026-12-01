@@ -96,9 +96,22 @@ limit. If asked about 0.42: that is the usual approximate threshold, where the c
 - Ryzen laptop, local files: speedup 1.69, 2.92 and 3.47 on 2, 4 and 8 cores.
 - Efficiency falls from 84% to 43%; three stages take 88% to 92% of the run time.
 - Two laptops, 8 cores each: 960 s, against 1,932 s for the Intel laptop alone (both on HDFS).
-- From 4 to 8 cores per laptop is only 1.20 times faster; data-size scaling is not measured.
+- From 4 to 8 cores per laptop is only 1.20 times faster.
 
 Figure: results/e8_scaling/analysis/speedup_cores.png
 
 Notes: The Amdahl serial share of 0.16 is a rough summary of all overheads. Do not compare the Ryzen
 laptop's local-file time with the HDFS runs to judge the second machine.
+
+## Run time against data size
+
+- Both laptops, 8 cores each; 10% to 100% of the python subset, medians of three runs.
+- Time: 602, 1,073, 2,104 and 3,664 s at 10, 25, 50 and 100%.
+- Ten times the data: 6.09 times the time and 10.03 times the shuffle output.
+- Largest task memory grew from 269 to 965 MB.
+- Only the 100% runs used Spark speculation, after both laptops were restarted.
+
+Figure: results/e8_scaling/analysis/data_size.png
+
+Notes: One earlier 100% attempt stalled and we do not know why. Two finished runs were replaced; had the
+replaced 100% run been kept in place of its replacement, the median would be 71.2 minutes, not 61.1.
