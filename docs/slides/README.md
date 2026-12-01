@@ -1,45 +1,65 @@
-# DupHunter Presentation Deck & 15-Minute Rehearsal Guide (Issue #23)
+# DupHunter Presentation Deck, Rehearsal Guide and Video Plan (Issue #23)
 
-This directory contains the master slide deck, individual workstream packs, and rehearsal instructions for the 15-minute final project presentation of **DupHunter**, fulfilling all requirements of Section 8 of the Course Project Guidelines.
+This directory holds the master slide deck, the four workstream packs and the rehearsal instructions for the
+final presentation of **DupHunter**. The guideline asks for 15 to 20 minutes; a teammate reported in #23 that the
+presentation is now a **pre-recorded video in which all four members speak**, with slides and video uploaded to the
+D2L Dropbox by December 4. Check the announcement on D2L before recording. The deck has 18 slides (title and 17)
+and is timed at 16:55.
 
 ---
 
 ## 1. Guideline Section 8 Mapping Matrix
 
-All 12 required content items from Section 8 map to a specific slide and assigned presenter:
+All 12 required content items of Section 8 of the Course Project Guidelines map to slides and a presenter:
 
-| # | Section 8 Guideline Item | Slide | Slide Title | Presenter | Allocated Time |
-|---|---|---|---|---|---|
-| 1 | Problem Formulation & Context | 1, 2 | Title & Quadratic Duplicate Problem | Satyam Bhanot (WS1) | 0:00 – 0:50 |
-| 2 | Big Data Characteristics (5 Vs) | 2, 3 | Big Data 5 Vs & Streaming ETL | Satyam Bhanot (WS1) | 0:50 – 1:40 |
-| 3 | Dataset & Preprocessing Pipeline | 3 | Exploratory Analysis & Answer Key | Satyam Bhanot (WS1) | 1:40 – 2:30 |
-| 4 | Evaluation Metrics & Answer Key | 4 | Evaluation Methodology & Metrics | Satyam Bhanot (WS1) | 2:30 – 3:30 |
-| 5 | Distributed Pipeline Architecture | 5 | Distributed Similarity Pipeline | Iesrat Jahan (WS2) | 3:30 – 4:30 |
-| 6 | Algorithmic Design: Shingling (E1) | 6 | Shingling & Token Representation | Iesrat Jahan (WS2) | 4:30 – 5:30 |
-| 7 | Algorithmic Design: MinHash (E2) | 7 | MinHash Signatures from Scratch | Iesrat Jahan (WS2) | 5:30 – 6:30 |
-| 8 | Algorithmic Design: LSH & S-Curves (E3) | 8 | LSH Banding & S-Curves | Iesrat Jahan (WS2) | 6:30 – 7:30 |
-| 9 | Big-Bucket Skew Mitigation (E7) | 9 | Big-Bucket Skew & Size Limits | Navjot Singh Shienh (WS3) | 7:30 – 8:30 |
-| 10 | Blocking Strategies (E6) & Re-ranking (E4) | 10, 11 | Tag Blocking & Exact Verification | Navjot Singh Shienh (WS3) | 8:30 – 10:30 |
-| 11 | Systems, Baselines (E5) & Scalability (E8) | 12, 13, 14 | Cluster Setup, Baselines & Scaling | Md Jubayer Khan (WS4) | 10:30 – 13:30 |
-| 12 | Challenges, Engineering Lessons & Q&A | 15, 16 | Technical Hurdles & Conclusions | Md Jubayer Khan (WS4) / All | 13:30 – 14:45 |
+| # | Guideline item | Slides | Presenter |
+|---|---|---|---|
+| 1 | Problem and motivation | 1 | Satyam Bhanot |
+| 2 | Dataset | 2, 3 | Satyam Bhanot |
+| 3 | Data preprocessing | 2, 3, 6 | Satyam Bhanot, Iesrat Jahan |
+| 4 | Methodology | 5, 6, 7, 8 | Iesrat Jahan |
+| 5 | Algorithms | 7, 8, 10, 11 | Iesrat Jahan, Navjot Singh Shienh |
+| 6 | System and implementation architecture | 5, 12 | Iesrat Jahan, Md Jubayer Khan |
+| 7 | Experimental design | 4, 13 | Satyam Bhanot, Md Jubayer Khan |
+| 8 | Results | 8, 9, 10, 11, 13, 14 | Iesrat Jahan, Navjot Singh Shienh, Md Jubayer Khan |
+| 9 | Analysis of results | 8, 9, 10, 11, 13, 14, 16 | all |
+| 10 | Challenges and limitations | 15 | Md Jubayer Khan |
+| 11 | Conclusions and future work | 16 | Satyam Bhanot |
+| 12 | Contributions of individual group members | 17 | all |
 
 ---
 
-## 2. Rehearsal Timetable (Total Target: 14:45 / Max: 15:00)
+## 2. Rehearsal Timetable (target 16:55; allowed 15:00 to 20:00)
 
-| Presenter | Workstream | Start Time | End Time | Target Duration |
+| Presenter | Slides | Start | End | Duration |
 |---|---|---|---|---|
-| **Satyam Bhanot** | WS1: Data Foundation & Evaluation | 0:00 | 3:30 | 3 min 30 sec |
-| **Iesrat Jahan** | WS2: Similarity Engine (Shingles, MinHash, LSH) | 3:30 | 7:30 | 4 min 00 sec |
-| **Navjot Singh Shienh** | WS3: Verification, Big Buckets & Blocking | 7:30 | 10:30 | 3 min 00 sec |
-| **Md Jubayer Khan** | WS4: Cluster Deployment, Baselines & Scale | 10:30 | 14:15 | 3 min 45 sec |
-| **All Team Members** | Q&A Readiness & Wrap-up | 14:15 | 14:45 | 30 sec buffer |
+| **Satyam Bhanot** | title, 1 to 4 | 0:00 | 3:50 | 3 min 50 s |
+| **Iesrat Jahan** | 5 to 8 | 3:50 | 7:40 | 3 min 50 s |
+| **Navjot Singh Shienh** | 9 to 11 | 7:40 | 10:55 | 3 min 15 s |
+| **Md Jubayer Khan** | 12 to 15 | 10:55 | 15:05 | 4 min 10 s |
+| **Satyam Bhanot** | 16 | 15:05 | 15:55 | 50 s |
+| **All four** | 17 | 15:55 | 16:55 | 15 s each |
 
-**Rehearsal Checkpoints:**
-- If Satyam exceeds 3:45, compress the dataset breakdown on Slide 3.
-- If Iesrat exceeds 7:45, move the modular hash equation details to Q&A defense.
-- If Navjot exceeds 11:00, combine Slides 10 and 11 into key quantitative outcomes.
-- If Jubayer exceeds 14:30, skip GC tuning details on Slide 15.
+The times are also in the comments of `deck.md`, and `tests/test_presentation.py` checks that they run without a
+gap and end between 15:00 and 20:00. Draft scripts for every slide are in `docs/presentation/speaker_scripts.md`;
+each person rewrites their own in their own words.
+
+**Rehearsal checkpoints** (the video must stay between 15:00 and 20:00):
+- If the total is under 15:30, add a sentence from the Q&A guide below to the slides that you present.
+- If it is over 19:00, cut details from slides 4, 6 and 14 first.
+- If Satyam exceeds 4:15 in the first part, shorten slide 4.
+- If Iesrat exceeds 4:15, move the hash equation on slide 7 to the Q&A guide.
+- If Navjot exceeds 3:45, combine slides 10 and 11 into their key numbers.
+- If Jubayer exceeds 4:40, shorten slide 13.
+
+## 2a. Recording the video
+
+1. Everyone gets the deck PDF (`docs/presentation/deck.pdf`) and their script by December 2.
+2. Each person records their slides separately, with voice over the slides (a screen recording of the PDF is enough),
+   and names the file `part_<name>.mp4`. Record in a quiet place and speak at a steady pace.
+3. One person joins the parts in order, then checks the total (15:00 to 20:00) and that all four members speak.
+4. Upload the slides and the video to the D2L Dropbox by December 4, and keep a copy of the confirmation. The video
+   is not committed to Git.
 
 ---
 
@@ -56,21 +76,23 @@ cited without `TODO` exists.
 | 4 | Metric definitions (Recall@K, MAP, NDCG, reduction ratio) | `src/evaluation/README.md` |
 | 6 | E1: 14 options; AUC 0.957 best; title words 35.2% at $J \ge 0.2$, 9.6 shingles | `results/e1_representation/options.csv`, `results/e1_representation/best_options_histograms.png` |
 | 7 | E2: spread 0.049 at $n=128$ (theory 0.044); 5.1 MB for 5,000 signatures | `results/e2_signature/accuracy.csv`, `results/e2_signature/cost.csv`, `results/e2_signature/accuracy.png` |
-| 8 | E3: trade-off of three $(b, r)$ settings; measured vs. predicted S-curves | `results/e3_lsh_real/tradeoff.csv`, `results/e3_lsh_real/s_curves.png` |
+| 8 | E3: trade-off of three $(b, r)$ settings on Super User and on 9,574 Stack Overflow questions; measured vs. predicted S-curves | `results/e3_lsh_real/tradeoff.csv`, `results/e3_lsh_real/s_curves.png`, `results/e3_lsh_stackoverflow/tradeoff.csv` |
 | 9 | E7 bucket profile and strategy comparison | `results/e7_buckets/bucket_profile.csv`, `results/e7_buckets/bucket_comparison.csv` |
 | 10 | E6 tag blocking | `results/e6_blocking/blocking_comparison.csv` |
 | 11 | E4: agreement and rank shift; Recall of the rankers | `results/e4_verification/ranking_comparison.csv`, `results/e4_verification/tfidf_comparison.csv` |
 | 12 | Node roles, core-run resources, software | `results/core_pipeline_summary.md` |
 | 13 | E5 exact search and shared sample | `results/e5_baselines/runs.csv`, `results/e5_baselines/shared_sample.csv` |
-| 14 | E8 cores and second machine. Data size: TODO (#43) | `results/e8_scaling/analysis/summary.csv`, `results/e8_scaling/analysis/README.md` |
-| 15 | Engineering lessons | `docs/e8_runbook.md`, `src/similarity/lsh.py` |
-| 16 | Full run on the python subset | `results/core_pipeline_summary.md`, `results/metrics.csv`, `results/error_analysis/README.md` |
+| 14 | E8 cores, second machine and data size (602, 1,073, 2,104, 3,664 s; 6.09 times; speculation only at 100%) | `results/e8_scaling/analysis/summary.csv`, `results/e8_scaling/analysis/README.md`, `results/e8_scaling/runs_data_scaling.csv`, `docs/e8_runbook.md` |
+| 15 | Stalled run, Java update; limitations (71.3% under 0.2) | `docs/e8_runbook.md`, `results/error_analysis/README.md` |
+| 16 | Full run on the python subset; scaling summary | `results/core_pipeline_summary.md`, `results/metrics.csv`, `results/e8_scaling/analysis/README.md` |
+| 17 | Contributions | report Section 10 (`docs/report/`) |
 
 ---
 
 ## 4. Q&A Technical Defense Guide
 
-Answers use only measured results; the open ones are marked.
+Answers use only measured results; the open ones are marked. The video has no live questions, so use these for
+extra detail or follow-up questions.
 
 ### Q1: Why $b=32, r=4$ and not $b=16, r=8$ or $b=64, r=2$?
 - **Defense:** Labelled duplicates share few words: with title words only 35.2% reach Jaccard 0.2 and 8.9% reach 0.4 (E1). At $r=8$ (threshold 0.707) Recall@10 is 1.7%; at $r=2$ (threshold 0.125) it is 29.8%, but 3.9 million candidate pairs for 9,583 questions (reduction ratio 0.915) do not scale. $b=32, r=4$ gives Recall@10 of 11.5% with a reduction ratio of 0.998 (E3, `results/e3_lsh_real/`).
@@ -87,6 +109,12 @@ Answers use only measured results; the open ones are marked.
 ### Q5: Why is Precision@K a "lower bound"?
 - **Defense:** The answer key holds only duplicates that moderators linked. A candidate that is not in the key may still be a true duplicate nobody linked, so the measured precision is at most the true precision.
 
+### Q6: Why did ten times the data take only 6.09 times as long?
+- **Defense:** We measured it (`results/e8_scaling/analysis/summary.csv`): 602, 1,073, 2,104 and 3,664 s at 10%, 25%, 50% and 100%, while the shuffle data grew 10.03 times. We did not separate the cause. The 100% median is not precise: the runs used Spark speculation after a restart, and counting a discarded run of 71.2 minutes instead of its replacement would give a median of 71.2 minutes.
+
+### Q7: What happened to the 100% run that never finished?
+- **Defense:** One run stayed on its last task for hours, so we stopped it. We do not know the cause. We restarted both laptops and repeated the 100% runs (`docs/e8_runbook.md`). The full python subset had also run to completion earlier on a different core split (`results/core_pipeline_summary.md`).
+
 ---
 
 ## 5. Artifact Files in this Directory
@@ -94,4 +122,5 @@ Answers use only measured results; the open ones are marked.
 - `deck.md`: master slide deck (Marp-style Markdown, source of the content).
 - `deck.tex`: the Beamer deck; build the PDF with `tectonic deck.tex` (needs the repository root as working directory for the figures: `cd` to it and run `tectonic docs/slides/deck.tex`).
 - `ws1_problem_data_eval.md`, `ws2_method_algorithms.md`, `ws3_verification_challenges.md`, `ws4_architecture_conclusions.md`: the slide packs, each written by its owner.
-- `docs/presentation/deck.pdf`: the compiled deck, committed after the results exist (not yet).
+- `docs/presentation/deck.pdf`: the compiled deck (build it with `tectonic docs/slides/deck.tex` and copy the PDF).
+- `docs/presentation/speaker_scripts.md`: draft script for every slide.

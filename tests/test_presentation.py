@@ -6,16 +6,52 @@ from pathlib import Path
 import pytest
 
 
+def _slides(content: str) -> list[str]:
+    """The slides of the Marp deck: the parts between ``---`` lines, without the front matter."""
+    parts = [s.strip() for s in content.split("\n---\n") if s.strip()]
+    return parts[1:] if parts and parts[0].startswith("---") else parts
+
+
 def test_deck_slide_count_at_most_18():
-    """Verify deck has at most 18 slides."""
+    """Verify deck has at most 18 slides (the title slide counts)."""
     deck_md = Path("docs/slides/deck.md")
     assert deck_md.exists(), "docs/slides/deck.md must exist"
 
-    content = deck_md.read_text(encoding="utf-8")
-    # Count slides split by '---'
-    slides = [s.strip() for s in content.split("---") if s.strip()]
+    slides = _slides(deck_md.read_text(encoding="utf-8"))
     assert len(slides) <= 18, f"Expected at most 18 slides, got {len(slides)}"
     assert len(slides) >= 12, f"Expected at least 12 slides, got {len(slides)}"
+
+
+def test_allocated_times_run_without_a_gap_and_last_15_to_20_minutes():
+    """The presentation is 15 to 20 minutes (guideline Section 8): the slide times add up."""
+    text = Path("docs/slides/deck.md").read_text(encoding="utf-8")
+    spans = re.findall(r"Allocated Time: (\d+):(\d{2}) - (\d+):(\d{2})", text)
+    assert spans, "no 'Allocated Time' comments in deck.md"
+    seconds = [(int(a) * 60 + int(b), int(c) * 60 + int(d)) for a, b, c, d in spans]
+    assert seconds[0][0] == 0, "the first slide starts at 0:00"
+    for (_, end), (start, _) in zip(seconds, seconds[1:], strict=False):
+        assert start == end, f"gap or overlap in the allocated times at {end // 60}:{end % 60:02d}"
+    total = seconds[-1][1]
+    assert 15 * 60 <= total <= 20 * 60, f"the deck is timed at {total // 60}:{total % 60:02d}"
+
+
+def test_every_member_presents_and_contributions_are_a_slide():
+    """All four members present, and one slide lists the contributions (guideline item 12)."""
+    text = Path("docs/slides/deck.md").read_text(encoding="utf-8")
+    for name in ("Satyam Bhanot", "Iesrat Jahan", "Navjot Singh Shienh", "Md Jubayer Khan"):
+        assert f"Presenter: {name}" in text, f"{name} presents no slide"
+    assert "Individual Contributions" in text
+    assert "Future Work" in text
+
+
+def test_speaker_scripts_cover_every_slide():
+    """A draft script exists for the title and each numbered slide."""
+    deck = Path("docs/slides/deck.md").read_text(encoding="utf-8")
+    scripts = Path("docs/presentation/speaker_scripts.md").read_text(encoding="utf-8")
+    numbered = re.findall(r"^## (\d+)\. ", deck, re.M)
+    assert numbered, "no numbered slides in deck.md"
+    for number in numbered:
+        assert f"## Slide {number}:" in scripts, f"no script for slide {number}"
 
 
 def test_all_12_guideline_section_8_items_mapped():

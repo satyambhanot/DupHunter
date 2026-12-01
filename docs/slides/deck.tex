@@ -6,6 +6,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{hyperref}
 \graphicspath{{./}{../../}}
 
 \title[DupHunter: Scalable Duplicate Detection]{DupHunter: Scalable Duplicate Question Detection at Scale}
@@ -16,8 +17,8 @@
   Navjot Singh Shienh (WS3) \and
   Md Jubayer Khan (WS4)
 }
-\institute[UCalgary]{ENSF 612: Big Data Analytics --- Final Presentation}
-\date{November 23, 2026}
+\institute[UCalgary]{ENSF 612: Engineering Large-Scale Data Analytics Systems --- Final Presentation}
+\date{December 2026}
 
 \begin{document}
 
@@ -108,13 +109,13 @@
       \[ \text{Raw Text (C1)} \xrightarrow{\text{Shingling}} \text{Shingles (C2)} \xrightarrow{\text{MinHash}} \text{Signatures (C3)} \xrightarrow{\text{LSH}} \text{Candidates (C4)} \]
     \item \textbf{Implementation Principles:}
       \begin{itemize}
-        \item 100\% custom implementation: no black-box MLlib clustering or Spark \texttt{MinHashLSH} shortcuts.
-        \item Native Spark SQL and RDD \texttt{mapPartitions} arithmetic; avoids Python row-by-row UDF serialization.
-        \item Memory-managed chunking (\texttt{--bands-per-pass}) to ensure execution on resource-constrained laptops.
+        \item All four stages are our own code; Spark \texttt{MinHashLSH} is used only as a baseline (E5).
+        \item Spark DataFrames read, group and write the data; our own Python code (NumPy) runs inside \texttt{mapPartitions} to build signatures and pairs.
+        \item \texttt{--bands-per-pass} can split the bands into passes to save memory (the full runs used one pass).
       \end{itemize}
   \end{itemize}
   \vfill
-  \footnotesize{\textit{Figure source: Pipeline contract interfaces (\texttt{docs/work\_plan.md})}}
+  \footnotesize{\textit{Figure source: Pipeline contract interfaces (\texttt{docs/CONTRACTS.md})}}
 \end{frame}
 
 \begin{frame}[shrink=20]{6. Shingling \& Text Preprocessing (Experiment E1)}
@@ -152,21 +153,21 @@
   \footnotesize{\textit{Figure source: Spread of the estimate against theory (\texttt{results/e2\_signature/accuracy.png})}}
 \end{frame}
 
-\begin{frame}[shrink=20]{8. LSH Banding \& S-Curves: Theory vs. Measurement (Experiment E3)}
+\begin{frame}[shrink=10]{8. LSH Banding \& S-Curves: Theory vs. Measurement (Experiment E3)}
   \begin{itemize}
-    \item \textbf{Banding Technique:} Divides $n=128$ hashes into $b$ bands of $r$ rows ($b \times r = 128$).
-    \item \textbf{Theoretical Detection Probability:} $P(\text{collision} \mid s) = 1 - (1 - s^r)^b$.
-    \item \textbf{Evaluated Settings (Real Super User Run on 9,583 questions):}
+    \item \textbf{Banding:} $n=128$ hashes in $b$ bands of $r$ rows; two questions are candidates with probability $1 - (1 - s^r)^b$.
+    \item \textbf{Super User, 9,583 questions:}
       \begin{itemize}
-        \item \texttt{high\_precision} ($b=16, r=8$): Threshold $t \approx 0.707$, 153 candidates, Recall@10 = 1.7\%, 6\,s.
-        \item \textbf{\texttt{balanced} ($b=32, r=4$):} Threshold $t \approx 0.420$, 73,889 candidates, 99.8\% reduction ratio, Recall@10 = 11.5\% (\textbf{Chosen Baseline}).
-        \item \texttt{high\_recall} ($b=64, r=2$): Threshold $t \approx 0.125$, 3.89M candidates, 91.5\% reduction ratio, Recall@10 = 29.8\% (sample benchmark).
+        \item $b=16, r=8$ ($t \approx 0.707$): 153 candidates, Recall@10 1.7\%.
+        \item \textbf{$b=32, r=4$ ($t \approx 0.420$): 73,889 candidates, 99.8\% reduction, Recall@10 11.5\% (chosen).}
+        \item $b=64, r=2$ ($t \approx 0.125$): 3.89M candidates, 91.5\% reduction, Recall@10 29.8\%.
       \end{itemize}
-    \item \textbf{Theory vs. Measurement:} S-curve measurements follow the predictions (mean difference 1 to 3 points per setting; up to 10 points in single bins).
+    \item \textbf{Theory vs. measurement:} mean difference 1 to 3 points per setting; up to 10 points in single bins.
+    \item \textbf{Stack Overflow, 9,574 questions:} Recall@10 18.9\%, 8.9\%, 1.2\% for $b=64$, 32, 16; $b=64$ keeps 11.4\% of all pairs, so we keep $b=32, r=4$.
   \end{itemize}
   \begin{center}\includegraphics[height=3.0cm]{results/e3_lsh_real/s_curves.png}\end{center}
   \vfill
-  \footnotesize{\textit{Figure source: S-curves: predicted vs. measured (\texttt{results/e3\_lsh\_real/s\_curves.png})}}
+  \footnotesize{\textit{Sources: \texttt{results/e3\_lsh\_real/}, \texttt{results/e3\_lsh\_stackoverflow/}}}
 \end{frame}
 
 % -----------------------------------------------------------------------------
@@ -241,7 +242,7 @@
       \begin{itemize}
         \item \textbf{Node A (Intel i7-13650HX):} HDFS NameNode and DataNode, Spark master and worker.
         \item \textbf{Node B (AMD Ryzen 7 5800H):} HDFS DataNode and Spark worker.
-        \item \textbf{Full core run:} 8 cores and 8 GB on A, 4 cores and 5 GB on B, 4 GB per executor.
+        \item \textbf{Full core run:} 8 cores and 8 GB on A, 4 cores and 5 GB on B, 4 GB per executor. The scaling runs used up to 8 cores on each laptop.
       \end{itemize}
     \item \textbf{Software:} Apache Spark 3.5.3 standalone, Hadoop 3.3.6 HDFS (two copies), Java 17.
     \item \textbf{Pipeline:} HDFS $\to$ shingles $\to$ MinHash $\to$ LSH $\to$ evaluation, each stage saved.
@@ -275,40 +276,49 @@
     \item \textbf{More cores} (25\%, one laptop, local files): speedup 1.69, 2.92, 3.47 on 2, 4, 8 cores; efficiency 84\%, 73\%, 43\%.
     \item \textbf{Limits:} three stages take 88--92\% of the time; median task 1.54 s $\to$ 2.44 s; longest task is 19\% of the 8-core run; Amdahl share 0.16 (rough).
     \item \textbf{Second machine} (HDFS): two laptops $\times$ 8 cores 960 s; Intel laptop alone 1,932 s; 4 to 8 cores per laptop only 1.20$\times$.
-    \item \textbf{Data size: [TODO: run time against 10\%, 25\%, 50\% and 100\% of the subset, E8 test C, \#43]}
+    \item \textbf{Data size} (both laptops, 8 cores each): 602, 1,073, 2,104 and 3,664 s at 10\%, 25\%, 50\% and 100\%; ten times the data took 6.09$\times$ as long and wrote 10.03$\times$ the shuffle data. Only the 100\% runs used Spark speculation, after a restart.
   \end{itemize}
-  \begin{center}\includegraphics[height=3.2cm]{results/e8_scaling/analysis/speedup_cores.png}\end{center}
+  \begin{center}\includegraphics[height=3.0cm]{results/e8_scaling/analysis/speedup_cores.png}\hspace{1em}\includegraphics[height=3.0cm]{results/e8_scaling/analysis/data_size.png}\end{center}
   \vfill
   \footnotesize{\textit{Source: \texttt{results/e8\_scaling/analysis/}}}
 \end{frame}
 
-\begin{frame}{15. Technical Challenges \& Engineering Solutions}
+\begin{frame}[shrink=5]{15. Technical Challenges \& Limitations}
   \begin{itemize}
-    \item \textbf{Challenge 1: Very large buckets}
+    \item \textbf{Challenges}
       \begin{itemize}
-        \item \textit{Answer:} \texttt{size\_limit(1000)} counts bucket sizes (one shuffle), then drops oversized buckets before pairs are built, which limits the work and memory of any one task. It does not log what it drops.
+        \item \textit{Very large buckets:} \texttt{size\_limit(1000)} counts bucket sizes (one shuffle), then drops oversized buckets before pairs are built. It does not log what it drops.
+        \item \textit{A stalled run:} one 100\% run hung on its last task for hours for a cause we have not found; we restarted both laptops and repeated it.
+        \item \textit{A software update:} an automatic update replaced Java during a run; we restarted the services and ran that test again.
       \end{itemize}
-    \item \textbf{Challenge 2: A software update during a long run}
+    \item \textbf{Limitations}
       \begin{itemize}
-        \item \textit{Answer:} an automatic update replaced Java while a job ran; we restarted the Spark services and ran that test again.
-      \end{itemize}
-    \item \textbf{Challenge 3: Directional Duplicate Ground Truth}
-      \begin{itemize}
-        \item \textit{Fix:} Each link is oriented by the \texttt{created} timestamp of its two questions (the newer is \texttt{dup\_id}), not by id order; links with equal timestamps are dropped.
+        \item Title words only: 71.3\% of labelled pairs have title similarity under 0.2, so recall is low (3.8\%).
+        \item Labels are incomplete, so precision is a lower bound; baselines use Super User; the recall lost to the size limit alone is not measured.
       \end{itemize}
   \end{itemize}
+  \vfill
+  \footnotesize{\textit{Source: \texttt{docs/e8\_runbook.md}, \texttt{results/error\_analysis/README.md}}}
 \end{frame}
 
-\begin{frame}{16. Summary, Impact \& Q\&A Readiness}
+\begin{frame}[shrink=5]{16. Conclusions \& Future Work}
   \begin{itemize}
-    \item \textbf{Core Results:}
-      \begin{itemize}
-        \item Full python subset: shingles and signatures 1,065 s; candidates and evaluation 3,571 s.
-        \item Recall@10 3.8\%, reduction ratio 99.97\%; 71.3\% of labelled pairs have title similarity under 0.2.
-      \end{itemize}
-    \item \textbf{Course Concepts Mastered:} Locality-Sensitive Hashing, MinHash, Universal Hash Families, S-Curves, MapReduce Partitioning, RDD Optimization, Distributed Scalability.
-    \item \textbf{Reproducibility:} Fully automated via frozen JSON configs and clean CLI entry points.
-    \item \textbf{Ready for Defense \& Q\&A!}
+    \item \textbf{Results:} on the full python subset (2,204,200 questions) LSH rules out 99.97\% of pairs and reaches Recall@10 3.8\%; shingles and signatures took 1,065 s, candidates and evaluation 3,571 s.
+    \item \textbf{Theory holds:} measured LSH curves differ from the S-curve by 1 to 3 points on average.
+    \item \textbf{Scale:} 3.47$\times$ faster on 8 cores; two laptops 2.01$\times$ faster than one; ten times the data took 6.09$\times$ as long.
+    \item \textbf{Future work:} text in which duplicates overlap more, or embeddings; measure the recall lost to the size limit alone; speed up our LSH; run on all of Stack Overflow.
+    \item \textbf{Code and instructions:} \url{https://github.com/satyambhanot/DupHunter}
+  \end{itemize}
+  \vfill
+  \footnotesize{\textit{Source: \texttt{results/core\_pipeline\_summary.md}, \texttt{results/metrics.csv}, \texttt{results/e8\_scaling/analysis/README.md}}}
+\end{frame}
+
+\begin{frame}[shrink=5]{17. Individual Contributions}
+  \begin{itemize}
+    \item \textbf{Satyam Bhanot (WS1):} streaming ETL, dataset profile and answer key, evaluation library and error analysis, scaling scripts and analysis, repository checks.
+    \item \textbf{Iesrat Jahan (WS2):} shingling, MinHash and banded LSH with the bucket-policy and grouping hooks.
+    \item \textbf{Navjot Singh Shienh (WS3):} exact verification and TF-IDF re-ranking, SON and tag blocking, big-bucket comparison, Laptop B cluster setup, running the scaling tests and the Stack Overflow E3 measurement, report assembly.
+    \item \textbf{Md Jubayer Khan (WS4):} Spark and HDFS cluster on Laptop A, Stack Overflow data loading, exact and Spark baselines (E5), the full core run, Stack Overflow dataset profile.
   \end{itemize}
 \end{frame}
 
