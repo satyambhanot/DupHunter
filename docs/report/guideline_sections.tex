@@ -1,0 +1,93 @@
+% Report-wide sections that the course guideline asks for and that belong to no single fragment:
+% dataset features (Section 4), cost and alternatives (Section 5), implementation (Section 6),
+% scaling figures (Section 8) and future work (Section 10). docs/report/main.tex places them.
+
+\newcommand{\reportFeatures}{%
+\paragraph{Features.} The ETL keeps three tables. Post records hold ids of the post, its parent and its
+owner, the post type, the creation time, a list of tags and a closed flag. Question text holds the id,
+creation time, tags, title and HTML body. Links hold an id, creation time, the two post ids and the link
+type. Our similarity features are sets of hashed words, built from titles in the full-size runs.
+% source: src/etl/schema.py; configs/full_run.json
+}
+
+\newcommand{\reportCost}{%
+\subsection{Cost, Memory and Alternatives}
+Take $N$ questions with $s$ shingles on average, signatures of $n = b \cdot r$ values and a bucket size
+limit $L$.
+
+\paragraph{Time.} MinHash needs $O(Nns)$ hash evaluations, and computing signatures is map-only. LSH writes
+one record per question and band, $Nb$ in all. A bucket of $k$ questions holds $k(k-1)/2$ pairs, and each
+estimate compares $n$ values. With the limit, at most $Nb(L-1)/2$ pairs are listed before duplicates are
+removed, so the bound grows linearly in $N$; without a limit the worst case is $O(N^2)$. Exact
+re-ranking costs one set intersection per candidate. For comparison, the \texttt{python} subset has
+about $2.4 \times 10^{12}$ question pairs.
+
+\paragraph{Memory and data moved.} A signature is stored as $n$ 64-bit integers, 1,024 bytes of values at
+% source: src/similarity/minhash.py
+$n = 128$. Each band record carries the whole signature, so the data moved by LSH grows as $Nbn$: for
+2,204,200 questions and 32 bands, about 70 million records and 72~GB of signature values before
+% source: configs/full_run.json; results/e7_buckets/bucket_comparison.csv
+serialisation and compression. A bucket's members are gathered in one record, up to $L$ signatures.
+% source: src/similarity/lsh.py
+Bucket sizes are counted before oversized buckets are dropped, so their records are still moved to
+one task, and a skewed key can slow a stage.
+
+\paragraph{Alternatives.} An exact all-pairs or inverted-index join finds every pair above a threshold but
+its work grows with the pairs that share words (E5). Spark's \texttt{MinHashLSH} is a library
+alternative that does not let us set rows per band. Sentence embeddings could capture paraphrases, but
+need a model and a vector index, which we did not build. We chose banded MinHash because its candidate
+probability can be predicted and tuned through $b$ and $r$.
+}
+
+\newcommand{\reportImplementation}{%
+\paragraph{Languages and libraries.} The system is written in Python and runs on Spark through PySpark,
+using DataFrames and, where we need our own per-partition code, RDDs. NumPy does the MinHash
+arithmetic, PyArrow defines and writes the ETL's Parquet tables, \texttt{xml.etree} parses the XML,
+\texttt{7z} decompresses the archive, and pandas and Matplotlib serve the analysis.
+% source: requirements.txt; src/similarity/minhash.py; src/etl/README.md
+
+\paragraph{What is ours.} We wrote the ETL parsing and streaming, shingling, MinHash, banded LSH, SON,
+the rankers including TF-IDF, the exact baseline, the metrics and the scaling analysis. Spark's
+\texttt{MinHashLSH} and \texttt{FPGrowth} are library code, used only as a baseline and as a check of SON.
+% source: the "Our code vs. libraries" sections of the module READMEs
+
+\paragraph{Software structure and data structures.} Each stage is a package under \texttt{src/} that reads and
+writes Parquet tables whose columns are fixed in \texttt{docs/CONTRACTS.md}, so stages can be developed
+and rerun separately. A shingle set is an array of integer hashes, a signature an array of $n$ integers,
+a bucket record a band number, a string key, a question id, its creation time and its signature, and a
+candidate a pair of ids with an estimated similarity. Bucket policies and tag groups plug into LSH
+without editing it. Unit tests run in continuous integration.
+% source: docs/CONTRACTS.md; src/similarity/lsh.py; .github/workflows
+
+\paragraph{Code.} The source, configurations, results and run instructions are at
+\url{https://github.com/satyambhanot/DupHunter} (see \texttt{README.md}).
+}
+
+\newcommand{\reportScalingFigures}{%
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{results/e8_scaling/analysis/speedup_cores.png}
+  \caption{Speedup against cores on one laptop, 25\% of the \texttt{python} subset (E8).}
+  % source: results/e8_scaling/analysis/summary.csv
+  \label{fig:speedup}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{results/e8_scaling/analysis/data_size.png}
+  \caption{Median run time against data size on both laptops (E8); only the 100\% runs used speculation.}
+  % source: results/e8_scaling/analysis/summary.csv; docs/e8_runbook.md
+  \label{fig:datasize}
+\end{figure}
+}
+
+\newcommand{\reportFutureWork}{%
+\paragraph{Future work.} The first target is recall: test text in which duplicates overlap more, and
+text embeddings as a second source of candidates or as a re-ranker. For big buckets, measure the recall
+lost to the size limit alone, and combine the limit with dropping common shingles, a pairing we did not
+run. For speed, our LSH could drop two emptiness checks that start extra Spark jobs, and could join
+signatures after pairing instead of copying them into every band record; we have measured neither
+change. Finally, repeat the full-size runs, find the cause of the stalled task and run the pipeline on
+all of Stack Overflow.
+% source: src/similarity/lsh.py; results/e7_buckets/README.md
+}
