@@ -1,6 +1,6 @@
 # DupHunter Work Plan
 
-Status on **Thursday Nov 12, 2026**. This is the team's working plan, based on the
+Status on **Tuesday Dec 1, 2026**. This is the team's working plan, based on the
 [revised proposal (v3)](proposal/ENSF612_Project_Proposal_v3.pdf) and the Course Project Guidelines. Every task is a
 GitHub issue; issue [#26](https://github.com/satyambhanot/DupHunter/issues/26) is the short roadmap, and
 [CONVENTIONS.md](CONVENTIONS.md) and [CONTRACTS.md](CONTRACTS.md) hold the rules and the interfaces between the
@@ -13,74 +13,66 @@ experiment (E1 to E8). Q1 to Q3 must be finished; SON blocking (Q4) is secondary
 
 | Done and merged into `dev` | Not done |
 |---|---|
-| Linter, CI, conventions, contracts, hygiene and README checks | **No experiment has run on real data yet** (E1 to E8) |
-| Streaming ETL, dataset profile, answer key, sample exports; the first real run on Super User (516,669 questions, 14,639 answer-key pairs) | Stack Overflow on the cluster: download, ETL, python subset in HDFS (#3, #31) |
-| Shingles, MinHash, LSH with plug-in hooks, the E3 simulation study | Command lines for shingles and MinHash (needed to produce candidates) |
-| Evaluation library and command line, error analysis, scaling commands, event-log parser, Amdahl fit, submission checks | Check and rank (E4), SON (E6), big buckets (E7), baselines (E5) |
-| Cluster master runbook and scripts, Stack Overflow ETL wrapper | Laptop B as a worker, the cluster verified running |
-| WS1 report fragment and slide pack (draft) | The other three report fragments, the deck, the report assembly |
+| ETL, dataset profile and answer key for Super User and Stack Overflow | Report: guideline gaps and final proofreading (#24) |
+| Similarity engine, verification, blocking, baselines, evaluation and scaling code, with tests | Final deck PDF, recording and its length check (#23) |
+| Full python-subset core run; recorded results for E1 to E8, including E8 tests A, B and C | A teammate's README run (#22) |
+| Report that builds with all four workstreams' text; error analysis | The instructor's answer on data, submission checks and upload (#25) |
 
 ## 2. Four workstreams
 
 | Workstream | Member | Laptop | Issues still open |
 |---|---|---|---|
-| WS1 Data foundation and evaluation | Satyam Bhanot | lighter | #6 (Stack Overflow runs, share the data), #33 and #15 (need results), #36 (Stack Overflow numbers, E8 and error parts), #22, #25 (final passes), #35, #49 |
-| WS2 Similarity engine | Iesrat Jahan | lighter | #13 (real runs), #27 (E1), #28 (E2), #37 (methodology section), #23 (deck) |
-| WS3 Candidate refinement and blocking | Navjot Singh Shienh | AMD Ryzen 7 5800H, cluster Laptop B | #38 (join the cluster), #29 (E4), #16 and #17 (SON, secondary), #30 (E7), #24 (report assembly), #39 (section) |
-| WS4 Cluster, baselines and scale | Md Jubayer Khan | Intel i7-13650HX, cluster Laptop A | #10 and #11 (E5), #31 (full run), #32 (E8 A and B), #14 (checkpoint), #42 (section); #3 and #4 closed on merge but their real work (data in HDFS, cluster verified running) still has to be confirmed |
+| WS1 Data foundation and evaluation | Satyam Bhanot | lighter | #15, #22, #25, #36, #49 |
+| WS2 Similarity engine | Iesrat Jahan | lighter | #23 |
+| WS3 Candidate refinement and blocking | Navjot Singh Shienh | AMD Ryzen 7 5800H, cluster Laptop B | #24 |
+| WS4 Cluster, baselines and scale | Md Jubayer Khan | Intel i7-13650HX, cluster Laptop A | #14, #42, #43 |
+
+#26 (roadmap) is shared. Satyam is also assigned to every open issue to help finish them.
 
 ## 3. Experiments
 
 | Exp. | Stage | Workstream | Issue | Status |
 |---|---|---|---|---|
-| E1 | Text representation (shingles) | WS2 | #27 | not started; needs the Super User data |
-| E2 | MinHash signature length | WS2 | #28 | not started |
-| E3 | LSH settings and S-curve | WS2 | #13 | simulation merged; real runs open |
-| E4 | Checking and ranking candidates | WS3 | #29 | not started |
-| E5 | Baselines: exact search, Spark `MinHashLSH` | WS4 | #10, #11 | not started |
-| E6 | SON tag blocking (secondary) | WS3 | #16, #17 | not started |
-| E7 | Big LSH buckets (skew) | WS3 | #30 | not started |
-| E8 | Scaling: cores, machines, data size | WS1 (scripts, analysis), WS4 (runs) | #15, #32 | scripts merged; runs open |
+| E1 | Text representation (shingles) | WS2 | #27 | done on Super User |
+| E2 | MinHash signature length | WS2 | #28 | done |
+| E3 | LSH settings and S-curve | WS2 | #13 | done on Super User and a Stack Overflow python sample |
+| E4 | Checking and ranking candidates | WS3 | #29 | done, with TF-IDF re-ranking (#40) |
+| E5 | Baselines: exact search, Spark `MinHashLSH` | WS4 | #10, #11 | done; the 100,000-question exact search was not run |
+| E6 | SON tag blocking (secondary) | WS3 | #16, #17 | done |
+| E7 | Big LSH buckets (skew) | WS3 | #30 | done; bucket splitting (#41) closed as cut |
+| E8 | Scaling: cores, machines, data size | WS1 (scripts, analysis), WS4 (runs) | #15, #32 | tests A, B and C done; no recorded run on all of Stack Overflow (#43) |
 
 **Cut order if time runs short:** the stretch issues first (#43 data-size and full Stack Overflow run, #41 bucket
 splitting, #40 TF-IDF), then SON blocking (#16, #17). A cut issue is closed as not planned with the reason.
 
-## 4. Calendar (proposed; the checkpoint moves from Nov 13 to Nov 18)
+## 4. Calendar to the hand-in
 
 | Date | What must be true |
 |---|---|
-| Thu Nov 12 | Super User data shared on the team drive; Stack Overflow download speed known; cluster state known; stretch issues cut |
-| Fri Nov 13 | Command lines for shingles and MinHash; E4 and SON started on Super User; onboarding files from everyone (#35) |
-| Sat Nov 14 to Mon Nov 16 | E1, E2, E3 on Super User; E5 baselines on the 10,000 and 50,000 samples; Stack Overflow ETL running; report skeleton |
-| **Wed Nov 18: core checkpoint (#14)** | The core runs on Super User; the Stack Overflow run has started; go or cut for each secondary part |
-| Thu Nov 19 to Fri Nov 20 | Full python-subset run (#31); E7, E8 tests A and B; evaluation and error analysis on real candidates. **Results freeze Nov 20: no number changes after it** |
-| Sat Nov 21 to Mon Nov 23 | Section slide packs (#36, #37, #39, #42), deck (#23), rehearsal. Slides go in at least 12 hours before our slot (presentation Nov 23) |
-| Nov 24 to Dec 2 | Report fragments, assembly (#24), submission checks (#25), reproducibility pass (#22), individual reflections |
-| Thu Dec 3 | Buffer |
-| **Fri Dec 4** | Report, code and data due |
+| Tue Dec 1 | Report updated; the instructor asked what data to submit |
+| Wed Dec 2 | Final deck PDF; every member records their part; README run by a teammate |
+| Thu Dec 3 | Final checks, `dev` merged into `main`, upload |
+| **Fri Dec 4** | Report, slides, video, code and data due |
+
+The guideline asks for a presentation of 15 to 20 minutes. A teammate reported in #23 that it is now a pre-recorded
+video in which all four members speak; check the announcement before recording.
 
 ## 5. What each person does next
 
-| Who | Next steps, in order |
+| Who | Next steps |
 |---|---|
-| **Satyam** | Upload the Super User Parquet, answer key and exports to the team drive and post the link on #6; run the whole pipeline on the 50,000-question sample as a smoke test; update this plan and #26; run the evaluation and the error analysis when candidates exist; E8 analysis after #32; fill in the Stack Overflow numbers in #36; final checks and hand-in on Dec 2 |
-| **Iesrat** | Command lines for shingles and MinHash; E1 on `pairs_e1`, E2, then E3 on real data; switch the three test modules to the shared `spark` fixture; methodology section and slides (#37); assemble the deck from Nov 21 (#23) |
-| **Navjot** | Join the cluster from Laptop B (#38); E4 (#29) on Super User candidates; SON (#16) on the tags export; the report skeleton `docs/report/main.tex` and `refs.bib` (#24); E7 (#30) when the full run exists |
-| **Jubayer** | Say how long the Stack Overflow download takes; confirm HDFS and Spark are running (`check_cluster.sh`); run the ETL on Stack Overflow (#3); E5 baselines (#10, #11); `core_job.py` and the full run (#31); scaling tests A and B (#32); lead the checkpoint (#14) |
+| **Satyam** | Report, deck, scripts and checklist updates; final checks and hand-in |
+| **Everyone** | Record their own part of the presentation; check the text that describes their own work |
+| **Jubayer** | Confirm their contribution paragraph (#42) |
+| **One teammate** | Run the README steps for a module they did not write (#22) |
 
-## 6. Critical path and risks
-
-**Critical path:** Super User data shared, then command lines for shingles and MinHash, then candidates on the sample,
-and in parallel the Stack Overflow download, ETL and python subset in HDFS (#3), then the full run (#31), then E7, E8 and
-the error analysis. Delays here delay everything, so these get help first.
+## 6. Risks
 
 | Risk | Mitigation |
 |---|---|
-| The 68.9 GB Stack Overflow download is too slow | Measure the speed today. Fallback: stream it straight into `7z` (`curl ... \| 7z x -si -so`) and stop after enough posts (the oldest questions come first), or run E8 on Super User plus a sample; write the limitation in the report |
-| Navjot's workstream starts late (nothing merged yet) | Check at the Nov 18 checkpoint; cut SON (#16, #17) first |
-| One Spark test module stops the shared session | The shared fixture now asks `getOrCreate` every time; modules should use it |
-| Results change after the slides are made | Results freeze on Nov 20 |
-| The repository must be readable by the instructor and TAs | Ask the instructor today (#25) |
+| A recording arrives late | Send slides and scripts on Dec 2; upload on Dec 3, not Dec 4 |
+| The data to submit is still unknown | Ask the instructor now (#25) |
+| The repository must be readable by the instructor and TAs | It is public; submit the link |
 
 ## 7. How we work
 

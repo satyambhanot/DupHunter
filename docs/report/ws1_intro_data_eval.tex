@@ -64,12 +64,12 @@ carry the \texttt{python} tag.
 \paragraph{Preparation.} Our ETL streams the posts and links XML out of the archive without unpacking
 it, with constant memory, into three Parquet tables by year: posts without text, question text and
 post links. The whole Super User archive takes 51 seconds and gives 1,270,172 posts.
-% source: src/etl/README.md (Results on Super User); manifest of the run
+% source: results/dataset/superuser_etl/manifest_posts.json
 HTML is removed later, so that E1 can compare ways of cutting the text.
 
 \paragraph{Ground truth.} The answer key is the set of duplicate links whose two questions are both
 in the data, with the newer question first. On Super User the 14,641 duplicate links give 14,639 pairs:
-% source: src/etl/README.md (Results on Super User)
+% source: results/dataset/superuser_etl/ (manifest_links.json, answer_key_counts.json)
 849 links (5.8\%) pointed from the older to the newer question and were turned around, and one link
 between questions with the same timestamp was dropped; none referred to a missing question.
 
@@ -86,8 +86,8 @@ questions leaves out duplicates tagged otherwise.
 questions, breaking ties by id. Recall@$K$ is the share of its labelled originals among the first $K$,
 averaged over questions; a question with no candidate counts as zero. We also report Precision@10
 (a lower bound), mean average precision, NDCG@10 with binary relevance, and the reduction ratio
-$1 - c / (n(n-1)/2)$ for $c$ candidate pairs among $n$ questions. Each run's settings and values go
-to \texttt{results/metrics.csv}.
+$1 - c / (n(n-1)/2)$ for $c$ candidate pairs among $n$ questions. Pipeline runs record their settings and
+values as one row each; \texttt{results/metrics.csv} holds the core runs.
 
 \paragraph{Baselines (E5).} Two implementations of exact all-pairs Jaccard search, which return the
 same pairs, were timed on nested samples of 10,000 and 50,000 Super User questions. Exact search, our
@@ -99,13 +99,17 @@ and random pairs.
 
 \paragraph{Parameters.} Settings and seeds are in \texttt{configs/} or command-line arguments. Spark
 event logs give run and stage times, shuffle volume, peak memory and slowest and median tasks (E8).
+E8 varies cores and machines on 25\% of the \texttt{python} subset, and data size on both laptops
+% source: src/scaling/commands.py (PLAN); results/e8_scaling/runs.csv, runs_data_scaling.csv
+with 8 cores each, with three runs per setting.
+% source: results/e8_scaling/runs.csv, runs_data_scaling.csv
 
 \paragraph{Hardware and software.} Development and tests run in Spark local mode on Super User on two
 lighter laptops. Full-scale runs use two laptops as a standalone Spark cluster with HDFS (replication 2)
 under WSL2: an Intel Core i7-13650HX with 16~GB (master, NameNode, worker) and an AMD Ryzen 7 5800H with
-% source: docs/team/jubayerkhan.md; docs/cluster_setup.md; README.md (team table)
+% source: results/core_pipeline_summary.md (Cluster Environment); docs/cluster_setup.md
 16~GB (worker, DataNode). Software: Python 3.10 or newer, Spark 3.5.3 on Java 17, Hadoop 3.3, PyArrow
-% source: requirements.txt (pyspark==3.5.3); README.md (Getting started)
+% source: requirements.txt; README.md (Getting started); results/core_pipeline_summary.md (cluster Spark, Hadoop)
 for Parquet, and \texttt{7z} for the archive.
 }
 
@@ -171,15 +175,13 @@ the longest task alone is 19\% of the run. Shuffle write stays at 28.0~GB. With 
 laptops were 2.01 times as fast as the Intel laptop alone, but only 1.20 times as fast as with 4
 cores each.
 % source: results/e8_scaling/analysis/README.md, summary.csv
-The effect of data size (test C) has not been measured.
-% TODO(#43): add test C, or state that it was cut.
 }
 
 \newcommand{\wsoneContribution}{%
-Satyam Bhanot wrote the data foundation and the evaluation: the streaming ETL that turns the data dump
+Wrote the data foundation and the evaluation: the streaming ETL that turns the data dump
 into Parquet, the dataset profile, the answer key and the small sample files for the team, the evaluation
 library and its command line, the error analysis, the scaling test scripts and the event-log parser, and
 the repository conventions, contracts and automated checks (linter, tests in continuous integration, README
-and submission checks). He also wrote this report's introduction, dataset and experimental-design sections and its
+and submission checks). Also wrote this report's introduction, dataset and experimental-design sections and its
 error-analysis and speedup text.
 }

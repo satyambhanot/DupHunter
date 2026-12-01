@@ -46,6 +46,6 @@ plain versions.)
 5. **For E2 and E3 use `word1_title`** (in `ShingleConfig`: `representation="word", k=1`, with the body left empty) and keep
    `word1_title_body_drop5` as the second option to compare when recall, not cost, matters.
 
-Limits: Super User only (the Stack Overflow python pairs are repeated here once #3 is done); 2,000 pairs per kind, so
+Limits: Super User only (the study was not repeated on the Stack Overflow python pairs); 2,000 pairs per kind, so
 percentages carry about 1 to 2 points of sampling error; the common-shingle share (5%) is computed over the 8,000
 questions of the pairs, not over the whole site.
