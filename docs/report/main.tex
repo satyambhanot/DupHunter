@@ -4,13 +4,15 @@
 \graphicspath{{../../}}
 
 \input{ws1_intro_data_eval}
+\input{guideline_sections}
 \input{ws2_method_similarity}
 \IfFileExists{ws3_method_verification.tex}{\input{ws3_method_verification}}{}
 \IfFileExists{ws4_system_scaling.tex}{\input{ws4_system_scaling}}{}
 
 \title{DupHunter: Scalable Near-Duplicate Question Detection on Stack Overflow with Spark MinHash-LSH}
-\author{ENSF 612 Project Team (WS1--WS4)}
-\date{\today}
+\author{Satyam Bhanot \and Iesrat Jahan \and Navjot Singh Shienh \and Md Jubayer Khan\\[2pt]
+  ENSF 612 Course Project, Group 4}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -44,15 +46,20 @@ runs used Spark speculation.
 % Section 4: Dataset and Data Preparation (WS1)
 \wsoneDataset
 
+\reportFeatures
+
 % Section 5: Method (WS2 + WS3)
 \wstwoMethodology
 \ifdefined\wsthreeMethodology\wsthreeMethodology\fi
+\reportCost
 
 % Section 6: System and Cluster Design (WS4)
-\section{System and Cluster Design}
+\section{Implementation and System Design}
 \ifdefined\wsfourSystem\wsfourSystem\else
 \textbf{TODO:} WS4 architecture, cluster topology, and Spark memory/shuffle configuration.
 \fi
+
+\reportImplementation
 
 % Section 7: Experimental Design (WS1)
 \wsoneDesign
@@ -63,6 +70,7 @@ runs used Spark speculation.
 \ifdefined\wsfourResults\wsfourResults\fi
 \wsoneResults
 \ifdefined\wsfourDataSize\wsfourDataSize\fi
+\reportScalingFigures
 
 % Section 9: Analysis and Discussion (WS2 + WS3 + WS4)
 \wstwoAnalysis
@@ -72,10 +80,12 @@ runs used Spark speculation.
 \ifdefined\wsfourDataSizeAnalysis\wsfourDataSizeAnalysis\fi
 
 % Section 10: Limitations, Scope Changes, and Conclusion
-\section{Limitations, Scope Changes, and Conclusion}
+\section{Conclusions, Limitations and Future Work}
 \ifdefined\wsfourConclusion\wsfourConclusion\else
 \textbf{TODO:} summarize scope changes (AI impact and streaming dropped, checkpoint cuts) and conclusions.
 \fi
+
+\reportFutureWork
 
 % Section 11: Individual Contributions
 \section{Individual Contributions}

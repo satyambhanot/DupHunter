@@ -16,10 +16,11 @@
 \section{Related Work}
 
 \paragraph{Duplicate detection in community Q\&A.}
-Finding duplicate questions in Stack Overflow-style sites is an information retrieval problem. Neural
-sentence encoders capture paraphrases, but comparing every new question with millions of old ones is
-too costly without a cheap first stage; lexical near-neighbour search with MinHash and LSH is such a stage,
-and it is the one we build.
+Finding duplicate questions in Stack Overflow-style sites is an information retrieval problem.
+DupPredictor \cite{zhang2015duppredictor} mixes title, description, topic and tag similarity, and
+Ahasanuzzaman et al.\ \cite{ahasanuzzaman2016mining} combine BM25 with a classifier. Sentence-BERT
+\cite{reimers2019sbert} gives comparable sentence embeddings. We study lexical candidate finding at
+scale in Spark; our recall is not comparable with theirs.
 
 \paragraph{MinHash and locality-sensitive hashing.}
 MinHash \cite{broder1997minhash, broder2000syntactic} estimates the Jaccard similarity of documents from short signatures. Indyk and Motwani
