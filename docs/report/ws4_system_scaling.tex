@@ -2,7 +2,7 @@
 % results and analysis (Sections 8 and 9), limitations, scope changes and conclusion (Section 10) and
 % the WS4 contribution (Section 11). No preamble; docs/report/main.tex pulls it in with \input.
 % Every number carries a "% source:" comment; "% TODO" marks a result that does not exist yet.
-% Run time against cores and the second machine (E8) is reported in the WS1 fragment, not repeated here.
+% Run time against cores and the second machine (E8) is reported in the WS1 fragment; data size (test C) is here.
 % Check its length alone with: cd docs/report/standalone && tectonic ws4.tex
 
 \newcommand{\wsfourSystem}{%
@@ -108,24 +108,60 @@ these effects.
 
 \paragraph{Running on two laptops.} Run times on more cores and on the second machine are analysed
 with the speedup results. One run was lost when an automatic system update replaced Java during the
-job; the services were restarted and that test's runs were done again. In every setting of the speedup tests the three run times stayed within 13.8\% of their median. The effect of data size on run time and memory
-has not been measured.
+job; the services were restarted and that test's runs were done again. In every setting of the speedup tests the three run times stayed within 13.8\% of their median.
 % source: docs/e8_runbook.md
-% TODO(#43): add the data-size results, or state that the test was not run.
+}
+
+% Data size (E8 test C). main.tex places these after the speedup text of the WS1 fragment.
+\newcommand{\wsfourDataSize}{%
+\paragraph{Data size.} Table~\ref{tab:ws4-size} gives the whole pipeline on both laptops (8+8
+% source: scripts/cluster/stages.py; results/e8_scaling/runs_data_scaling.csv
+cores).
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.5pt}
+  \caption{Medians of three runs: time, shuffle written and slowest task. Memory is the largest peak
+  execution memory of one task, not of a machine.}
+  \label{tab:ws4-size}
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    Data & Time (s) & Shuf. (GB) & Slow. (s) & Mem. (MB) \\
+    \midrule
+    10\% & 602 & 11.56 & 92 & 269 \\ % source: results/e8_scaling/analysis/summary.csv; results/e8_scaling/runs_data_scaling.csv
+    25\% & 1,073 & 28.14 & 195 & 369 \\ % source: results/e8_scaling/analysis/summary.csv; results/e8_scaling/runs_data_scaling.csv
+    50\% & 2,104 & 56.72 & 330 & 562 \\ % source: results/e8_scaling/analysis/summary.csv; results/e8_scaling/runs_data_scaling.csv
+    100\% & 3,664 & 115.94 & 566 & 965 \\ % source: results/e8_scaling/analysis/summary.csv; results/e8_scaling/runs_data_scaling.csv
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+\newcommand{\wsfourDataSizeAnalysis}{%
+\paragraph{Data size.} Ten times the data took 6.09 times as long and wrote 10.03 times the shuffle
+% source: results/e8_scaling/analysis/summary.csv
+data; we did not separate why time grew more slowly. The 25\% size took 1,073~s here against 960~s in
+% source: results/e8_scaling/analysis/summary.csv
+the earlier 8+8 speedup runs. Only the 100\% runs used Spark speculation, after a restart; an earlier
+attempt had stalled on one task for an unknown cause. Two finished runs were replaced (a 10\% run
+that failed the variance check, and a 100\% run of 71.2~min whose event log was lost to a full disk).
+Counting the latter instead gives a 100\% median of 71.2~min, not 61.1, so that time is not precise.
+% source: docs/e8_runbook.md; results/e8_scaling/runs_data_scaling.csv
 }
 
 \newcommand{\wsfourConclusion}{%
 \paragraph{Limitations.} Shingles come from titles only, and most labelled duplicates share few title
 words. The duplicate labels are incomplete. Full-scale results cover only \texttt{python} questions,
-each full-size run time comes from a single run, and the baseline comparison uses Super User. The recall lost
-only to the bucket size limit was not measured.
+the full-size core, blocking and bucket run times each come from a single run, and the baseline
+comparison uses Super User. The recall lost only to the bucket size limit was not measured.
 
 \paragraph{Scope changes.} Our first proposal also covered tag experts (PageRank), stream counting
 and the effect of AI tools on Stack Overflow. We dropped these to study one problem in depth, and
 kept SON as a secondary question about blocking. Splitting big buckets was implemented but not run at
-full size. The exact search was not run on 100,000 questions.
+full size. The exact search was not run on 100,000 questions, and the pipeline was not run on all of
+Stack Overflow, which our proposal planned only if time allowed.
 % source: docs/proposal/ENSF612_Project_Proposal.tex; docs/proposal/ENSF612_Project_Proposal_v3.tex
-% TODO(#43): state what happened to the data-size test and the run on all of Stack Overflow.
 
 \paragraph{Conclusion.} \emph{Accuracy:} on the full \texttt{python} subset our chosen setting
 reaches Recall@10 3.8\% while ruling out 99.97\% of all pairs; on the Super User sample it reaches
@@ -136,8 +172,8 @@ LSH curves differ from the theory by 1 to 3 points on average (Super User and a 
 % source: results/e2_signature/README.md; results/e3_lsh_real/README.md; results/e3_lsh_stackoverflow/tradeoff.csv
 \emph{Scale:} without a limit, 659 of 46.4 million buckets would hold 89.9\% of all bucket pairs;
 on a quarter of the subset, 8 cores on one laptop gave a speedup of 3.47, and two laptops reading HDFS were 2.01 times as fast as
-the Intel laptop alone. How run time grows with data size is still open.
-% source: results/e7_buckets/bucket_profile.csv; results/e8_scaling/analysis/README.md
+the Intel laptop alone; on both laptops, ten times the data took 6.09 times as long.
+% source: results/e7_buckets/bucket_profile.csv; results/e8_scaling/analysis/README.md, summary.csv
 \emph{Blocking:} SON groups cut candidates by 60\% but run time by only 8\%, and Recall@10 fell from
 0.038 to 0.027, because 54\% of labelled pairs fall into different groups.
 % source: results/e6_blocking/blocking_comparison.csv

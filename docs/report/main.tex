@@ -27,8 +27,12 @@ keeps only 0.03\% of all question pairs as candidates and reaches a Recall@10 of
 that moderators labelled. The main limit is the text: 71.3\% of labelled pairs have a title
 similarity below 0.2. On one laptop, 8 cores ran the pipeline on a quarter of the questions 3.47
 % source: results/error_analysis/README.md
-times as fast as one core, and scaling the data tenfold from 10\% to 100\% on two laptops (8+8 cores) increased median runtime 6.09$\times$ (601.9\,s to 3,663.7\,s) with 10.03$\times$ shuffle output.
-% source: results/e8_scaling/analysis/README.md; results/e8_scaling/analysis/summary.csv
+times as fast as one core. On two laptops, going from 10\% to 100\% of these questions raised the
+% source: results/e8_scaling/analysis/summary.csv
+median run time 6.09 times, from 602 to 3,664~s, and the shuffle output 10.03 times; only the 100\%
+% source: results/e8_scaling/analysis/summary.csv
+runs used Spark speculation.
+% source: docs/e8_runbook.md
 \end{abstract}
 
 % Section 2: Introduction (WS1)
@@ -58,12 +62,14 @@ times as fast as one core, and scaling the data tenfold from 10\% to 100\% on tw
 \ifdefined\wsthreeResults\wsthreeResults\fi
 \ifdefined\wsfourResults\wsfourResults\fi
 \wsoneResults
+\ifdefined\wsfourDataSize\wsfourDataSize\fi
 
 % Section 9: Analysis and Discussion (WS2 + WS3 + WS4)
 \wstwoAnalysis
 \ifdefined\wsthreeAnalysis\wsthreeAnalysis\fi
 \ifdefined\wsfourAnalysis\wsfourAnalysis\fi
 \wsoneAnalysis
+\ifdefined\wsfourDataSizeAnalysis\wsfourDataSizeAnalysis\fi
 
 % Section 10: Limitations, Scope Changes, and Conclusion
 \section{Limitations, Scope Changes, and Conclusion}
