@@ -1,6 +1,7 @@
 # Speaker scripts (draft)
 
-Draft text for the recorded presentation, one block per slide. Each presenter should rewrite their own parts in
+Draft text for the recorded presentation, one block per slide. The same text is in the notes of `deck.pptx`. Slide numbers
+here count from the first content slide; the title slide comes first, so in the PowerPoint file every number is one higher. Each presenter should rewrite their own parts in
 their own words and check every number against the slide. Times are the allocations in `docs/slides/deck.md`
 (about 2 words per second; at a steady 130 words a minute the full script lasts about 16 minutes, so check your own recording). The video must be 15 to 20 minutes and every member must speak. Total here: 16:55.
 

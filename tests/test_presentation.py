@@ -1,6 +1,7 @@
 """Unit tests for presentation deck and rehearsal artifacts (Issue #23)."""
 
 import re
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -128,3 +129,14 @@ def test_slides_readme_has_rehearsal_and_qa_defense():
     assert "Big buckets" in text or "big buckets" in text
     assert "speedup" in text.lower()
     assert "precision" in text.lower()
+
+
+def test_powerpoint_deck_has_every_slide_with_speaker_notes():
+    """deck.pptx (the file to present) has the same number of slides as deck.md, each with notes."""
+    expected = len(_slides(Path("docs/slides/deck.md").read_text(encoding="utf-8")))
+    with zipfile.ZipFile("docs/presentation/deck.pptx") as deck:
+        names = deck.namelist()
+        slides = [n for n in names if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]
+        notes = [n for n in names if re.fullmatch(r"ppt/notesSlides/notesSlide\d+\.xml", n)]
+    assert len(slides) == expected, f"deck.pptx has {len(slides)} slides, deck.md has {expected}"
+    assert len(notes) == expected, "every slide of deck.pptx needs speaker notes"

@@ -6,6 +6,11 @@ presentation is now a **pre-recorded video in which all four members speak**, wi
 D2L Dropbox by December 4. Check the announcement on D2L before recording. The deck has 18 slides (title and 17)
 and is timed at 16:55.
 
+The slides to present and upload are in **`docs/presentation/deck.pptx`**, built on the University of Calgary
+"Dynamic" PowerPoint template, with the speaker script of each slide in its notes; `docs/presentation/deck.pdf` is
+the same deck exported from PowerPoint. Slide numbers in this guide count from the first content slide (Problem is
+slide 1); the title slide comes first and is not counted, so in the PowerPoint file every number is one higher.
+
 ---
 
 ## 1. Guideline Section 8 Mapping Matrix
@@ -54,7 +59,7 @@ each person rewrites their own in their own words.
 
 ## 2a. Recording the video
 
-1. Everyone gets the deck PDF (`docs/presentation/deck.pdf`) and their script by December 2.
+1. Everyone gets the deck (`docs/presentation/deck.pptx`, with the script of each slide in its notes) by December 2.
 2. Each person records their slides separately, with voice over the slides (a screen recording of the PDF is enough),
    and names the file `part_<name>.mp4`. Record in a quiet place and speak at a steady pace.
 3. One person joins the parts in order, then checks the total (15:00 to 20:00) and that all four members speak.
@@ -119,8 +124,9 @@ extra detail or follow-up questions.
 
 ## 5. Artifact Files in this Directory
 
-- `deck.md`: master slide deck (Marp-style Markdown, source of the content).
-- `deck.tex`: the Beamer deck; build the PDF with `tectonic deck.tex` (needs the repository root as working directory for the figures: `cd` to it and run `tectonic docs/slides/deck.tex`).
+- `deck.md`: the content of the deck (Marp-style Markdown) with the timing comments that the tests read. The PowerPoint file has the same slides and numbers; if you change a number, change it in `deck.md`, `deck.tex` and `deck.pptx`.
+- `deck.tex`: an earlier Beamer version of the deck, not the file to present; build the PDF with `tectonic deck.tex` (needs the repository root as working directory for the figures: `cd` to it and run `tectonic docs/slides/deck.tex`).
 - `ws1_problem_data_eval.md`, `ws2_method_algorithms.md`, `ws3_verification_challenges.md`, `ws4_architecture_conclusions.md`: the slide packs, each written by its owner.
-- `docs/presentation/deck.pdf`: the compiled deck (build it with `tectonic docs/slides/deck.tex` and copy the PDF).
+- `docs/presentation/deck.pptx`: the deck to present, on the Dynamic template (speaker scripts in the notes).
+- `docs/presentation/deck.pdf`: the same deck exported from PowerPoint (File, Save as PDF); keep it under 1 MB for the hygiene test.
 - `docs/presentation/speaker_scripts.md`: draft script for every slide.
