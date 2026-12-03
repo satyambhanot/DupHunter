@@ -26,8 +26,9 @@ checkpoint/
 *.fdb_latexmk
 *.fls
 *.synctex.gz
-# The report PDF is a build output. Add the final one at hand-in with: git add -f docs/report/main.pdf
+# The report and 180 DPI presentation PDFs are build outputs generated from source.
 docs/report/main.pdf
+docs/presentation/deck.pdf
 
 # OS and editors
 .DS_Store
