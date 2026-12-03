@@ -6,7 +6,7 @@ header: "DupHunter: Scalable Duplicate Question Detection on Apache Spark"
 footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentation"
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 0:00 - 0:30 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 0:00 - 0:25 -->
 # DupHunter: Scalable Duplicate Detection at Scale
 ### Mining 2.2 Million Stack Overflow Questions with Custom MinHash & LSH
 **ENSF 612: Engineering Large-Scale Data Analytics Systems — Final Presentation, December 2026**
@@ -19,7 +19,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 0:30 - 1:20 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 0:25 - 1:15 -->
 ## 1. Problem Formulation: Duplicate Questions on Stack Overflow
 - **Context:** Stack Overflow has 24,133,975 questions in this data release, and people keep asking the same thing in different words (`results/dataset_stats.md`).
 - **Why It Matters:** Community fragmentation, redundant expert effort, delayed answers for developers.
@@ -32,7 +32,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 1:20 - 2:15 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 1:15 - 2:05 -->
 ## 2. Big Data Characteristics & Streaming ETL
 - **Dataset (Stack Exchange Archive):** 68.9 GB compressed XML archive; 2.2M Python questions; 517k Super User questions.
 - **Big Data 5 Vs Addressed:**
@@ -46,7 +46,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 2:15 - 2:55 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 2:05 - 2:45 -->
 ## 3. Exploratory Data Analysis & Answer Key
 - **Ground Truth Duplicates (Contract C6):**
   - Extracted from `post_links` with `LinkTypeId = 3` (duplicate relationship).
@@ -58,7 +58,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 2:55 - 3:50 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 2:45 - 3:35 -->
 ## 4. Evaluation Methodology & Metrics
 - **Metric Definitions:**
   - **Recall@K (K=1, 5, 10):** per duplicate question $q$ with originals $R_q$: $|\text{top-}K \cap R_q| / |R_q|$, averaged over all such questions (macro average).
@@ -71,7 +71,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Iesrat Jahan | Allocated Time: 3:50 - 4:30 -->
+<!-- Presenter: Iesrat Jahan | Allocated Time: 3:35 - 4:15 -->
 ## 5. Distributed Similarity Pipeline Architecture
 - **Stage Transitions:**
   $$\text{Raw Text (C1)} \xrightarrow{\text{Shingling}} \text{Shingles (C2)} \xrightarrow{\text{MinHash}} \text{Signatures (C3)} \xrightarrow{\text{LSH}} \text{Candidates (C4)}$$
@@ -83,7 +83,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Iesrat Jahan | Allocated Time: 4:30 - 5:20 -->
+<!-- Presenter: Iesrat Jahan | Allocated Time: 4:15 - 5:05 -->
 ## 6. Shingling & Text Preprocessing (Experiment E1)
 - **HTML Sanitization:** Strips markup; word shingles keep letters, digits and `_` and split on all other symbols.
 - **Code Block Isolation:**
@@ -97,7 +97,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Iesrat Jahan | Allocated Time: 5:20 - 6:05 -->
+<!-- Presenter: Iesrat Jahan | Allocated Time: 5:05 - 5:50 -->
 ## 7. MinHash Signatures from Scratch (Experiment E2)
 - **Hash Function Family:** Universal modular linear hashing:
   $$h_i(x) = (a_i \cdot x + b_i) \bmod 2{,}147{,}483{,}647, \quad a_i, b_i \in [1, 2^{31}-2]$$
@@ -111,7 +111,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Iesrat Jahan | Allocated Time: 6:05 - 7:15 -->
+<!-- Presenter: Iesrat Jahan | Allocated Time: 5:50 - 7:00 -->
 ## 8. LSH Banding & S-Curves: Theory vs. Measurement (Experiment E3)
 - **Banding:** $n=128$ hashes in $b$ bands of $r$ rows; two questions are candidates with probability $1 - (1 - s^r)^b$.
 - **Super User, 9,583 questions:**
@@ -124,7 +124,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Navjot Singh Shienh | Allocated Time: 7:15 - 8:15 -->
+<!-- Presenter: Navjot Singh Shienh | Allocated Time: 7:00 - 7:55 -->
 ## 9. Big-Bucket Skew & Pruning Policies (Experiment E7)
 - **The Skew Hazard:**
   - A bucket of $M = 10{,}000$ posts implies about 50 million pairs, which one executor has to build.
@@ -136,7 +136,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Navjot Singh Shienh | Allocated Time: 8:15 - 9:00 -->
+<!-- Presenter: Navjot Singh Shienh | Allocated Time: 7:55 - 8:40 -->
 ## 10. Topic Partitioning & Tag Blocking (Experiment E6)
 - **Concept:** Compare only questions in the same tag group, assuming duplicates share tags.
 - **Blocking Mechanism (Contract Hook 2):**
@@ -150,7 +150,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Navjot Singh Shienh | Allocated Time: 9:00 - 9:55 -->
+<!-- Presenter: Navjot Singh Shienh | Allocated Time: 8:40 - 9:35 -->
 ## 11. Exact Verification & Candidate Re-Ranking (Experiment E4)
 - **Refinement Pipeline (Contract C4 $\to$ C5):**
   - LSH outputs candidate pairs with estimated Jaccard similarity `est_sim`.
@@ -164,7 +164,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Md Jubayer Khan | Allocated Time: 9:55 - 10:45 -->
+<!-- Presenter: Md Jubayer Khan | Allocated Time: 9:35 - 10:25 -->
 ## 12. Cluster Topology & Distributed Deployment
 - **Physical Testbed Topology:** two 16 GB laptops joined by a wired Gigabit link.
   - **Node A (Intel i7-13650HX):** HDFS NameNode and DataNode, Spark master and worker.
@@ -176,7 +176,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Md Jubayer Khan | Allocated Time: 10:45 - 11:40 -->
+<!-- Presenter: Md Jubayer Khan | Allocated Time: 10:25 - 11:20 -->
 ## 13. Baseline Comparison: Ours vs. Exact & Spark MLlib (E5)
 - **Exact all-pairs (two implementations, same pairs):** 4.9 million pairs at 10k questions, 98.8 million at 50k (355 s for the faster one); 100k was not run.
 - **One shared Super User sample (9,650 questions):**
@@ -189,7 +189,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Md Jubayer Khan | Allocated Time: 11:40 - 12:45 -->
+<!-- Presenter: Md Jubayer Khan | Allocated Time: 11:20 - 12:20 -->
 ## 14. Scalability Analysis: Cores, Machines and Data (Experiment E8)
 - **More cores (25% of the subset, one laptop, local files):** speedup 1.69, 2.92 and 3.47 on 2, 4 and 8 cores; efficiency 84%, 73% and 43%.
 - **What limits it:** three stages take 88% to 92% of the time; the median task slows from 1.54 s to 2.44 s; the longest task at 8 cores is 19% of the run. Amdahl serial share 0.16 (a rough fit).
@@ -199,7 +199,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Md Jubayer Khan | Allocated Time: 12:45 - 13:35 -->
+<!-- Presenter: Md Jubayer Khan | Allocated Time: 12:20 - 13:10 -->
 ## 15. Technical Challenges & Limitations
 - **Challenges**
   - *Very large buckets:* `size_limit(1000)` counts bucket sizes (one shuffle), then drops oversized buckets before pairs are built. It does not log what it drops.
@@ -211,7 +211,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 13:35 - 14:25 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 13:10 - 14:00 -->
 ## 16. Conclusions & Future Work
 - **Results:** on the full python subset (2,204,200 questions) LSH rules out 99.97% of pairs and reaches Recall@10 3.8%; shingles and signatures took 1,065 s, candidates and evaluation 3,571 s (`results/core_pipeline_summary.md`, `results/metrics.csv`).
 - **Theory holds:** measured LSH curves differ from the S-curve by 1 to 3 points on average.
@@ -221,7 +221,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: All Members | Allocated Time: 14:25 - 15:25 -->
+<!-- Presenter: All Members | Allocated Time: 14:00 - 15:00 -->
 ## 17. Individual Contributions
 - **Satyam Bhanot (WS1):** streaming ETL, dataset profile and answer key, evaluation library and error analysis, scaling scripts and analysis, repository checks.
 - **Iesrat Jahan (WS2):** shingling, MinHash and banded LSH with the bucket-policy and grouping hooks.

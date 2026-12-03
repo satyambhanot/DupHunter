@@ -5,8 +5,8 @@ Core-count (**Test A**) and second-machine (**Test B**) scaling runs on the 25% 
 ## Cluster Hardware & Conditions
 
 - **Laptop A (Master + Worker A):** Intel i7-13650HX, 8 cores / 8g worker, `spark.executor.memory=4g`, `spark.driver.memory=2g`.
-- **Laptop B (Worker B):** AMD Ryzen 8-core, 5g worker (`SPARK_WORKER_CORES=8`, `4` cores during `4+4`), `spark.executor.memory=4g`, `spark.driver.memory=2g`, local spill dir `/home/navjot/spark-tmp`.
-- **Conditions:** Both laptops plugged in on AC power, nothing else heavy running, fresh `spark-submit` application per run so Spark caching cannot carry over across runs.
+- **Laptop B (Worker B):** AMD Ryzen 8-core, 5g worker (`SPARK_WORKER_CORES=8`, `4` cores during `4+4`), `spark.executor.memory=4g`, `spark.driver.memory=2g`, local spill dir `<SPARK_TMP_DIR>`.
+- **Conditions:** Both laptops plugged in on AC power, nothing else heavy running, fresh `spark-submit` application per run so Spark caching cannot carry over across runs (`<DATA_DIR>` and `<SPARK_TMP_DIR>` denote local machine directories).
 
 ## Limits when comparing settings
 
@@ -33,7 +33,7 @@ Core-count (**Test A**) and second-machine (**Test B**) scaling runs on the 25% 
   ```
   (Repeated with `--cores 8+8` after setting Laptop B `SPARK_WORKER_CORES=8`.)
 - **Single-laptop Test B (`A:8` on Laptop A alone):** Same command on Laptop A with only Laptop A's worker attached (`--cores A:8`).
-- **Single-laptop Test A (`1, 2, 4, 8` cores on Laptop B alone):** Same `run_scaling.sh --test A` against Laptop B's standalone Spark master (`spark://127.0.0.1:7077`) reading the exported Python-subset Parquet locally (`file:///home/navjot/so-data/...`). The `A, 8, 0.25` runs also serve as `B:8` (8 cores on Laptop B alone at 25%).
+- **Single-laptop Test A (`1, 2, 4, 8` cores on Laptop B alone):** Same `run_scaling.sh --test A` against Laptop B's standalone Spark master (`spark://127.0.0.1:7077`) reading the exported Python-subset Parquet locally (`file://<DATA_DIR>/so-data/...`). The `A, 8, 0.25` runs also serve as `B:8` (8 cores on Laptop B alone at 25%).
 
 ## Event Log Mapping
 

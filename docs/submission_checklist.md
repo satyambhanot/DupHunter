@@ -41,11 +41,9 @@ shared with the instructor and the TA); nobody has yet posted that announcement 
       `git add -f docs/report/main.pdf` after the last text change) uploaded to D2L as one PDF
 - [ ] **Code**: link to https://github.com/satyambhanot/DupHunter (public) or a zip of the repository without `data/`,
       as the announcement says; `main` holds the final code (merge `dev` into `main` first)
-- [ ] **Data (required)**: package prepared and uploaded to D2L, in the form the instructor accepts. What the
-      instructor accepts is **not yet known**: the repository holds no data (the full dump is 68.9 GB); see
-      `docs/data_submission.md` for what exists and the question to ask
+- [ ] **Data (required)**: staging package of Super User Parquet, answer key, exports, `README_DATA.md` and `MANIFEST.sha256` prepared locally at `data/submission_package/` (355 MB, gitignored); final upload awaits instructor confirmation on what D2L accepts (full dump is 68.9 GB; see `docs/data_submission.md`)
 - [ ] **Slides** (`docs/presentation/deck.pptx` and `deck.pdf`) uploaded at least 12 hours before the presentation time
-- [ ] **Video**: all four members speak, 15:00 to 16:00 (the guidelines allow 15 to 20 minutes, the outline allots
-      15); uploaded to the D2L Dropbox; it is not committed to Git (#122)
+- [ ] **Video**: all four members speak, target 15:00 (15:00 satisfies both the 15 min course outline allocation and
+      the 15 to 20 min guideline window); uploaded to the D2L Dropbox; it is not committed to Git (#122)
 - [ ] `python scripts/check_submission.py` prints `ready to submit`
 - [ ] Confirmation screenshot of every D2L upload posted in issue #124 (hide anything private)

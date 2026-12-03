@@ -34,8 +34,9 @@ The raw 68.9 GB dump is not part of the package; the download link and `scripts/
 > tables of the `python` subset and the answer key, (b) a small sample plus the download and ETL scripts, or (c) only
 > the link and the scripts? Is there a size limit in the D2L Dropbox?
 
-## Open points
+## Staging package and open points
 
-- Who copies the Stack Overflow tables out of HDFS and how large they are (Md Jubayer Khan or Navjot Singh Shienh).
-- The D2L size limit, which decides between the options above.
-- A package may not be built until the instructor answers; a staging copy of items 1, 2 and 4 can be made now.
+A local staging copy of items 1, 2 and 4 is built at `data/submission_package/` on Satyam's laptop (gitignored by `data/*`; **355 MB**, **269 files** verified by `MANIFEST.sha256`, plus `README_DATA.md`). Nothing has been uploaded to D2L yet.
+
+- Who copies the Stack Overflow tables out of HDFS and how large they are (Md Jubayer Khan or Navjot Singh Shienh runs `hdfs dfs -du -h /data`).
+- Instructor confirmation on options (a), (b) or (c) above and the D2L Dropbox size limit, which decides whether Stack Overflow HDFS tables are added or the Super User staging package / scripts are uploaded.
