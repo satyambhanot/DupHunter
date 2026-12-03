@@ -44,6 +44,12 @@ def test_references_are_not_counted():
     assert cs.body_page_count(["a", "b", "c"]) == 3
 
 
+def test_references_in_the_middle_of_a_page_leave_that_page_in_the_body():
+    middle = "body text of the last section " * 30 + "\nReferences\n[1] a"
+    texts = ["intro"] + ["text"] * 12 + [middle] + ["[2] b"]
+    assert cs.body_page_count(texts) == 14
+
+
 def test_a_mention_of_references_in_running_text_does_not_end_the_body():
     texts = ["intro"] + ["we list the references at the end"] * 4
     assert cs.body_page_count(texts) == 5

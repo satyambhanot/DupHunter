@@ -68,11 +68,14 @@ Result = tuple[bool, str]
 
 
 def body_page_count(page_texts: list[str]) -> int:
-    """Pages before the first page that starts the references or an appendix (all pages if none)."""
+    """Pages of body text: before the references or an appendix, and the page where they start."""
     for number, text in enumerate(page_texts):
         # a heading line, not a mention in the running text; the first page is never the end
-        if number > 0 and _END_OF_BODY.search(text[:300]):
-            return number
+        found = _END_OF_BODY.search(text) if number > 0 else None
+        if found:
+            # near the top of the page: the page holds only references; lower down (the heading is
+            # in the middle of a column, as in a two-column report), the page still holds body text
+            return number if found.start() < 300 else number + 1
     return len(page_texts)
 
 
