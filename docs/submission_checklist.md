@@ -31,6 +31,8 @@ Change `planned` to `done` when the place exists and has been read by someone wh
 ## Hand-in (due December 4)
 
 - [ ] Final report PDF uploaded to D2L
+- [ ] Slides (`docs/presentation/deck.pdf`) and the pre-recorded video (15 to 20 minutes, all four members speak) uploaded to the D2L
+      Dropbox. The video is not committed to Git
 - [ ] Code: repository link submitted (the repository must be readable by the instructor and the TAs)
 - [ ] Data: the instructor has said what to submit (the full dump is 68.9 GB; the plan is the download script, the
       sample ids and small processed samples). The answer: _not asked yet_
