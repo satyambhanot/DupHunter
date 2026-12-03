@@ -4,7 +4,7 @@ This directory holds the master slide deck, the four workstream packs and the re
 final presentation of **DupHunter**. The guideline asks for 15 to 20 minutes; a teammate reported in #23 that the
 presentation is now a **pre-recorded video in which all four members speak**, with slides and video uploaded to the
 D2L Dropbox by December 4. Check the announcement on D2L before recording. The deck has 18 slides (title and 17)
-and is timed at 16:55.
+and is timed at 15:25.
 
 The slides to present and upload are in **`docs/presentation/deck.pptx`**, built on the University of Calgary
 "Dynamic" PowerPoint template, with the speaker script of each slide in its notes; `docs/presentation/deck.pdf` is
@@ -34,28 +34,29 @@ All 12 required content items of Section 8 of the Course Project Guidelines map 
 
 ---
 
-## 2. Rehearsal Timetable (target 16:55; allowed 15:00 to 20:00)
+## 2. Rehearsal Timetable (target 15:25; aim for 15:00 to 16:00, allowed 15:00 to 20:00)
 
 | Presenter | Slides | Start | End | Duration |
 |---|---|---|---|---|
 | **Satyam Bhanot** | title, 1 to 4 | 0:00 | 3:50 | 3 min 50 s |
-| **Iesrat Jahan** | 5 to 8 | 3:50 | 7:40 | 3 min 50 s |
-| **Navjot Singh Shienh** | 9 to 11 | 7:40 | 10:55 | 3 min 15 s |
-| **Md Jubayer Khan** | 12 to 15 | 10:55 | 15:05 | 4 min 10 s |
-| **Satyam Bhanot** | 16 | 15:05 | 15:55 | 50 s |
-| **All four** | 17 | 15:55 | 16:55 | 15 s each |
+| **Iesrat Jahan** | 5 to 8 | 3:50 | 7:15 | 3 min 25 s |
+| **Navjot Singh Shienh** | 9 to 11 | 7:15 | 9:55 | 2 min 40 s |
+| **Md Jubayer Khan** | 12 to 15 | 9:55 | 13:35 | 3 min 40 s |
+| **Satyam Bhanot** | 16 | 13:35 | 14:25 | 50 s |
+| **All four** | 17 | 14:25 | 15:25 | 15 s each |
 
 The times are also in the comments of `deck.md`, and `tests/test_presentation.py` checks that they run without a
 gap and end between 15:00 and 20:00. Draft scripts for every slide are in `docs/presentation/speaker_scripts.md`;
 each person rewrites their own in their own words.
 
-**Rehearsal checkpoints** (the video must stay between 15:00 and 20:00):
-- If the total is under 15:30, add a sentence from the Q&A guide below to the slides that you present.
-- If it is over 19:00, cut details from slides 4, 6 and 14 first.
-- If Satyam exceeds 4:15 in the first part, shorten slide 4.
-- If Iesrat exceeds 4:15, move the hash equation on slide 7 to the Q&A guide.
-- If Navjot exceeds 3:45, combine slides 10 and 11 into their key numbers.
-- If Jubayer exceeds 4:40, shorten slide 13.
+**Rehearsal checkpoints** (the video must stay between 15:00 and 20:00, and 15:00 to 16:00 fits both the guidelines and the 15 minutes
+in the course outline):
+- If the total is under 15:00, speak more slowly or add a sentence from the Q&A guide below to the slides that you present.
+- If it is over 16:00, cut details from slides 4, 6 and 14 first.
+- If Satyam exceeds 4:05 in the first part, shorten slide 4.
+- If Iesrat exceeds 3:40, move the hash equation on slide 7 to the Q&A guide.
+- If Navjot exceeds 2:55, combine slides 10 and 11 into their key numbers.
+- If Jubayer exceeds 3:55, shorten slide 13.
 
 ## 2a. Recording the video
 
