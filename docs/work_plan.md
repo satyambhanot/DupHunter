@@ -40,7 +40,7 @@ experiment (E1 to E8). Q1 to Q3 must be finished; SON blocking (Q4) is secondary
 | E5 | Baselines: exact search, Spark `MinHashLSH` | WS4 | #10, #11 | done; the 100,000-question exact search was not run |
 | E6 | SON tag blocking (secondary) | WS3 | #16, #17 | done |
 | E7 | Big LSH buckets (skew) | WS3 | #30 | done; bucket splitting (#41) closed as cut |
-| E8 | Scaling: cores, machines, data size | WS1 (scripts, analysis), WS4 (runs) | #15, #32 | tests A, B and C done; no recorded run on all of Stack Overflow (#43) |
+| E8 | Scaling: cores, machines, data size | WS1 (scripts, analysis), WS4 (runs) | #15, #32 | tests A, B and C done; the run on all of Stack Overflow was cut (#43) |
 
 **Cut order if time runs short:** the stretch issues first (#43 data-size and full Stack Overflow run, #41 bucket
 splitting, #40 TF-IDF), then SON blocking (#16, #17). A cut issue is closed as not planned with the reason.
