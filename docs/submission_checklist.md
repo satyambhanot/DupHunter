@@ -37,11 +37,14 @@ a student who misses the presentation gets zero for it, so all four members must
 D2L Dropbox. A teammate relayed a D2L announcement (video, slides, report as one PDF, code as a zip or a GitHub link
 shared with the instructor and the TA); nobody has yet posted that announcement in #124, so its details are unconfirmed.
 
-- [ ] **Report**: final PDF (`docs/report/main.pdf`, built with `scripts/build_report.sh`; Git ignores it, so add it with
-      `git add -f docs/report/main.pdf` after the last text change) uploaded to D2L as one PDF
-- [ ] **Code**: link to https://github.com/satyambhanot/DupHunter (public) or a zip of the repository without `data/`,
-      as the announcement says; `main` holds the final code (merge `dev` into `main` first)
-- [ ] **Data (required)**: staging package of Super User Parquet, answer key, exports, `README_DATA.md` and `MANIFEST.sha256` prepared locally at `data/submission_package/` (355 MB, gitignored); final upload awaits instructor confirmation on what D2L accepts (full dump is 68.9 GB; see `docs/data_submission.md`)
+- [ ] **Report**: final PDF (`docs/report/main.pdf`, built with `scripts/build_report.sh`; committing with
+      `git add -f docs/report/main.pdf` is optional repo hygiene once `#123` is complete) uploaded to D2L as one PDF
+- [ ] **Code**: link to https://github.com/satyambhanot/DupHunter (public, default branch `dev`) or `DupHunter_Group4_Code.zip`
+      without `data/` (merging into `main` is optional repo hygiene unless requested)
+- [ ] **Data (required)**: compact package `DupHunter_Group4_Data.zip` prepared per Professor Karami's confirmed scope
+      (dataset reference/link, `scripts/download_data.sh` with release 2026-09-30 & download dates, sample IDs, 50k
+      Super User processed sample + answer key + `pairs_e1`, and rebuild README; see `docs/data_submission.md`) and
+      uploaded to D2L once the Stack Overflow cluster download date is confirmed
 - [ ] **Slides** (`docs/presentation/deck.pptx` and `deck.pdf`) uploaded at least 12 hours before the presentation time
 - [ ] **Video**: all four members speak, target 15:00 (15:00 satisfies both the 15 min course outline allocation and
       the 15 to 20 min guideline window); uploaded to the D2L Dropbox; it is not committed to Git (#122)

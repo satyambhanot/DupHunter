@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 # Download a Stack Exchange site archive into data/raw/.
+# Source: https://archive.org/details/stackexchange_20260930 (CC BY-SA 4.0)
+# Dataset release: September 30, 2026 (stackexchange_20260930)
+# Project download dates:
+#   - superuser.com.7z: 2026-11-12
+#   - stackoverflow.com.7z: downloaded on cluster Laptop A prior to 2026-11-18 (exact date TBD by cluster owner)
 # Usage: scripts/download_data.sh superuser|stackoverflow
 set -euo pipefail
 
