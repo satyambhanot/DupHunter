@@ -6,7 +6,8 @@
 \paragraph{Features.} The ETL keeps three tables. Post records hold ids of the post, its parent and its
 owner, the post type, the creation time, a list of tags and a closed flag. Question text holds the id,
 creation time, tags, title and HTML body. Links hold an id, creation time, the two post ids and the link
-type. Our similarity features are sets of hashed words, built from titles in the full-size runs.
+type. That is 7, 5 and 5 columns, 17 in all, and files are partitioned by year. Our similarity features are
+sets of hashed words, built from titles in the full-size runs.
 % source: src/etl/schema.py; configs/full_run.json
 }
 
@@ -41,8 +42,9 @@ probability can be predicted and tuned through $b$ and $r$.
 
 \newcommand{\reportImplementation}{%
 \paragraph{Languages and libraries.} The system is written in Python and runs on Spark through PySpark,
-using DataFrames and, where we need our own per-partition code, RDDs. NumPy does the MinHash
-arithmetic, PyArrow defines and writes the ETL's Parquet tables, \texttt{xml.etree} parses the XML,
+using DataFrames and, where we need our own per-partition code, RDDs. NumPy \cite{harris2020numpy} does the MinHash
+arithmetic, PyArrow \cite{arrow} defines and writes the ETL's Parquet tables, shingles are hashed with Spark's
+built-in xxHash64 \cite{collet2012xxhash}, \texttt{xml.etree} parses the XML,
 \texttt{7z} decompresses the archive, and pandas and Matplotlib serve the analysis.
 % source: requirements.txt; src/similarity/minhash.py; src/etl/README.md
 
@@ -61,6 +63,30 @@ without editing it. Unit tests run in continuous integration.
 
 \paragraph{Code.} The source, configurations, results and run instructions are at
 \url{https://github.com/satyambhanot/DupHunter} (see \texttt{README.md}).
+}
+
+\newcommand{\reportExpected}{%
+\paragraph{Expected outcome.} From the theory, with $b=32$ bands of $r=4$ rows, a pair of titles with
+Jaccard similarity 0.5 becomes a candidate with probability 0.87 and a pair at 0.2 with probability 0.05.
+We therefore expected recall to depend mainly on how much the titles of duplicates overlap, and not on the
+hashing. With a limit on bucket size, we expected the work to grow about in step with the data.
+% source: $1-(1-s^r)^b$ with b=32, r=4
+}
+
+\newcommand{\reportLargerScale}{%
+\paragraph{A larger data set.} Over the measured range, ten times the data took 6.09 times as long, so time
+did not grow faster than the data. We did not measure beyond the 2,204,200 \texttt{python} questions. All
+24,133,975 Stack Overflow questions are 10.9 times as many; time in proportion to the data would be about
+11 hours on our two laptops, and the shuffle output about 1.3~TB, which we have not tested against their disks (one
+run was already lost to a full disk). This is an extrapolation from one decade of data, not a result.
+% source: results/e8_scaling/analysis/summary.csv (C, 8+8, 0.1 and 1.0); results/dataset_stats.md
+}
+
+\newcommand{\reportRelatedMore}{%
+\paragraph{Reproducibility and scale.} A reproducibility study \cite{silva2018reproducibility} found DupPredictor
+and Dupe hard to reproduce. Henzinger \cite{henzinger2006neardup} evaluated near-duplicate
+detection for web pages, and Vernica et al.\ \cite{vernica2010setjoin} proposed parallel set-similarity joins on
+MapReduce. We apply banded MinHash to questions and score recall against moderators' duplicate labels.
 }
 
 \newcommand{\reportScalingFigures}{%

@@ -30,11 +30,20 @@ Change `planned` to `done` when the place exists and has been read by someone wh
 
 ## Hand-in (due December 4)
 
-- [ ] Final report PDF uploaded to D2L
-- [ ] Slides (`docs/presentation/deck.pdf`) and the pre-recorded video (15 to 20 minutes, all four members speak) uploaded to the D2L
-      Dropbox. The video is not committed to Git
-- [ ] Code: repository link submitted (the repository must be readable by the instructor and the TAs)
-- [ ] Data: the instructor has said what to submit (the full dump is 68.9 GB; the plan is the download script, the
-      sample ids and small processed samples). The answer: _not asked yet_
+Source of the rules: the course outline (pages 2 to 5) says that the project **report, code and data** are due on
+the last day of classes, December 4, and that a team that does not submit **all three** gets a grade of zero for
+every member on the project components. Slides are due at least 12 hours before the scheduled presentation time, and
+a student who misses the presentation gets zero for it, so all four members must speak in the video. Files go to the
+D2L Dropbox. A teammate relayed a D2L announcement (video, slides, report as one PDF, code as a zip or a GitHub link
+shared with the instructor and the TA); nobody has yet posted that announcement in #124, so its details are unconfirmed.
+
+- [ ] **Report**: final PDF (`docs/report/main.pdf`, built with `scripts/build_report.sh`; Git ignores it, so add it with
+      `git add -f docs/report/main.pdf` after the last text change) uploaded to D2L as one PDF
+- [ ] **Code**: link to https://github.com/satyambhanot/DupHunter (public) or a zip of the repository without `data/`,
+      as the announcement says; `main` holds the final code (merge `dev` into `main` first)
+- [ ] **Data (required)**: staging package of Super User Parquet, answer key, exports, `README_DATA.md` and `MANIFEST.sha256` prepared locally at `data/submission_package/` (355 MB, gitignored); final upload awaits instructor confirmation on what D2L accepts (full dump is 68.9 GB; see `docs/data_submission.md`)
+- [ ] **Slides** (`docs/presentation/deck.pptx` and `deck.pdf`) uploaded at least 12 hours before the presentation time
+- [ ] **Video**: all four members speak, target 15:00 (15:00 satisfies both the 15 min course outline allocation and
+      the 15 to 20 min guideline window); uploaded to the D2L Dropbox; it is not committed to Git (#122)
 - [ ] `python scripts/check_submission.py` prints `ready to submit`
-- [ ] Confirmation screenshot of the D2L upload posted in issue #25
+- [ ] Confirmation screenshot of every D2L upload posted in issue #124 (hide anything private)

@@ -16,7 +16,7 @@ labelled pair for the error analysis.
 % source: src/etl/README.md; scripts/cluster/stages.py; docs/CONTRACTS.md
 
 \paragraph{Cluster.} Two laptops with 16~GB of memory each form a Spark 3.5.3 standalone cluster
-with Hadoop 3.3.6, joined by a wired Gigabit link. Laptop~A (Intel i7-13650HX) runs the Spark
+with Hadoop 3.3.6 \cite{shvachko2010hdfs}, joined by a wired Gigabit link. Laptop~A (Intel i7-13650HX) runs the Spark
 master, the HDFS NameNode, a worker and a DataNode; Laptop~B (AMD Ryzen~7 5800H) runs a worker and a
 DataNode. HDFS keeps two copies of each block. In the full core run Laptop~A gave 8 cores and 8~GB
 to its worker and Laptop~B 4 cores and 5~GB, with 4~GB per executor and 200 shuffle partitions.

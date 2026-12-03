@@ -7,6 +7,8 @@ Full Python-subset comparison on the 2-laptop Spark cluster (`192.168.50.10` 8c/
 
 ## Command
 
+`<DATA_DIR>` is the folder that holds your copy of the Parquet tables (on the cluster they are in HDFS).
+
 ```bash
 spark-submit \
   --master spark://192.168.50.10:7077 \
@@ -45,7 +47,7 @@ spark-submit \
   --py-files /tmp/src.zip \
   src/verification/buckets.py \
   --master spark://127.0.0.1:7077 \
-  --posts file:///home/navjot/so-data/posts_text \
+  --posts file://<DATA_DIR>/so-data/posts_text \
   --strategies none drop_common_shingles \
   --profile-only \
   --profile-out results/e7_buckets/bucket_profile.csv
