@@ -140,3 +140,107 @@ def test_powerpoint_deck_has_every_slide_with_speaker_notes():
         notes = [n for n in names if re.fullmatch(r"ppt/notesSlides/notesSlide\d+\.xml", n)]
     assert len(slides) == expected, f"deck.pptx has {len(slides)} slides, deck.md has {expected}"
     assert len(notes) == expected, "every slide of deck.pptx needs speaker notes"
+
+
+SPEAKERS = ("Satyam Bhanot", "Iesrat Jahan", "Md Jubayer Khan", "Navjot Singh Shienh")
+NOTE_LABELS = [
+    "Speaker:",
+    "Estimated time:",
+    "Section:",
+    "Script:",
+    "Animation cues:",
+    "Transition:",
+]
+
+
+def _script_sections() -> list[tuple[str, str]]:
+    """The (header, body) pairs of speaker_scripts.md that are slide scripts."""
+    text = Path("docs/presentation/speaker_scripts.md").read_text(encoding="utf-8")
+    sections = re.split(r"^## ", text, flags=re.M)[1:]
+    return [
+        (h, b)
+        for h, _, b in (s.partition("\n") for s in sections)
+        if h.startswith(("Title", "Slide"))
+    ]
+
+
+def _field(body: str, label: str) -> str:
+    start = body.index(label) + len(label)
+    nxt = [
+        body.index(other) for other in NOTE_LABELS if other != label and body.index(other) > start
+    ]
+    return body[start : min(nxt) if nxt else len(body)].strip()
+
+
+def test_every_slide_script_has_the_fixed_note_format():
+    """Speaker, estimated time, section, script, animation cues and transition, in this order."""
+    sections = _script_sections()
+    assert len(sections) == 18
+    for header, body in sections:
+        positions = [body.find(label) for label in NOTE_LABELS]
+        assert all(p >= 0 for p in positions), f"{header}: missing a note field"
+        assert positions == sorted(positions), f"{header}: note fields out of order"
+        assert body.startswith("Speaker: "), f"{header}: the notes start with the speaker"
+        assert _field(body, "Speaker:") in SPEAKERS
+        assert re.fullmatch(r"\d+:\d{2}", _field(body, "Estimated time:"))
+
+
+def test_each_speaker_has_one_continuous_section_and_there_are_three_handoffs():
+    """Satyam, Iesrat, Jubayer, Navjot in order; nobody returns; three handoffs."""
+    order = [_field(body, "Speaker:") for _, body in _script_sections()]
+    blocks = [name for i, name in enumerate(order) if i == 0 or name != order[i - 1]]
+    assert blocks == list(SPEAKERS)
+    handoffs = [h for h, body in _script_sections() if "Handoff:" in _field(body, "Transition:")]
+    assert len(handoffs) == 3
+
+
+def test_click_cues_match_the_animations_in_the_deck():
+    """[CLICK] in the script, the cue list and the real clickEffect count agree on every slide."""
+    with zipfile.ZipFile("docs/presentation/deck.pptx") as deck:
+        pres = deck.read("ppt/presentation.xml").decode()
+        rels = deck.read("ppt/_rels/presentation.xml.rels").decode()
+        targets = dict(re.findall(r'Id="(rId\d+)"[^>]*Target="([^"]+)"', rels))
+        targets.update({i: t for t, i in re.findall(r'Target="([^"]+)"[^>]*Id="(rId\d+)"', rels)})
+        ids = re.findall(r'<p:sldId [^>]*r:id="(rId\d+)"', pres)
+        real = [
+            len(re.findall(r'nodeType="clickEffect"', deck.read("ppt/" + targets[i]).decode()))
+            for i in ids
+        ]
+    sections = _script_sections()
+    assert len(real) == len(sections)
+    for (header, body), animations in zip(sections, real, strict=True):
+        script = _field(body, "Script:")
+        cues = re.findall(r"^- \[CLICK \d+\]", _field(body, "Animation cues:"), flags=re.M)
+        assert script.count("[CLICK]") == len(cues) == animations, header
+
+
+def test_estimated_times_follow_the_stated_formula():
+    """130 words a minute plus 1.5 s per click and handoff, within one second per slide."""
+    total = 0.0
+    for header, body in _script_sections():
+        script = _field(body, "Script:")
+        spoken = re.sub(r"\[CLICK\]", "", script).replace("((", "").replace("))", "")
+        handoff = 1 if "Handoff:" in _field(body, "Transition:") else 0
+        seconds = len(spoken.split()) * 60 / 130 + 1.5 * (script.count("[CLICK]") + handoff)
+        minutes, secs = _field(body, "Estimated time:").split(":")
+        assert abs(int(minutes) * 60 + int(secs) - seconds) <= 1, header
+        total += seconds
+    assert 15 * 60 <= total <= 16 * 60, f"full script is {total / 60:.1f} minutes"
+
+
+def test_presentation_and_report_sources_have_no_em_dashes():
+    paths = [
+        *Path("docs/slides").glob("*.md"),
+        *Path("docs/presentation").glob("*.md"),
+        *Path("docs/report").glob("*.tex"),
+        Path("scripts/build_presentation.py"),
+        Path("scripts/build_presentation_charts.py"),
+    ]
+    bad = [
+        str(p)
+        for p in paths
+        if "—" in p.read_text(encoding="utf-8")
+        or "---" in p.read_text(encoding="utf-8")
+        and p.suffix == ".tex"
+    ]
+    assert not bad, f"em dashes in {bad}"

@@ -2,15 +2,15 @@
 
 Numbering: the cover is unnumbered. Content slides show "SLIDE n OF 17" in the kicker, and the PDF page is n + 1 (for example slide 3 is PDF page 4). Appendix slides are A1 to A6.
 
-Timing: the full script lasts about 16:00 at a conservative 130 words a minute, and about 14:49 with every `((optional))` sentence removed. The guidelines say 15 to 20 minutes and the course outline allots 15 minutes per team, so the only length that satisfies both readings is 15:00. Aim for 15:00 to 15:15. The ordered cut list, with the running total after each cut, is at the end of `speaker_scripts.md`. These are calculations, not measurements: record a timed rehearsal before the final take. If the instructor confirms that 15 to 20 minutes is acceptable, the optional sentences can stay.
+Timing: the full script lasts about 15:24 at a conservative 130 words a minute, and about 14:12 with every `((optional))` sentence removed. The guidelines say 15 to 20 minutes and the course outline allots 15 minutes per team, so the only length that satisfies both readings is 15:00. Aim for 15:00 to 15:15. The ordered cut list, with the running total after each cut, is at the end of `speaker_scripts.md`. These are calculations, not measurements: record a timed rehearsal before the final take. If the instructor confirms that 15 to 20 minutes is acceptable, the optional sentences can stay.
 
 ## Rehearsal and recording checklist
 1. Open the final `.pptx` in PowerPoint and run Slide Show. Confirm the clicks per slide are 0, 2, 2, 2, 2, 1, 0, 2, 2, 2, 2, 2, 1, 3, 2, 2, 2, 0 (title, then slides 1 to 17). This was checked once automatically; check it again on the recording machine.
 2. Read the notes aloud once as a group. Replace any word a speaker cannot say comfortably, but keep the numbers.
 3. Rehearse with a timer. If the total is over 15:15, cut optional sentences in the order given in the cut list until you reach 15:00. If it is under 15:00, speak more slowly or put sentences back; do not add new content.
-4. Practise the six handoffs: Satyam to Iesrat (slide 3), Iesrat to Navjot (7), Navjot to Jubayer (10), Jubayer to Satyam (14), Satyam to Navjot (15), Navjot to everyone (16).
+4. Practise the three handoffs: Satyam to Iesrat (end of slide 4), Iesrat to Jubayer (end of slide 9), Jubayer to Navjot (end of slide 13). Each person speaks once, in this order: Satyam (title, slides 1 to 4), Iesrat (5 to 9), Jubayer (10 to 13), Navjot (14 to 17).
 5. On every graph slide, point to the axis first, then the key mark, then say what it means.
-6. Record in one quiet room per speaker or one shared room, with the same microphone level. Check the audio of each speaker before the full take.
+6. Record the four sections as four separate takes, one per speaker, and join them in order: Satyam, Iesrat, Jubayer, Navjot. Each take runs from the speaker's first slide to the end of their last slide, with the slides advancing as in the script. Use the same microphone level in every take, and leave about one second of silence at the start and end of each take so the joins are clean.
 7. Keep the appendix PDF open for questions. Do not read slide text aloud.
 8. After recording, check the video length, audio balance and that all four members speak.
 
@@ -30,7 +30,7 @@ Script sections are named "Slide n" in `speaker_scripts.md`; evidence files are 
 | 9 | Analysis of results | 5 to 10, 12, 13, 15 | Slides 5 to 10, 12, 13, 15 | `results/error_analysis/README.md` |
 | 10 | Challenges and limitations | 8, 12, 14, 15 | Slides 8, 12, 14, 15 | `docs/e8_runbook.md` |
 | 11 | Conclusions and future work | 16 | Slide 16 | `results/metrics.csv` |
-| 12 | Individual contributions | 17 | Slide 17 | `docs/slides/README.md` (team confirmation pending) |
+| 12 | Individual contributions | 17 | Slide 17 | `docs/slides/README.md` (team confirmation pending). Navjot reads it for all four members. |
 
 Rubric criteria: problem and motivation (title, 1); dataset and preprocessing (2); methodology (3 to 7, 9, 10); implementation and system design (4, 8, 11, 13); results and analysis (5 to 13, 15); understanding and Q&A (14, 15, appendix); organization and quality (whole deck, slide 3 roadmap); individual contribution (17).
 

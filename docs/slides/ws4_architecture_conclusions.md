@@ -1,7 +1,7 @@
 # WS4 slide pack: system, baselines and conclusions
 
 Presenter: Md Jubayer Khan. Content for the deck that WS2 assembles (issue #23). One slide per `##` heading:
-at most 5 bullets, a figure line (`—` when there is none) and speaker notes. Numbers come from `results/`
+at most 5 bullets, a figure line (`none` when there is none) and speaker notes. Numbers come from `results/`
 and `docs/e8_runbook.md`. Speedup is on the WS1 slides.
 
 ## System and cluster
@@ -12,7 +12,7 @@ and `docs/e8_runbook.md`. Speedup is on the WS1 slides.
 - Laptop A (Intel i7-13650HX) is master and worker; Laptop B (Ryzen 7 5800H) is the second worker.
 - Spark event logs give run time, stage time, shuffle volume and task times.
 
-Figure: —
+Figure: none
 
 Notes: A saved output after every stage means a later stage, for example the evaluation, can be repeated
 alone.
@@ -24,7 +24,7 @@ alone.
 - 740,022,352 candidates; 99.97% of all pairs are never compared.
 - Recall@10 is 3.8%; the default (b=16, r=8) reaches 1.2% with 11,725,463 candidates.
 
-Figure: —
+Figure: none
 
 Notes: At most 976 MB of execution memory in one task. Do not explain the lower recall at full size by the
 bucket limit alone: there are also more candidates for the same ten places, and we did not separate them.
@@ -37,7 +37,7 @@ bucket limit alone: there are also more candidates for the same ten places, and 
 - Our b=64, r=2: Recall@10 0.338, but almost as many candidates as exact search.
 - Spark at J at least 0.6 returns 99 pairs; its cutoff explains most of its low recall.
 
-Figure: —
+Figure: none
 
 Notes: Do not rank the methods by run time: two runs of the same command differed by up to 4.6 times.
 
@@ -49,7 +49,7 @@ Notes: Do not rank the methods by run time: two runs of the same command differe
 - SON blocking cut candidates by 60% but run time by 8%, and lost recall.
 - Ten times the data took 6.09 times as long on two laptops.
 
-Figure: —
+Figure: none
 
 Notes: Scope changes to say aloud: tag experts, stream counting and the AI-impact study were dropped;
 bucket splitting was implemented but not run at full size, and the pipeline was not run on all of Stack Overflow.

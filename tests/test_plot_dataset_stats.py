@@ -66,7 +66,7 @@ def problems(markdown: str, root: Path = ROOT) -> list[str]:
         figure = re.search(r"^Figure: (.+)$", body, flags=re.M)
         if not figure:
             found.append(f"{title}: no Figure line")
-        elif figure.group(1).strip() != "—" and not (root / figure.group(1).strip()).exists():
+        elif figure.group(1).strip() != "none" and not (root / figure.group(1).strip()).exists():
             found.append(f"{title}: figure {figure.group(1).strip()} does not exist")
         if "Notes:" not in body:
             found.append(f"{title}: no speaker notes")

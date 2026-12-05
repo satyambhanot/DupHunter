@@ -552,7 +552,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     rs = ps.add_run()
     rs.text = (
         "Custom MinHash & Banded LSH Across 2.2 Million Stack Overflow Questions\n"
-        "ENSF 612: Engineering Large-Scale Data Analytics Systems — Group 4"
+        "ENSF 612: Engineering Large-Scale Data Analytics Systems, Group 4"
     )
     rs.font.name = FONT_MAIN
     rs.font.size = Pt(16)
@@ -565,10 +565,10 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
             el.getparent().remove(el)
 
     team_lines = [
-        f"{_format_name('Satyam Bhanot', ucids)} — WS1: Streaming ETL, Answer Key & Eval",
-        f"{_format_name('Iesrat Jahan', ucids)} — WS2: Shingling, MinHash & Banded LSH",
-        f"{_format_name('Navjot Singh Shienh', ucids)} — WS3: Verification, TF-IDF & Buckets",
-        f"{_format_name('Md Jubayer Khan', ucids)} — WS4: Spark/HDFS Cluster, E5 & Core Run",
+        f"{_format_name('Satyam Bhanot', ucids)} (WS1): Streaming ETL, Answer Key & Eval",
+        f"{_format_name('Iesrat Jahan', ucids)} (WS2): Shingling, MinHash & Banded LSH",
+        f"{_format_name('Navjot Singh Shienh', ucids)} (WS3): Verification, TF-IDF & Buckets",
+        f"{_format_name('Md Jubayer Khan', ucids)} (WS4): Spark/HDFS Cluster, E5 & Core Run",
     ]
     _add_card(
         s1,
@@ -1232,8 +1232,8 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         prs,
         "Act III · Experiment E7: Skew Mitigation",
         (
-            "Big-Bucket Skew (E7): 659 Buckets Hold 89.9% of All 8.17B Pairs — Why "
-            "Pruning Is Mandatory"
+            "Big-Bucket Skew (E7): 659 Buckets Hold 89.9% of All 8.17B Pairs, So a "
+            "Size Limit Is Needed"
         ),
         "Sources: results/e7_buckets/bucket_profile.csv, results/e7_buckets/bucket_comparison.csv",
         scripts.get(8, ""),
@@ -1265,7 +1265,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         title="vs. drop_common_shingles(0.05)*",
         body=[
             (
-                "**2,261 s** (`-25.5%`), `578.1M` cands, `4.75%` R@10 — but slowest task "
+                "**2,261 s** (`-25.5%`), `578.1M` cands, `4.75%` R@10, but slowest task "
                 "spiked **2.7x** to **403.5 s**."
             ),
         ],
@@ -1440,7 +1440,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
             1.48,
             5.75,
             1.65,
-            title="Laptop A  —  Master, NameNode, Worker & DataNode",
+            title="Laptop A: Master, NameNode, Worker & DataNode",
             body=[
                 "Intel i7-13650HX (14C/20T), 16 GB DDR5",
                 "Core allocation: **8 cores, 8 GB** worker (`4 GB`/executor)",
@@ -1459,7 +1459,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
             3.65,
             5.75,
             1.55,
-            title="Laptop B  —  Spark Worker & HDFS DataNode",
+            title="Laptop B: Spark Worker & HDFS DataNode",
             body=[
                 "AMD Ryzen 7 5800H (8C/16T), 16 GB RAM",
                 "Core allocation: **4 cores, 5 GB** (`8 cores` in E8 scaling)",
@@ -1586,7 +1586,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     s13 = _setup_content_slide(
         prs,
         "Act IV · Experiment E5: Baseline Comparison",
-        "Baselines (E5): 47x Fewer Candidates Than Exact Search Without MLlib's Cutoff Trap",
+        "Baselines (E5): 47x Fewer Candidates Than Exact Search, at Lower Recall",
         (
             "Sources: results/e5_baselines/shared_sample.csv (9,650 SU Q), "
             "results/e5_baselines/runs.csv"
@@ -1813,8 +1813,8 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     # ---- Slide 16 (15: Error Analysis Flagship) ----
     s16 = _setup_content_slide(
         prs,
-        "Act V · Error Analysis & Scientific Diagnosis",
-        "Error Analysis: Why Recall@10 Is 3.8% — Lexical Title Ceiling & Pair-Loss Funnel",
+        "Act V · Error Analysis",
+        "Error Analysis: Why Recall@10 Is 3.8% (Lexical Title Ceiling & Pair-Loss Funnel)",
         (
             "Sources: results/error_analysis/README.md, recall_by_similarity.csv, "
             "results/e7_buckets/bucket_comparison.csv"
@@ -1868,11 +1868,11 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     )
     _add_click_appear_animations(s16, [c16_funnel, c16_hon])
 
-    # ---- Slide 17 (16: Conclusions & Future Work — Navjot) ----
+    # ---- Slide 17 (16: Conclusions & Future Work) ----
     s17 = _setup_content_slide(
         prs,
         "Act V · Synthesis & Roadmap",
-        "Conclusions & Future Work: Verified Sub-Quadratic Pruning Ready for Semantic Recall",
+        "Conclusions & Future Work: 99.97% Pruning Confirmed, Semantic Matching Next",
         "Sources: results/metrics.csv, core_pipeline_summary.md, e3/e4/e6/e7/e8 results",
         scripts.get(16, ""),
     )
@@ -1882,7 +1882,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         1.48,
         12.22,
         2.55,
-        title="Verified Research & Systems Conclusions",
+        title="Conclusions",
         body=[
             (
                 "**1. Sub-Quadratic Pruning at Scale:** Pruned **99.97%** of `2.43T` pairs "
@@ -1890,7 +1890,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
                 "peak task mem)."
             ),
             (
-                "**2. Theory Validated End-to-End:** MinHash SD (`0.049` vs. `0.044`), LSH "
+                "**2. Theory Matches Measurements:** MinHash SD (`0.049` vs. `0.044`), LSH "
                 "S-curves (`0.9–3.1 pp` MAE), and candidate rate (`8.3%` vs. `9.4%` theory) "
                 "hold on real text."
             ),
@@ -1916,7 +1916,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         4.15,
         12.22,
         2.09,
-        title="Concrete Future Work",
+        title="Future Work",
         body=[
             (
                 "**1. Hybrid Semantic + Lexical Retrieval:** Combine fast MinHash-LSH "
@@ -1945,7 +1945,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     )
     _add_click_appear_animations(s17, [c17_top, c17_bot])
 
-    # ---- Slide 18 (17: Individual Contributions — All 4) ----
+    # ---- Slide 18 (17: Individual Contributions) ----
     s18 = _setup_content_slide(
         prs,
         "Act V · Team Ownership & Reproducibility",
@@ -1959,7 +1959,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         1.48,
         5.95,
         2.02,
-        title=f"{_format_name('Satyam Bhanot', ucids)}  —  WS1",
+        title=f"{_format_name('Satyam Bhanot', ucids)} (WS1)",
         body=[
             (
                 "Streaming XML-to-Parquet ETL (`7z x -so`), Super User profile and "
@@ -1977,7 +1977,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         1.48,
         5.95,
         2.02,
-        title=f"{_format_name('Iesrat Jahan', ucids)}  —  WS2",
+        title=f"{_format_name('Iesrat Jahan', ucids)} (WS2)",
         body=[
             (
                 "Custom HTML/code-aware shingling (E1), modular universal-hash MinHash "
@@ -1995,7 +1995,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         3.68,
         5.95,
         2.02,
-        title=f"{_format_name('Navjot Singh Shienh', ucids)}  —  WS3",
+        title=f"{_format_name('Navjot Singh Shienh', ucids)} (WS3)",
         body=[
             (
                 "Exact Jaccard verification and TF-IDF re-ranking (E4), SON and tag blocking "
@@ -2013,7 +2013,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         3.68,
         5.95,
         2.02,
-        title=f"{_format_name('Md Jubayer Khan', ucids)}  —  WS4",
+        title=f"{_format_name('Md Jubayer Khan', ucids)} (WS4)",
         body=[
             (
                 "Spark Master and HDFS cluster setup on Laptop A, Stack Overflow ingestion "
