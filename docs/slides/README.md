@@ -2,7 +2,7 @@
 
 This directory holds the master slide specifications, speaker scripts, and rehearsal documentation for the final **DupHunter** presentation (**ENSF 612, Group 4**).
 
-- **Main Presentation (`docs/presentation/deck.pptx`, exported as `deck.pdf`):** 18 slides (Title Slide + Slides 1–17), timed at **15:00 exact** to satisfy both the **Course Outline** (15 minutes) and **Project Guidelines §8** (15–20 minutes). Built on the University of Calgary "Dynamic" slide master with speaker scripts in each slide's notes and presentation-grade figures generated from committed `results/*.csv` tables via `scripts/build_presentation_charts.py`.
+- **Main Presentation (`docs/presentation/deck.pptx`, exported as `deck.pdf`):** 18 slides (Title Slide + Slides 1–17), scheduled at **16:00** with every optional sentence and about 14:49 without them (cut list in `speaker_scripts.md`; the only length that satisfies both readings is **15:00**) to satisfy both the **Course Outline** (15 minutes) and **Project Guidelines §8** (15–20 minutes). Built on the University of Calgary "Dynamic" slide master with speaker scripts in each slide's notes and presentation-grade figures generated from committed `results/*.csv` tables via `scripts/build_presentation_charts.py`.
 - **Technical Q&A Appendix (`docs/presentation/appendix.pptx`, exported as `appendix.pdf`):** 6 dedicated backup slides (`A1`–`A6`) kept outside the timed 18-slide main deck so Q&A defense evidence (equations, full 14-option E1 trade-off, `102,878`-pair error-analysis table, E5 fairness analysis, E8 three-runtime reconciliation, and reproducibility/data-package scope) does not crowd the 15-minute presentation or violate repository slide/file-size checks.
 - **Submission Copies (`data/final_submission/`):** `DupHunter_Group4_Presentation.{pptx,pdf}` and `DupHunter_Group4_Presentation_Appendix.{pptx,pdf}` add the four team members' University of Calgary IDs on Slide 1 and Slide 18 at build time (omitted from tracked git files to satisfy `tests/test_repo_hygiene.py`).
 
@@ -39,20 +39,20 @@ All 12 required items of **Course Project Guidelines §8** (listed verbatim belo
 
 ---
 
-## 2. Rehearsal Timetable (Target 15:00 Exact; Balanced Participation)
+## 2. Rehearsal Timetable (Scheduled 16:00 at 130 words a minute; Balanced Participation)
 
 | Presenter | Assigned Slides | Start | End | Duration | Share |
 |---|---|---:|---:|---:|---:|
-| **Satyam Bhanot** | Title, Slides 1–3; Slide 15; Slide 17 share | 0:00 / 12:15 | 2:55 / 13:15 | 4 min 10 s | 27.8% |
-| **Iesrat Jahan** | Slides 4–7; Slide 17 share | 2:55 | 6:05 | 3 min 25 s | 22.8% |
-| **Navjot Singh Shienh** | Slides 8–10; Slide 16; Slide 17 share | 6:05 / 13:15 | 8:40 / 14:00 | 3 min 35 s | 23.9% |
-| **Md Jubayer Khan** | Slides 11–14; Slide 17 share | 8:40 | 12:15 | 3 min 50 s | 25.6% |
-| **All four** | Slide 17 (merged above, ~15 s each) | 14:00 | 15:00 | 60 s | — |
+| **Satyam Bhanot** | Title, Slides 1–3; Slide 15; Slide 17 share | 0:00 / 12:55 | 2:55 / 14:10 | 4 min 25 s | 27.6% |
+| **Iesrat Jahan** | Slides 4–7; Slide 17 share | 2:55 | 6:25 | 3 min 45 s | 23.4% |
+| **Navjot Singh Shienh** | Slides 8–10; Slide 16; Slide 17 share | 6:25 / 14:10 | 9:05 / 15:00 | 3 min 45 s | 23.4% |
+| **Md Jubayer Khan** | Slides 11–14; Slide 17 share | 9:05 | 12:55 | 4 min 5 s | 25.5% |
+| **All four** | Slide 17 (merged above, ~15 s each) | 15:00 | 16:00 | 60 s | — |
 
-Scripts in `docs/presentation/speaker_scripts.md` hold about 1,800 spoken words, which is 14 to 15 minutes at 120 to 125 wpm plus about one second per `[CLICK]`; confirm the **15:00** target with a timed recording. *(Note: Navjot's assignment on Slide 16 is subject to final team confirmation during rehearsal.)*
+Scripts in `docs/presentation/speaker_scripts.md` hold about 1,900 spoken words. At a conservative 130 words a minute plus 1.5 s per click and handoff they last about 16:00; removing the `((optional))` sentences (ordered cut list at the end of that file) gives about 14:49. The guidelines say 15 to 20 minutes and the outline allots 15, so aim for 15:00 to 15:15. Only a timed recording confirms the real duration. *(Note: Navjot's assignment on Slide 16 is subject to final team confirmation during rehearsal.)*
 
 **Rehearsal & Recording Checklist (Student-Executed):**
-1. Open `DupHunter_Group4_Presentation.pptx` in Microsoft PowerPoint and step through **Slide Show Mode** to verify every progressive click animation (`[CLICK]` cues on Slides 1, 2, 4, 7, 8, 9, 10, 11, 13, 15 in content numbering) and ensure total spoken + click duration lands between **15:00 and 16:00**.
+1. Open `DupHunter_Group4_Presentation.pptx` in Microsoft PowerPoint and step through **Slide Show Mode** to verify every progressive click animation (`[CLICK]` cues on Slides 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; slides 6 and 17 have none) and ensure total spoken + click duration lands at about **15:00** (cut optional sentences in order if longer).
 2. Keep `DupHunter_Group4_Presentation_Appendix.{pptx,pdf}` ready in a second window during live Q&A or defense.
 3. Verify the recorded video plays cleanly with balanced audio across all four team members before uploading deliverables to D2L.
 
@@ -66,7 +66,7 @@ Every figure and numerical claim in the main deck and appendix traces strictly t
 |---|---|---|
 | 1 (Problem) | `24,133,975` SO Q; `2,204,200` Python Q; $\binom{N}{2}=2.43 \times 10^{12}$ (theory); `740.0M` cands (`99.97%` RR); `s02_quadratic_scale.png` | `results/dataset_stats.md`, `results/metrics.csv`, arithmetic |
 | 2 (Data & ETL) | `68.9 GB` raw; `516,669` SU Q (`50.9 s` ETL for `1.27M` posts); `102,878` Python dup pairs; `14,639` SU pairs (`849` swapped, `1` equal-time); `s03_questions_per_year.png` | `results/dataset_stats.md`, `results/dataset/superuser_etl/`, `results/e7_buckets/bucket_comparison.csv` |
-| 3 (Evaluation) | Macro `3.78%` vs. pair `3.6%` Recall@10; lower-bound Precision@K; Reduction Ratio, MAP, NDCG@10 | `src/evaluation/README.md`, `results/error_analysis/README.md`, `results/metrics.csv` |
+| 3 (Experimental Design & Evaluation) | Nine-study roadmap (E1–E8 and the core run, with slide pointers); Macro `3.78%` vs. pair `3.6%` Recall@10; Reduction Ratio `99.97%`; MAP `0.0230`, NDCG@10 `0.0260`; lower-bound Precision@10 `0.41%` | `src/evaluation/README.md`, `results/error_analysis/README.md`, `results/metrics.csv` |
 | 4 (Architecture) | Contract pipeline `C1–C5`; custom `mapPartitions`; `1,024 B/sig`; `70.5M` band entries; complexity bounds | `docs/CONTRACTS.md`, `results/e2_signature/cost.csv`, `results/e7_buckets/bucket_profile.csv` |
 | 5 (E1 Shingling) | `14` options on `4,000` SU pairs; `word1_title` (`35.2%` $\ge 0.2$, `8.95%` $\ge 0.4$, `9.6` sh/Q, `0.896` AUC) vs. `word1_title_body_drop5` (`0.957` AUC, `11.8%` $\ge 0.2$, `30.8` sh/Q); `s06_e1_representation.png` | `results/e1_representation/options.csv` |
 | 6 (E2 MinHash) | Universal hash mod $2^{31}-1$; $n=128$ SD `0.049` vs. `0.044` theory at $s=0.51$, `|bias| < 0.005`, `5.12 MB` / `0.59 s` for `5k` Q; `s07_e2_minhash.png` | `results/e2_signature/accuracy.csv`, `results/e2_signature/cost.csv` |
@@ -94,7 +94,7 @@ Every answer relies strictly on committed results, explicitly marking unmeasured
 - **Defense:** Measured S-curve probabilities differ from $1-(1-s^r)^b$ by only `0.9–3.1` percentage points on average (up to ~10 pp in sparse bins of 40–85 pairs). Measured rates slightly trail prediction above `J = 0.4` partly because theory is evaluated at bin midpoints while empirical pairs skew toward the lower edge of each bin (`results/e3_lsh_real/README.md`).
 
 ### Q3: Why is Recall@10 only `3.8%` on the 2.2M Stack Overflow run — did LSH or `size_limit(1000)` fail? (Appendix A3)
-- **Defense:** Neither indicates an LSH bug, though `size_limit`-only loss was not isolated separately. S-curve theory applied to the exact title Jaccard distribution of all `102,878` pairs expects only **9,702 (9.4%)** candidates even with **no bucket limit**, because **71.3%** of duplicates have title `J < 0.2` and **96.2% of misses** sit below `s = 0.38`. LSH emitted **8,535 (8.3%)** candidates; ranking then placed `3,697` (`3.6%` pair-level / `3.78%` macro) into top-10, while reaching **96.2%** top-10 recall when `J >= 0.8` (`100%` of `92` identical-title pairs). The `~1.1 pp` candidate difference between `9.4%` theory and `8.3%` observed reflects all unisolated losses combined, including `size_limit(1000)` and MinHash estimation variance (`results/error_analysis/README.md`).
+- **Defense:** Neither indicates an LSH bug, though `size_limit`-only loss was not isolated separately. S-curve theory applied to the exact title Jaccard distribution of all `102,878` pairs expects only **9,702 (9.4%)** candidates even with **no bucket limit**, because **71.3%** of duplicates have title `J < 0.2` and **96.2% of misses** sit below `s = 0.38`. LSH emitted **8,535 (8.3%)** candidates; ranking then placed `3,697` (`3.6%` pair-level / `3.78%` macro) into top-10, while reaching **96.2%** top-10 recall when `J >= 0.8` (`100%` of `92` identical-title pairs). The `~1.1 pp` candidate difference between `9.4%` theory and `8.3%` observed was not isolated, so we do not attribute it to a single cause (`results/error_analysis/README.md`). At `J = 0.2` the S-curve `1-(1-s^4)^32` gives a candidate probability of about `5%` and at `J = 0.38` about `50%`, so pairs with few shared title words are rarely proposed, but that is a probability, not an impossibility.
 
 ### Q4: Why handle big buckets by dropping `>1,000` instead of salting/splitting or pruning shingles? (Appendix A3/A5)
 - **Defense:** Without a limit, `659` buckets (`0.0014%`) generate `89.92%` of all `8.17B` bucket pairs (`results/e7_buckets/bucket_profile.csv`). Splitting/salting preserves all quadratic work (growing total comparisons by ~1/3 at 3 chunks, `src/verification/README.md`) and was not benchmarked at full scale. `drop_common_shingles(0.05)` ran in `2,261 s` (`4.75%` R@10) vs. `3,034 s` (`3.78%` R@10), but ran *without* a size limit and changed the shingles — and its slowest task still spiked **2.7×** to `403.5 s` (`results/e7_buckets/bucket_comparison.csv`).
@@ -109,7 +109,8 @@ Every answer relies strictly on committed results, explicitly marking unmeasured
 
 ## 5. Artifact Files
 
-- `docs/slides/deck.md`: Master 18-slide Markdown source (`0:00–15:00` timing metadata, CI-checked keywords and `results/` citations).
+- `docs/presentation/recording_guide.md`: final recording checklist, numbering note, requirement traceability matrix and extra Q&A answers.
+- `docs/slides/deck.md`: Master 18-slide Markdown source (`0:00–16:00` timing metadata, CI-checked keywords and `results/` citations).
 - `docs/presentation/speaker_scripts.md`: Paced delivery scripts (~120–125 wpm with `[CLICK]` and `[HANDOFF]` cues).
 - `scripts/build_presentation_charts.py`: Reproducible generator reading `results/*.csv` into `docs/presentation/assets/*.png`.
 - `scripts/build_presentation.py`: Programmatic builder generating `docs/presentation/deck.pptx` (18 slides), `docs/presentation/appendix.pptx` (6 slides), and UCID-tagged submission decks under `data/final_submission/` when supplied on the CLI.

@@ -47,6 +47,8 @@ C_AMBER = RGBColor(0xB4, 0x53, 0x09)
 C_AMBER_BG = RGBColor(0xFE, 0xF3, 0xC7)
 
 FONT_MAIN = "Calibri"
+# Content slides show "SLIDE n OF 17" in the kicker; the cover is unnumbered, so PDF page = n + 1.
+SLIDE_NUMBERING = {"total": 0}
 P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
 
 
@@ -130,13 +132,16 @@ def _setup_content_slide(
     r.font.color.rgb = C_WHITE
 
     # Section kicker above title (UCalgary Gold on red header banner)
+    kicker_text = kicker.upper()
+    if SLIDE_NUMBERING["total"]:
+        kicker_text += f"  ·  SLIDE {len(prs.slides) - 1} OF {SLIDE_NUMBERING['total']}"
     _add_textbox(
         slide,
         0.55,
         0.08,
         10.5,
         0.26,
-        kicker.upper(),
+        kicker_text,
         size=10,
         bold=True,
         color=C_GOLD,
@@ -525,6 +530,7 @@ def _add_click_appear_animations(slide, click_groups: list[list]) -> None:
 
 
 def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None = None) -> None:
+    SLIDE_NUMBERING["total"] = 17
     prs = Presentation(str(template))
     _clear_slides(prs)
     scripts = _load_speaker_scripts()
@@ -669,7 +675,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         2.75,
         0.88,
         title="Raw Archive (Volume & Variety)",
-        body=["**68.9 GB** SO .7z (2026-09-30)", "Text, HTML code, PostLinks graph"],
+        body=["**68.9 GB** SO .7z (to 2026-09-30)", "Text, HTML code, PostLinks graph"],
         fill=C_BG,
         border=C_LINE,
         title_size=11.5,
@@ -753,117 +759,151 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     )
     _add_click_appear_animations(s3, [b_c1 + [a3_1], g3_c6])
 
-    # ---- Slide 4 (3: Evaluation Methodology) ----
+    # ---- Slide 4 (3: Experimental Design & Evaluation Metrics) ----
     s4 = _setup_content_slide(
         prs,
-        "Act I · Evaluation Framework",
-        "Evaluation Methodology: Balancing Pruning Ratio Against Macro & Pair-Level Recall",
-        "Sources: src/evaluation/README.md, results/metrics.csv, results/error_analysis/README.md",
+        "Act I · Experimental Design & Evaluation Metrics",
+        "Nine Studies, One Question Each, Scored by Recall@10 and Work Saved",
+        "Sources: configs/, src/evaluation/README.md, results/metrics.csv (core run, 100% data)",
         scripts.get(3, ""),
     )
-    _add_card(
+    col_w, col_gap = 3.94, 0.20
+    columns = [
+        (
+            "I · Build the matcher",
+            C_RED,
+            [
+                ("E1 · Text representation", "Which text becomes shingles?", 5),
+                ("E2 · Signature length", "How many hash functions are enough?", 6),
+                ("E3 · Bands and rows", "Which b and r keep recall at low cost?", 7),
+            ],
+        ),
+        (
+            "II · Control cost and ranking",
+            C_BLUE,
+            [
+                ("E7 · Big buckets", "What should we do with huge buckets?", 8),
+                ("E6 · Tag blocking", "Can topic groups prune more, safely?", 9),
+                ("E4 · Verification", "Do exact Jaccard or TF-IDF help ranking?", 10),
+            ],
+        ),
+        (
+            "III · Prove it at scale",
+            C_GREEN,
+            [
+                ("Core run · 2.2M questions", "Locked setting on two laptops.", 11),
+                ("E5 · Baselines", "Better than exact search and Spark?", 12),
+                ("E8 · Scaling", "How does it scale with cores and data?", 13),
+            ],
+        ),
+    ]
+    for ci, (head, color, chips) in enumerate(columns):
+        x = 0.55 + ci * (col_w + col_gap)
+        _add_card(
+            s4,
+            x,
+            1.40,
+            col_w,
+            0.36,
+            title=head,
+            fill=color,
+            border=color,
+            title_color=C_WHITE,
+            title_size=13,
+            rounded=False,
+        )
+        if ci < 2:
+            _add_arrow(s4, x + col_w + 0.01, 1.58, x + col_w + col_gap - 0.01, 1.58, C_SLATE)
+        for ki, (name, question, slide_no) in enumerate(chips):
+            _add_card(
+                s4,
+                x,
+                1.84 + ki * 0.96,
+                col_w,
+                0.86,
+                title=name,
+                body=[f"{question}  → slide {slide_no}"],
+                accent=color,
+                title_size=13,
+                body_size=12,
+            )
+    score_head = _add_textbox(
         s4,
         0.55,
-        1.48,
-        5.95,
-        1.98,
-        title="1. Recall@K  (K = 1, 5, 10)",
-        body=[
-            (
-                "**Macro Recall@K (Primary):** per-question share |top-K intersect R_q| / "
-                "|R_q| averaged over duplicate queries (**3.78%** / 3.8% core run)."
-            ),
-            (
-                "**Pair-Level Recall@K:** counts every answer-key pair once (**3.6%** across "
-                "102,878 pairs). Queries with zero candidates score 0."
-            ),
-        ],
-        accent=C_RED,
-        title_size=14,
-        body_size=12.5,
+        4.72,
+        12.22,
+        0.32,
+        "Every study uses the same scorecard, because reduction or recall alone is trivial:",
+        size=13,
+        bold=True,
+        color=C_DARK,
     )
-    _add_card(
-        s4,
-        6.82,
-        1.48,
-        5.95,
-        1.98,
-        title="2. Reduction Ratio  (Work Saved)",
-        body=[
-            "**Formula:** RR = 1 - |Candidates| / [N(N-1)/2]",
-            (
-                "Measures fraction of the theoretical all-pairs space never materialized "
-                "(**99.97%** on 2.2M Q)."
-            ),
-            "Must pair with Recall@K: high RR alone is trivial.",
-        ],
-        accent=C_BLUE,
-        title_size=14,
-        body_size=12.5,
-    )
-    _add_card(
-        s4,
-        0.55,
-        3.68,
-        5.95,
-        1.92,
-        title="3. Order-Aware Ranking Metrics",
-        body=[
-            (
-                "**MAP (Mean Average Precision):** rewards placing known originals higher in "
-                "the candidate list (**0.0230** core run)."
-            ),
-            "**NDCG@10:** binary relevance with log rank discount (**0.0260** core run).",
-        ],
-        accent=C_DARK,
-        title_size=14,
-        body_size=12.5,
-    )
+    card_w, card_gap = 2.95, 0.14
+    score_specs = [
+        (
+            "Macro Recall@10 (primary)",
+            [
+                "Share of each question's known duplicates found in its top 10.",
+                "Core run: **3.78%** (3.6% counting each pair once).",
+            ],
+            C_RED,
+        ),
+        (
+            "Reduction ratio",
+            [
+                "1 - candidates / all pairs. An empty candidate set would score 100%.",
+                "Core run: **99.97%**.",
+            ],
+            C_BLUE,
+        ),
+        (
+            "MAP and NDCG@10",
+            [
+                "Reward ranking the known original high in the list.",
+                "Core run: **0.0230** and **0.0260**.",
+            ],
+            C_DARK,
+        ),
+    ]
+    g_score = [score_head]
+    for ki, (title, body, color) in enumerate(score_specs):
+        g_score += _add_card(
+            s4,
+            0.55 + ki * (card_w + card_gap),
+            5.08,
+            card_w,
+            1.32,
+            title=title,
+            body=body,
+            accent=color,
+            title_size=13,
+            body_size=11.5,
+        )
     c4_warn = _add_card(
         s4,
-        6.82,
-        3.68,
-        5.95,
-        1.92,
-        title="4. Precision@K Caveat  (Strict Lower Bound)",
+        0.55 + 3 * (card_w + card_gap),
+        5.08,
+        card_w,
+        1.32,
+        title="Precision@10 is a lower bound",
         body=[
-            "Divides hits by full K even when < K candidates exist.",
-            (
-                "**Incomplete Labels:** real duplicates never linked by moderators count as "
-                "false positives — measured Precision@K (**0.41%**) is a lower bound."
-            ),
+            "Duplicates that nobody linked count as misses.",
+            "Core run: **0.41%**.",
         ],
         fill=C_AMBER_BG,
         border=C_AMBER,
         accent=C_AMBER,
         title_color=C_AMBER,
-        title_size=14,
-        body_size=12.5,
+        title_size=13,
+        body_size=11.5,
     )
-    _add_card(
-        s4,
-        0.55,
-        5.76,
-        12.22,
-        0.56,
-        body=[
-            (
-                "**Unified Reproducible Scoring:** single CLI (`src/evaluation/evaluate.py`) "
-                "scores Contract C4/C5 Parquet outputs identically into "
-                "`results/metrics.csv`."
-            )
-        ],
-        fill=C_BG,
-        border=C_LINE,
-        body_size=12.0,
-    )
-    _add_click_appear_animations(s4, [c4_warn])
+    _add_click_appear_animations(s4, [g_score, c4_warn])
 
     # ---- Slide 5 (4: Distributed Similarity Architecture) ----
     s5 = _setup_content_slide(
         prs,
         "Act II · System & Pipeline Architecture",
-        "Distributed Similarity Architecture: Custom NumPy Inside Spark mapPartitions",
+        "Distributed Similarity Architecture: Hashing Is Row-Wise, LSH Needs the Big Shuffle",
         (
             "Sources: docs/CONTRACTS.md, results/e2_signature/cost.csv, "
             "results/e7_buckets/bucket_profile.csv"
@@ -923,8 +963,8 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         0.72,
         body=[
             (
-                "**Map-Only Execution (Zero Shuffle):** Spark reads Parquet; NumPy runs "
-                "inside `mapPartitions`."
+                "**Row-wise hashing (no shuffle by design):** NumPy runs inside "
+                "`mapPartitions`. The logged run still wrote `18.1 GB` here; cause not traced."
             )
         ],
         fill=C_BLUE_BG,
@@ -951,49 +991,49 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         3.88,
         3.90,
         2.38,
-        title="Asymptotic Complexity",
+        title="Why the shuffle must be bounded",
         body=[
-            "**MinHash:** linear **O(N · n · s_bar)**.",
-            "**Unbounded LSH:** **O(N^2)** worst-case if all items hit one bucket.",
-            "**Bounded LSH:** `size_limit(L)` caps pairs per bucket at **O(N · b · (L-1)/2)**.",
+            "**Hashing:** cost grows linearly with the number of questions.",
+            "**Unbounded LSH:** one huge bucket makes work grow with N squared.",
+            "**Size limit L:** caps pairs per bucket, so the work stays bounded.",
         ],
         accent=C_DARK,
-        title_size=13,
-        body_size=11.8,
+        title_size=13.5,
+        body_size=13,
     )
-    _add_card(
-        s5,
-        4.71,
-        3.88,
-        3.90,
-        2.38,
-        title="Memory & Shuffle Footprint",
-        body=[
-            "**Signatures (C3):** 1,024 B/Q (~2.26 GB for 2.2M Q).",
-            "**Band Table:** 70.53M `(band, hash)` entries.",
-            "**Full Core Run:** 105.6 GB shuffle write, **976 MB** peak task memory in one pass.",
-        ],
-        accent=C_BLUE,
-        title_size=13,
-        body_size=11.8,
-    )
+    kpis = [
+        ("1,024 B", "per signature (2.26 GB for 2.2M Q)", C_BLUE),
+        ("70.5M", "band entries in the LSH table", C_BLUE),
+        ("105.6 GB", "shuffle write, LSH + evaluation phase", C_RED),
+        ("976 MB", "peak task memory, one pass", C_GREEN),
+    ]
+    for ki, (val, lab, col) in enumerate(kpis):
+        _add_kpi_pill(
+            s5,
+            4.71 + (ki % 2) * 2.00,
+            3.88 + (ki // 2) * 1.24,
+            1.90,
+            1.14,
+            val,
+            lab,
+            value_color=col,
+            value_size=20,
+            label_size=10.5,
+        )
     _add_card(
         s5,
         8.87,
         3.88,
         3.90,
         2.38,
-        title="Custom Engine Scope",
+        title="What is custom, what is not",
         body=[
-            "All 4 similarity stages (E1–E4, E6–E7) are custom Python/NumPy on Spark.",
-            (
-                "Built-in **Spark `MinHashLSH`** is isolated strictly as an external baseline "
-                "in **E5**."
-            ),
+            "Shingling, MinHash, LSH and re-ranking are our own Python and NumPy code on Spark.",
+            "Spark's built-in MinHashLSH is only an outside baseline in E5.",
         ],
         accent=C_RED,
-        title_size=13,
-        body_size=11.8,
+        title_size=13.5,
+        body_size=13,
     )
     _add_click_appear_animations(s5, [g5_map, g5_shuf])
 
@@ -1683,73 +1723,91 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     s15 = _setup_content_slide(
         prs,
         "Act IV · Engineering Reflection & Study Boundaries",
-        "Operational Challenges & System Limitations: Real Failure Modes and Scope Bounds",
+        "Limits: Three Operational Problems and Three Study Boundaries",
         (
             "Sources: docs/e8_runbook.md, results/error_analysis/README.md, "
             "results/e8_scaling/analysis/README.md"
         ),
         scripts.get(14, ""),
     )
-    c15_left = _add_card(
-        s15,
-        0.55,
-        1.50,
-        5.95,
-        4.72,
-        title="Cluster & Operational Challenges",
-        body=[
-            (
-                "**1. Oversized Bucket Handling:** `size_limit(1000)` prevents executor OOM "
-                "via pre-count shuffle, but does not log dropped pair IDs."
-            ),
-            (
-                "**2. Stalled Tail Task (5+ h Hang):** One 100% run (`app-...0009`) hung on "
-                "its final task for an unisolated cause; mitigated via restart and "
-                "`spark.speculation=true`."
-            ),
-            (
-                "**3. Host Drift & Storage Exhaustion:** An automatic OS Java update "
-                "interrupted an active Spark run; one disk-full 100% run (`71.2 min`) was "
-                "cleanly replaced."
-            ),
-        ],
-        fill=C_BG,
-        border=C_LINE,
-        accent=C_AMBER,
-        title_color=C_AMBER,
-        title_size=15,
-        body_size=12.8,
-    )
-    c15_right = _add_card(
-        s15,
-        6.82,
-        1.50,
-        5.95,
-        4.72,
-        title="Methodological & Scope Limitations",
-        body=[
-            (
-                "**1. Unisolated Bucket-Limit Loss:** `size_limit(1000)` recall loss alone "
-                "was not measured on `2.2M` Q (unbounded run would materialize `8.17B` "
-                "pairs)."
-            ),
-            (
-                "**2. Incomplete Ground Truth:** Unlabelled true duplicates count as misses, "
-                "making measured Precision@K a strict lower bound."
-            ),
-            (
-                "**3. Experimental Boundaries:** Baselines (E5) and verification (E4) used "
-                "Super User; full `24.1M` Stack Overflow (`~11 h`, `~1.3 TB` shuffle) is an "
-                "unmeasured linear extrapolation."
-            ),
-        ],
-        fill=C_BG,
-        border=C_LINE,
-        accent=C_DARK,
-        title_color=C_DARK,
-        title_size=15,
-        body_size=12.8,
-    )
+    issue_w = 5.95
+    cols14 = [
+        (
+            0.55,
+            C_AMBER,
+            "Operational problems on the cluster",
+            [
+                (
+                    "A run hung for over 5 hours",
+                    "The last task stalled and we never found the cause.",
+                    "Effect: rerun with speculation on; the three 100% runs differ by 24%.",
+                ),
+                (
+                    "A Java update and a full disk",
+                    "A Java auto-update aborted the first scaling run. "
+                    "A full disk lost a run's log.",
+                    "Effect: all Test A runs were redone, and the 100% run was replaced.",
+                ),
+                (
+                    "The size limit drops pairs silently",
+                    "It does not log which pairs it removes.",
+                    "Effect: the loss cannot be traced afterwards.",
+                ),
+            ],
+        ),
+        (
+            6.82,
+            C_DARK,
+            "Study boundaries: what we did not measure",
+            [
+                (
+                    "Size-limit recall loss",
+                    "The unbounded run would create 8.17 billion pairs.",
+                    "Effect: the recall cost at full scale is unknown.",
+                ),
+                (
+                    "Incomplete labels",
+                    "Moderators never linked many real duplicates.",
+                    "Effect: Precision@10 is only a lower bound.",
+                ),
+                (
+                    "Super User and extrapolation",
+                    "E4 and E5 ran on Super User. The 24M-question time "
+                    "(about 11 hours) is an estimate.",
+                    "Effect: those numbers are not full-scale results.",
+                ),
+            ],
+        ),
+    ]
+    c15_left, c15_right = [], []
+    for ci, (x14, col14, head14, items14) in enumerate(cols14):
+        grp = c15_left if ci == 0 else c15_right
+        grp += _add_card(
+            s15,
+            x14,
+            1.40,
+            issue_w,
+            0.36,
+            title=head14,
+            fill=col14,
+            border=col14,
+            title_color=C_WHITE,
+            title_size=14,
+            rounded=False,
+        )
+        for ii, (t14, b14, e14) in enumerate(items14):
+            grp += _add_card(
+                s15,
+                x14,
+                1.86 + ii * 1.50,
+                issue_w,
+                1.40,
+                title=t14,
+                body=[b14, f"**{e14}**"],
+                accent=col14,
+                title_size=14.5,
+                body_size=13,
+            )
     _add_click_appear_animations(s15, [c15_left, c15_right])
 
     # ---- Slide 16 (15: Error Analysis Flagship) ----
@@ -1798,7 +1856,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
             "**LSH Works:** **96.2%** top-10 at `J>=0.8` (**100%** of 92 identical titles).",
             (
                 "**Caveat:** Low lexical overlap is dominant, while the `~1.1 pp` candidate "
-                "gap mixes unisolated `size_limit` loss and estimation variance."
+                "gap was not isolated, so we name no single cause."
             ),
         ],
         fill=C_GREEN_BG,
@@ -1823,7 +1881,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         0.55,
         1.48,
         12.22,
-        2.22,
+        2.55,
         title="Verified Research & Systems Conclusions",
         body=[
             (
@@ -1850,14 +1908,14 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         border=C_LINE,
         accent=C_RED,
         title_size=14,
-        body_size=12.0,
+        body_size=14.0,
     )
     c17_bot = _add_card(
         s17,
         0.55,
-        3.86,
+        4.15,
         12.22,
-        2.38,
+        2.09,
         title="Concrete Future Work",
         body=[
             (
@@ -1883,7 +1941,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         accent=C_BLUE,
         title_color=C_BLUE,
         title_size=14,
-        body_size=12.0,
+        body_size=14.0,
     )
     _add_click_appear_animations(s17, [c17_top, c17_bot])
 
@@ -1911,7 +1969,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         ],
         accent=C_RED,
         title_size=13.5,
-        body_size=12.0,
+        body_size=15.0,
     )
     _add_card(
         s18,
@@ -1929,7 +1987,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         ],
         accent=C_BLUE,
         title_size=13.5,
-        body_size=12.0,
+        body_size=15.0,
     )
     _add_card(
         s18,
@@ -1947,7 +2005,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         ],
         accent=C_GREEN,
         title_size=13.5,
-        body_size=12.0,
+        body_size=15.0,
     )
     _add_card(
         s18,
@@ -1965,7 +2023,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         ],
         accent=C_DARK,
         title_size=13.5,
-        body_size=12.0,
+        body_size=15.0,
     )
     _add_card(
         s18,
@@ -1997,6 +2055,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
 def build_appendix_deck(
     template: Path, out_path: Path, ucids: dict[str, str] | None = None
 ) -> None:
+    SLIDE_NUMBERING["total"] = 0
     prs = Presentation(str(template))
     _clear_slides(prs)
 
@@ -2201,9 +2260,9 @@ def build_appendix_deck(
         title="Unisolated Losses & Temporal Shift",
         body=[
             (
-                "**1.1 pp Candidate Gap (`9.4% vs 8.3%`):** combines `size_limit(1000)` "
-                "bucket drops, MinHash variance, and E3 curve offset (`1–3 pp`); "
-                "bucket-limit-only loss was not measured independently."
+                "**1.1 pp Candidate Gap (`9.4% vs 8.3%`):** its cause was not isolated, "
+                "so we do not attribute it to one source; the `size_limit(1000)`-only "
+                "recall loss was not measured."
             ),
             (
                 "**Temporal Shift:** Top-10 share for `J >= 0.42` fell from `85%` (2009) to "
@@ -2381,7 +2440,7 @@ def build_appendix_deck(
             ),
             "**DupHunter_Group4_Data.zip (26.1 MiB, 28 files with SHA-256)** contains:",
             (
-                "`download_data.sh` (Sept 30, 2026 release), `50,000`-Q SU processed sample, "
+                "`download_data.sh` (dump through Sept 30, 2026), `50,000`-Q SU processed sample, "
                 "`14,639`-pair answer key, `4,000`-pair E1 sample, exact CSV IDs, and rebuild "
                 "guide."
             ),
