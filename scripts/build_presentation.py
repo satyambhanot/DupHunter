@@ -903,7 +903,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     s5 = _setup_content_slide(
         prs,
         "Act II · System & Pipeline Architecture",
-        "Distributed Similarity Architecture: Custom NumPy Inside Spark mapPartitions",
+        "Distributed Similarity Architecture: Hashing Needs No Shuffle, Only Search Does",
         (
             "Sources: docs/CONTRACTS.md, results/e2_signature/cost.csv, "
             "results/e7_buckets/bucket_profile.csv"
@@ -991,49 +991,49 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         3.88,
         3.90,
         2.38,
-        title="Asymptotic Complexity",
+        title="Why the shuffle must be bounded",
         body=[
-            "**MinHash:** linear **O(N · n · s_bar)**.",
-            "**Unbounded LSH:** **O(N^2)** worst-case if all items hit one bucket.",
-            "**Bounded LSH:** `size_limit(L)` caps pairs per bucket at **O(N · b · (L-1)/2)**.",
+            "**Hashing:** cost grows linearly with the number of questions.",
+            "**Unbounded LSH:** one huge bucket makes work grow with N squared.",
+            "**Size limit L:** caps pairs per bucket, so the work stays bounded.",
         ],
         accent=C_DARK,
-        title_size=13,
-        body_size=11.8,
+        title_size=13.5,
+        body_size=13,
     )
-    _add_card(
-        s5,
-        4.71,
-        3.88,
-        3.90,
-        2.38,
-        title="Memory & Shuffle Footprint",
-        body=[
-            "**Signatures (C3):** 1,024 B/Q (~2.26 GB for 2.2M Q).",
-            "**Band Table:** 70.53M `(band, hash)` entries.",
-            "**Full Core Run:** 105.6 GB shuffle write, **976 MB** peak task memory in one pass.",
-        ],
-        accent=C_BLUE,
-        title_size=13,
-        body_size=11.8,
-    )
+    kpis = [
+        ("1,024 B", "per signature (2.26 GB for 2.2M Q)", C_BLUE),
+        ("70.5M", "band entries in the LSH table", C_BLUE),
+        ("105.6 GB", "shuffle write, full core run", C_RED),
+        ("976 MB", "peak task memory, one pass", C_GREEN),
+    ]
+    for ki, (val, lab, col) in enumerate(kpis):
+        _add_kpi_pill(
+            s5,
+            4.71 + (ki % 2) * 2.00,
+            3.88 + (ki // 2) * 1.24,
+            1.90,
+            1.14,
+            val,
+            lab,
+            value_color=col,
+            value_size=20,
+            label_size=10.5,
+        )
     _add_card(
         s5,
         8.87,
         3.88,
         3.90,
         2.38,
-        title="Custom Engine Scope",
+        title="What is custom, what is not",
         body=[
-            "All 4 similarity stages (E1–E4, E6–E7) are custom Python/NumPy on Spark.",
-            (
-                "Built-in **Spark `MinHashLSH`** is isolated strictly as an external baseline "
-                "in **E5**."
-            ),
+            "Shingling, MinHash, LSH and re-ranking are our own Python and NumPy code on Spark.",
+            "Spark's built-in MinHashLSH is only an outside baseline in E5.",
         ],
         accent=C_RED,
-        title_size=13,
-        body_size=11.8,
+        title_size=13.5,
+        body_size=13,
     )
     _add_click_appear_animations(s5, [g5_map, g5_shuf])
 
@@ -1730,66 +1730,84 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         ),
         scripts.get(14, ""),
     )
-    c15_left = _add_card(
-        s15,
-        0.55,
-        1.50,
-        5.95,
-        4.72,
-        title="Cluster & Operational Challenges",
-        body=[
-            (
-                "**1. Oversized Bucket Handling:** `size_limit(1000)` prevents executor OOM "
-                "via pre-count shuffle, but does not log dropped pair IDs."
-            ),
-            (
-                "**2. Stalled Tail Task (5+ h Hang):** One 100% run (`app-...0009`) hung on "
-                "its final task for an unisolated cause; mitigated via restart and "
-                "`spark.speculation=true`."
-            ),
-            (
-                "**3. Host Drift & Storage Exhaustion:** An automatic OS Java update "
-                "interrupted an active Spark run; one disk-full 100% run (`71.2 min`) was "
-                "cleanly replaced."
-            ),
-        ],
-        fill=C_BG,
-        border=C_LINE,
-        accent=C_AMBER,
-        title_color=C_AMBER,
-        title_size=15,
-        body_size=17.5,
-    )
-    c15_right = _add_card(
-        s15,
-        6.82,
-        1.50,
-        5.95,
-        4.72,
-        title="Methodological & Scope Limitations",
-        body=[
-            (
-                "**1. Unisolated Bucket-Limit Loss:** `size_limit(1000)` recall loss alone "
-                "was not measured on `2.2M` Q (unbounded run would materialize `8.17B` "
-                "pairs)."
-            ),
-            (
-                "**2. Incomplete Ground Truth:** Unlabelled true duplicates count as misses, "
-                "making measured Precision@K a strict lower bound."
-            ),
-            (
-                "**3. Experimental Boundaries:** Baselines (E5) and verification (E4) used "
-                "Super User; full `24.1M` Stack Overflow (`~11 h`, `~1.3 TB` shuffle) is an "
-                "unmeasured linear extrapolation."
-            ),
-        ],
-        fill=C_BG,
-        border=C_LINE,
-        accent=C_DARK,
-        title_color=C_DARK,
-        title_size=15,
-        body_size=17.5,
-    )
+    issue_w = 5.95
+    cols14 = [
+        (
+            0.55,
+            C_AMBER,
+            "Operational problems on the cluster",
+            [
+                (
+                    "A run hung for over 5 hours",
+                    "The last task stalled and we never found the cause.",
+                    "Effect: rerun with speculation on; the three 100% runs differ by 24%.",
+                ),
+                (
+                    "A Java update and a full disk",
+                    "A Java auto-update aborted the first scaling run. "
+                    "A full disk lost a run's log.",
+                    "Effect: all Test A runs were redone, and the 100% run was replaced.",
+                ),
+                (
+                    "The size limit drops pairs silently",
+                    "It does not log which pairs it removes.",
+                    "Effect: the loss cannot be traced afterwards.",
+                ),
+            ],
+        ),
+        (
+            6.82,
+            C_DARK,
+            "Study boundaries: what we did not measure",
+            [
+                (
+                    "Size-limit recall loss",
+                    "The unbounded run would create 8.17 billion pairs.",
+                    "Effect: the recall cost at full scale is unknown.",
+                ),
+                (
+                    "Incomplete labels",
+                    "Moderators never linked many real duplicates.",
+                    "Effect: Precision@10 is only a lower bound.",
+                ),
+                (
+                    "Super User and extrapolation",
+                    "E4 and E5 ran on Super User. The 24M-question time "
+                    "(about 11 hours) is an estimate.",
+                    "Effect: those numbers are not full-scale results.",
+                ),
+            ],
+        ),
+    ]
+    c15_left, c15_right = [], []
+    for ci, (x14, col14, head14, items14) in enumerate(cols14):
+        grp = c15_left if ci == 0 else c15_right
+        grp += _add_card(
+            s15,
+            x14,
+            1.40,
+            issue_w,
+            0.36,
+            title=head14,
+            fill=col14,
+            border=col14,
+            title_color=C_WHITE,
+            title_size=14,
+            rounded=False,
+        )
+        for ii, (t14, b14, e14) in enumerate(items14):
+            grp += _add_card(
+                s15,
+                x14,
+                1.86 + ii * 1.50,
+                issue_w,
+                1.40,
+                title=t14,
+                body=[b14, f"**{e14}**"],
+                accent=col14,
+                title_size=14.5,
+                body_size=13,
+            )
     _add_click_appear_animations(s15, [c15_left, c15_right])
 
     # ---- Slide 16 (15: Error Analysis Flagship) ----
@@ -1838,7 +1856,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
             "**LSH Works:** **96.2%** top-10 at `J>=0.8` (**100%** of 92 identical titles).",
             (
                 "**Caveat:** Low lexical overlap is dominant, while the `~1.1 pp` candidate "
-                "gap mixes `size_limit` loss with other effects we did not isolate."
+                "gap was not isolated, so we name no single cause."
             ),
         ],
         fill=C_GREEN_BG,
@@ -2242,9 +2260,9 @@ def build_appendix_deck(
         title="Unisolated Losses & Temporal Shift",
         body=[
             (
-                "**1.1 pp Candidate Gap (`9.4% vs 8.3%`):** combines `size_limit(1000)` "
-                "bucket drops, MinHash variance, and E3 curve offset (`1–3 pp`); "
-                "bucket-limit-only loss was not measured independently."
+                "**1.1 pp Candidate Gap (`9.4% vs 8.3%`):** its cause was not isolated, "
+                "so we do not attribute it to one source; the `size_limit(1000)`-only "
+                "recall loss was not measured."
             ),
             (
                 "**Temporal Shift:** Top-10 share for `J >= 0.42` fell from `85%` (2009) to "
