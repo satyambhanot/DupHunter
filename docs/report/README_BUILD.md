@@ -30,7 +30,23 @@ The private build refuses to run if `private_info.tex` is missing or still has p
 committed and not part of the code ZIP (`git archive`). Upload `main_submission.pdf` to D2L; share only
 `main.pdf` publicly.
 
+## Packaging for D2L
+
+```bash
+python scripts/package_submission.py --out <folder>                # private (default): needs private_info.tex
+python scripts/package_submission.py --out <folder> --mode public  # public: no UCIDs needed
+```
+
+Both modes write the report as `DupHunter_Group4_Final_Report.pdf`. Private mode picks
+`docs/report/main_submission.pdf` and stops with a clear message if `private_info.tex` is missing, has a
+placeholder or malformed UCID, or if the PDF lacks any of the four names or UCIDs. Public mode picks
+`docs/report/main.pdf` and stops if it contains a UCID. The code ZIP is checked for private files and
+UCIDs before the manifest is written, so the manifest always describes the selected report.
+
 ## Page count
 
-The cover page is front matter (unnumbered) and is not counted. The body, without references, must be
-10 to 15 pages; `scripts/check_submission.py` skips a cover page when it counts.
+The cover page is front matter (unnumbered) and is not counted. The documented rule is that the body,
+without cover, references and appendices, has 10 to 15 pages; the page where the references start counts
+as a body page. `scripts/check_submission.py` reports the total, the front matter, the body, the body with
+the cover included, and the pages that hold only references. The report is kept at 15 or fewer pages
+under both readings.

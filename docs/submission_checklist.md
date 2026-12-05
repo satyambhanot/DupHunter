@@ -24,7 +24,7 @@ checks that every item has a location and that the report, files and links are i
 | 14 | Appropriate references included | `docs/report/refs.bib`; the references section of the report | planned |
 | 15 | Source code and run instructions included or linked | `README.md` (Reproducing the results); module READMEs | planned |
 | 16 | Presentation prepared | `docs/presentation/deck.pptx`, `docs/presentation/speaker_scripts.md` | planned |
-| 17 | Final report submitted in the required format | `docs/report/main.pdf` (built from `docs/report/main.tex`), 10 to 15 pages without references and appendices | planned |
+| 17 | Final report submitted in the required format | `docs/report/main_submission.pdf` (private build; `docs/report/main.pdf` is the public one; both from `docs/report/main.tex`, see `docs/report/README_BUILD.md`), 10 to 15 pages without references and appendices | planned |
 
 Change `planned` to `done` when the place exists and has been read by someone who did not write it.
 
@@ -37,8 +37,9 @@ a student who misses the presentation gets zero for it, so all four members must
 D2L Dropbox. A teammate relayed a D2L announcement (video, slides, report as one PDF, code as a zip or a GitHub link
 shared with the instructor and the TA); nobody has yet posted that announcement in #124, so its details are unconfirmed.
 
-- [ ] **Report**: final PDF (`docs/report/main.pdf`, built with `scripts/build_report.sh`; committing with
-      `git add -f docs/report/main.pdf` is optional repo hygiene once `#123` is complete) uploaded to D2L as one PDF
+- [ ] **Report**: final PDF with the four UCIDs (`docs/report/main_submission.pdf`, built with
+      `REPORT_PRIVATE=1 bash scripts/build_report.sh` from the gitignored `private_info.tex`; packaged as
+      `DupHunter_Group4_Final_Report.pdf`; the public `docs/report/main.pdf` has no UCIDs) uploaded to D2L as one PDF
 - [ ] **Code**: link to https://github.com/satyambhanot/DupHunter (public, default branch `dev`) or `DupHunter_Group4_Code.zip`
       without `data/` (merging into `main` is optional repo hygiene unless requested)
 - [ ] **Data (required)**: compact package `DupHunter_Group4_Data.zip` prepared per the scope in `docs/data_submission.md` (instructor message to be attached to #124)
@@ -53,9 +54,9 @@ shared with the instructor and the TA); nobody has yet posted that announcement 
       ```bash
       pip install -r requirements.txt && pip install ruff pytest pypdf
       python -m pytest -q && ruff check . && python scripts/check_readme.py
-      bash scripts/build_report.sh                   # needs tectonic or pdflatex; writes docs/report/main.pdf
+      REPORT_PRIVATE=1 bash scripts/build_report.sh  # needs tectonic or pdflatex and docs/report/private_info.tex
       python scripts/check_submission.py           # prints "repository checks passed"
-      python scripts/package_submission.py         # code zip, code link, report copy, manifest
+      python scripts/package_submission.py         # code zip, code link, private report copy, manifest
       ```
 
       The data archive and the numbered slides are placed in `data/final_submission/` by hand
