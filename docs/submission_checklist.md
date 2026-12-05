@@ -45,7 +45,7 @@ shared with the instructor and the TA); nobody has yet posted that announcement 
 - [ ] **Data (required)**: compact package `DupHunter_Group4_Data.zip` prepared per the scope in `docs/data_submission.md` (instructor message to be attached to #124)
       (dataset reference/link, `scripts/download_data.sh` with release 2026-09-30 & download dates, sample IDs, 50k
       Super User processed sample + answer key + `pairs_e1`, and rebuild README; see `docs/data_submission.md`) and
-      uploaded to D2L once the Stack Overflow cluster download date is confirmed
+      uploaded to D2L (the Stack Overflow cluster download date, 2026-11-12, is confirmed)
 - [ ] **Slides** (`deck.pptx` with the student numbers added, and its PDF export from PowerPoint; the PDF is a build output and is not tracked) uploaded at least 12 hours before the presentation time
 - [ ] **Video**: all four members speak, target 15:00 (15:00 satisfies both the 15 min course outline allocation and
       the 15 to 20 min guideline window); uploaded to the D2L Dropbox; it is not committed to Git (#122)
