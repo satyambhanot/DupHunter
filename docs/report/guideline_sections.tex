@@ -16,7 +16,8 @@ sets of hashed words, built from titles in the full-size runs.
 Take $N$ questions with $s$ shingles on average, signatures of $n = b \cdot r$ values and a bucket size
 limit $L$.
 
-\paragraph{Time.} MinHash needs $O(Nns)$ hash evaluations, and computing signatures is map-only. LSH writes
+\paragraph{Time.} MinHash needs $O(Nns)$ hash evaluations, and computing a signature needs only its own question, so that step is row-wise (but see the 18.1~GB in Section~\ref{sec:core}). LSH writes
+% source: results/core_pipeline_summary.md
 one record per question and band, $Nb$ in all. A bucket of $k$ questions holds $k(k-1)/2$ pairs, and each
 estimate compares $n$ values. With the limit, at most $Nb(L-1)/2$ pairs are listed before duplicates are
 removed, so the bound grows linearly in $N$; without a limit the worst case is $O(N^2)$. Exact
@@ -61,8 +62,10 @@ candidate a pair of ids with an estimated similarity. Bucket policies and tag gr
 without editing it. Unit tests run in continuous integration.
 % source: docs/CONTRACTS.md; src/similarity/lsh.py; .github/workflows
 
-\paragraph{Code.} The source, configurations, results and run instructions are at
-\url{https://github.com/satyambhanot/DupHunter} (see \texttt{README.md}).
+\paragraph{Code and reproducibility.} The source, configurations, results and run instructions are at
+\url{https://github.com/satyambhanot/DupHunter} (see \texttt{README.md}, ``Reproducing the results''). The full-scale
+results come from single runs on our cluster; their event logs and per-pair table are not in git, so they can be
+checked only against the summaries in \texttt{results/}, and we have not repeated them independently.
 }
 
 \newcommand{\reportExpected}{%

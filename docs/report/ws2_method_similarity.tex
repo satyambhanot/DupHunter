@@ -19,7 +19,7 @@
 Finding duplicate questions in Stack Overflow-style sites is an information retrieval problem.
 DupPredictor \cite{zhang2015duppredictor} mixes title, description, topic and tag similarity, and
 Ahasanuzzaman et al.\ \cite{ahasanuzzaman2016mining} combine BM25 with a classifier. Sentence-BERT
-\cite{reimers2019sbert} gives comparable sentence embeddings. We study lexical candidate finding at
+\cite{reimers2019sbert} gives dense sentence embeddings that can match paraphrases. We study lexical candidate finding at
 scale in Spark; our recall is not comparable with theirs.
 
 \paragraph{MinHash and locality-sensitive hashing.}
@@ -39,7 +39,7 @@ oversized buckets and topic blocking; the library is used only as a baseline (E5
 \newcommand{\wstwoMethodology}{%
 \section{Method}
 
-Question text (Contract C1) becomes candidate pairs (Contract C4) in three stages: shingling, MinHash, LSH banding.
+Question text (Contract C1) becomes candidate pairs (Contract C4) in three stages: shingling, MinHash, LSH banding. (A contract is a table schema in \texttt{docs/CONTRACTS.md}.)
 
 \paragraph{Text cleaning and shingling (Stage C1 $\to$ C2).}
 The shingler strips HTML tags, decodes the common entities, and isolates \texttt{<code>} and \texttt{<pre>} blocks
@@ -185,8 +185,9 @@ The mean absolute deviation of measurement from theory is 0.031 for $b=32, r=4$,
 above 0.4 it is lower (0.659 against 0.738 at $[0.4, 0.5)$); this may be because the prediction is taken at the bin middle while pairs lie nearer its lower end (40 to 85 pairs per bin).
 
 \paragraph{Vocabulary divergence.}
-Labelled duplicates share few words (35.2\% have title Jaccard $\ge 0.2$, 8.9\% reach $0.4$), so recall is low at every
-threshold: $b=32, r=4$ ($t=0.42$) finds 11.5\% at Recall@10, and $b=64, r=2$ ($t=0.125$) finds 29.8\% with 53 times as many
+Labelled duplicates share few words. On Super User 35.2\% have title Jaccard $\ge 0.2$ and 8.9\% reach $0.4$; on the
+Stack Overflow \texttt{python} subset 71.3\% are below $0.2$ (Section~\ref{sec:causes}). Recall is therefore low at every
+threshold: on the Super User sample $b=32, r=4$ ($t=0.42$) finds 11.5\% at Recall@10 and $b=64, r=2$ ($t=0.125$) finds 29.8\% with 53 times as many
 candidates. We did not measure an exact-search recall at the same cutoffs, so this is a trade-off, not an upper bound.
 % source: results/e1_representation/options.csv; results/e3_lsh_real/tradeoff.csv
 }

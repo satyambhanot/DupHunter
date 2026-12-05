@@ -38,8 +38,8 @@ evaluation against moderators' duplicate labels, and a study of scale on a two-l
 \newcommand{\wsoneDataset}{%
 \section{Dataset and data preparation}
 
-\paragraph{Source.} We use the Stack Exchange data dump, release 2026-09-30, from the Internet
-Archive (licence CC BY-SA 4.0) \cite{stackexchange2026dump}. Stack Overflow is the target: its archive is 68,929,051,847 bytes
+\paragraph{Source.} We use the Stack Exchange data dump from the Internet Archive (item
+\texttt{stackexchange\_20260930}, posts up to 2026-09-30; licence CC BY-SA 4.0) \cite{stackexchange2026dump}. Stack Overflow is the target: its archive is 68,929,051,847 bytes
 % source: scripts/cluster/verify_archive.py (EXPECTED_ARCHIVE_SIZE)
 with 24,133,975 questions, 36,100,225 answers and 753,625 duplicate links. We keep the 2,204,200
 % source: results/dataset_stats.md (Stack Overflow: Questions, Answers, Duplicate links, python questions)
@@ -155,14 +155,14 @@ and 3.47. With input on HDFS, the Intel laptop alone (8 cores) took 1,932~s, and
 }
 
 \newcommand{\wsoneAnalysis}{%
-\subsection{Causes of Misses and Limits of Speedup}
+\subsection{Causes of Misses and Limits of Speedup}\label{sec:causes}
 \paragraph{Misses.} A pair of similarity $s$ becomes a candidate with chance $1-(1-s^4)^{32}$, 50\%
 at $s=0.38$. Of the labelled pairs, 71.3\% have a title similarity under 0.2, and 96.2\% of those
 % source: results/error_analysis/README.md
 missed at rank 10 are below 0.38. Even with no bucket limit the theory expects only 9.4\% of pairs
 to be candidates, against 8.3\% in the run, so low title overlap explains most misses. The 1.1 points
-between them estimate all other losses, the bucket limit included; this is not a measurement, and the
-theory's error in E3 was as large. Ranking also matters: at similarity 0.4 to 0.6, 61.8\% of pairs
+between them cover all other losses, the bucket limit included. We did not separate these causes, so we
+name none; the theory's own error in E3 was of the same size. Ranking also matters: at similarity 0.4 to 0.6, 61.8\% of pairs
 reach the top 100 but 35.9\% the top 10. For pairs at 0.42 or above, the top-10 share fell from 85\%
 (2009) to 43\% (2022), then rose; we have not established why.
 % source: results/error_analysis/README.md

@@ -90,8 +90,9 @@ $9.8758$\,s for \texttt{FPGrowth} and assigns all questions across $72$ groups (
 % source: results/e6_blocking/frequent_tagsets_stackoverflow.csv, results/e6_blocking/README.md
 Table~\ref{tab:e6-blocking} compares blocking modes: \texttt{single\_tag} (most frequent tag
 other than \texttt{python}) cuts candidates by $68.4\%$ and runtime by $22.9\%$ at a
-\texttt{recall\_cost} of $0.620891$, while \texttt{son} cuts candidates by $60.0\%$ at
-\texttt{recall\_cost} $0.544072$.
+recall cost of $0.620891$, while \texttt{son} cuts candidates by $60.0\%$ at
+recall cost $0.544072$. Recall cost is the share of labelled pairs whose two questions fall into
+different groups, so they can never meet in a bucket.
 
 \begin{table*}[t]
   \centering
@@ -113,7 +114,8 @@ other than \texttt{python}) cuts candidates by $68.4\%$ and runtime by $22.9\%$ 
 For E7 on the full Stack Overflow \texttt{python} subset (Table~\ref{tab:e7-buckets}),
 \texttt{drop\_common\_shingles} (\texttt{drop\_common\_share=0.05}) is $25.5\%$ faster overall
 ($2261.46$\,s vs. $3033.79$\,s), cuts candidate pairs by $21.9\%$ ($578{,}143{,}060$ vs.
-$740{,}022{,}352$), and raises Recall@10 by $+25.8\%$ ($0.047498$ vs. $0.037762$), whereas
+$740{,}022{,}352$), and raises Recall@10 by $+25.8\%$ ($0.047498$ vs. $0.037762$; the two runs differ in more than the strategy, see
+Section~\ref{sec:skew}), whereas
 \texttt{size\_limit} ($1000$) bounds worst-case task skew ($148.39$\,s slowest task vs.
 $403.50$\,s).
 % source: results/e7_buckets/bucket_comparison.csv, results/e7_buckets/README.md
@@ -123,7 +125,8 @@ E7 \texttt{size\_limit} and 3,571~s for the core run. These are separate Spark a
 only candidate generation (\texttt{find\_candidates}, forced with a count), while the core run time covers the
 whole application, which also scores the candidates and writes the candidate and per-pair tables. The first two
 differ by 3\%. In the data-size runs (Test C) the slowest of three runs of one size took up to 24\% longer than the
-fastest, so differences of a few percent between single runs are not meaningful.
+fastest, so differences of a few percent between single runs are not meaningful. Their shuffle volumes also differ
+($105.6$, $141.2$ and $174.4$\,GB); we did not trace why.
 % source: src/blocking/blocking.py; src/verification/buckets.py; results/core_pipeline_summary.md; results/e8_scaling/analysis/summary.csv
 
 \begin{table*}[t]
@@ -144,7 +147,7 @@ fastest, so differences of a few percent between single runs are not meaningful.
 }
 
 \newcommand{\wsthreeAnalysis}{%
-\subsection{Verification, Blocking, and Skew Challenges}
+\subsection{Verification, Blocking, and Skew Challenges}\label{sec:skew}
 \paragraph{Why verification matters.} LSH candidate generation admits pairs whose band hashes happen
 to collide, inflating \texttt{est\_sim} above true Jaccard. Exact C2 verification eliminates this
 variance cheaply after LSH has already pruned the quadratic search space.
@@ -162,8 +165,9 @@ E4 TF-IDF re-ranking (\#40) was completed. The AI-impact study and the streaming
 dropped earlier, when we revised the proposal after feedback.
 
 \paragraph{Tag blocking trade-off.} Blocking by frequent tagsets shrinks candidate comparisons
-within topics, but any duplicate pair whose questions do not share the same assigned group incurs
-\texttt{recall\_cost} across group boundaries.
+within topics, but any duplicate pair whose questions do not share the same assigned group is lost to the recall cost. Here 54\% to 62\% of labelled pairs are split, because duplicates often carry different secondary tags;
+\texttt{son} keeps more recall than \texttt{single\_tag} ($0.027$ against $0.024$), but both lose far more than they save.
+% source: results/e6_blocking/README.md
 }
 
 \newcommand{\wsthreeContribution}{%
