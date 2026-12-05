@@ -23,7 +23,7 @@ repository shows them; the others are marked *not decided*.
 |---|---|---|---|
 | TF-IDF re-ranking | #40 | **Done** | Issue closed as completed; [tfidf_comparison.csv](../results/e4_verification/tfidf_comparison.csv) |
 | SON tag blocking | #16, #17 | **Done** | Both issues closed as completed; [e6_blocking](../results/e6_blocking/README.md) |
-| Bucket splitting at full size | #41 | **Cut** (as the WS3 report states) | The cluster time went to the core E6 and E7 runs. The code and its tests are in `src/verification/`. #41 is still open |
+| Bucket splitting at full size | #41 | **Cut** (as the WS3 report states) | The cluster time went to the core E6 and E7 runs. The code and its tests are in `src/verification/`. #41 is closed as *not planned* |
 | Data-size scaling (test C) | #43 | **Done** (`0.1`, `0.25`, `0.5`, `1.0`) | 3 runs each at all four fractions on `8+8` in [runs_data_scaling.csv](../results/e8_scaling/runs_data_scaling.csv) (`1.0` run with `spark.speculation true`; see [e8_runbook.md](e8_runbook.md)) |
 | Run on all of Stack Overflow | #43 | **Cut** (proposed in the pull request that records it; the team confirms) | Stretch work and first in the cut order. No run was started: the cluster time went to the core runs and to test C on the python subset, up to 100%. (The dataset profile of all of Stack Overflow is a different job and is done) |
 

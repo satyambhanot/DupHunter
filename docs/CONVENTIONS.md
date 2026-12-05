@@ -76,7 +76,7 @@ Definitions everyone uses: Recall@K counts the original among the first K ranked
 - Branch names: `ws<N>/<issue number>-short-name` for every issue, including this one; `chore/short-name` only for work with no issue. Branches that were opened before this rule keep their names until they are merged.
 
 ### 7. Milestones (as on GitHub)
-W1 Data and cluster Nov 1 (overdue); W2 Core on Super User Nov 8; Core checkpoint Nov 13; Experiments and results freeze Nov 20; Presentation Nov 23; Final report and code Dec 4. A move of the checkpoint to Nov 18 is proposed and not yet agreed.
+Planned dates on GitHub: data and cluster Nov 1; core on Super User Nov 8; core checkpoint Nov 13; experiments and results freeze Nov 20; presentation Nov 23; final report, code and data Dec 4.
 
 ## Testing Strategy
 Reference issue; there is no code of its own. It is done when all of these hold:

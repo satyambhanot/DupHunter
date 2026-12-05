@@ -1,141 +1,66 @@
-# Speaker scripts (draft)
+# Speaker Scripts & Rehearsal Cue Sheet
 
-Draft text for the recorded presentation, one block per slide. The same text is in the notes of `deck.pptx`. Slide numbers
-here count from the first content slide; the title slide comes first, so in the PowerPoint file every number is one higher. Each presenter should rewrite their own parts in
-their own words and check every number against the slide. Times are the allocations in `docs/slides/deck.md`
-(about 2 words per second; at a steady 130 words a minute the full script lasts about 16 minutes, so check your own recording). The video must be 15 to 20 minutes and every member must speak. Total here: 16:55.
+Realistic delivery scripts synchronized with `docs/slides/deck.md` and embedded in `docs/presentation/deck.pptx` notes (the companion technical Q&A deck is in `docs/presentation/appendix.pptx`). The notes total about 1,800 spoken words, which is 14 to 15 minutes at 120 to 125 words per minute plus about one second for each `[CLICK]`; the **15:00** target (course outline: 15 minutes; guidelines: 15 to 20) must be confirmed with a timed recording.
 
-Satyam Bhanot: title and slides 1 to 4 (0:00 to 3:50), slide 16 (15:05 to 15:55).
-Iesrat Jahan: slides 5 to 8 (3:50 to 7:40). Navjot Singh Shienh: slides 9 to 11 (7:40 to 10:55).
-Md Jubayer Khan: slides 12 to 15 (10:55 to 15:05). Everyone: slide 17 (15:55 to 16:55, 15 seconds each).
+**Balanced Speaker Schedule (15:00 exact):**
+- **Satyam Bhanot:** Title + Slides 1–3 (`0:00–2:55`, 2m 55s), Slide 15 (`12:15–13:15`, 1m 00s), Slide 17 share (~15s) = **4m 10s (27.8%)**
+- **Iesrat Jahan:** Slides 4–7 (`2:55–6:05`, 3m 10s), Slide 17 share (~15s) = **3m 25s (22.8%)**
+- **Navjot Singh Shienh:** Slides 8–10 (`6:05–8:40`, 2m 35s), Slide 16 (`13:15–14:00`, 45s), Slide 17 share (~15s) = **3m 35s (23.9%)**
+- **Md Jubayer Khan:** Slides 11–14 (`8:40–12:15`, 3m 35s), Slide 17 share (~15s) = **3m 50s (25.6%)**
 
----
+## Title (Satyam, 0:00 to 0:40, ~90 words)
+Good day — we are Group 4 presenting **DupHunter**, a distributed duplicate question detection system built from scratch on Apache Spark. Across 2.2 million Stack Overflow Python questions, we prune 99.97% of pairs and run an eight-study empirical evaluation across two commodity laptops. We are Satyam Bhanot, Iesrat Jahan, Navjot Singh Shienh and Md Jubayer Khan. We will go from the problem, to the method, to the experiments at scale, and end with why our headline recall is only 3.8 percent. Let's begin with the scale problem.
 
-## Title (Satyam, 0:00 to 0:20, about 40 words)
-Hello, we are group 4. Our project is DupHunter. It finds duplicate questions on Stack Overflow using MinHash and
-locality-sensitive hashing, which we wrote ourselves on Apache Spark. I am Satyam, and with me are Iesrat, Navjot and
-Jubayer. In the next seventeen minutes we cover the problem, the data, our methods, results on a two-laptop cluster, and who did what.
+## Slide 1: Problem Formulation (Satyam, 0:40 to 1:20, ~80 words)
+Stack Overflow holds over 24 million questions, and duplicate posts constantly fragment developer knowledge and duplicate expert effort. Focusing on the 2.2 million Python questions, exhaustive pairwise comparison creates a theoretical space of 2.43 trillion pairs — roughly 7.7 years at ten thousand comparisons per second. **[CLICK — pause 1s]** Rather than searching exhaustively, DupHunter builds a distributed Spark LSH pipeline that evaluates just 740 million candidates — 0.03% of the full space — trading controlled recall to make scale practical.
 
-## Slide 1: Problem (Satyam, 0:20 to 1:10, about 100 words)
-Stack Overflow has more than 24 million questions in this data release, and people keep asking the same thing in
-different words. Moderators close a question as a duplicate only after someone notices the match. Finding
-duplicates when a question is posted would save everyone time. The hard part is scale. Our python subset has about
-2.2 million questions, so comparing every pair means about 2.4 trillion comparisons. At ten thousand comparisons a
-second, that is about seven and a half years. Our goal is a distributed pipeline on Spark that avoids comparing
-almost all pairs, and accepts that it will miss some duplicates.
+## Slide 2: Big Data Streaming ETL & Answer Key (Satyam, 1:20 to 2:10, ~100 words)
+**[CLICK — pause 1s]** Our source is the 68.9 GB Stack Exchange XML archive, capturing genuine volume, semi-structured HTML and code variety, and sharp temporal velocity peaking at 2.18 million questions in 2016. Instead of unpacking over a hundred gigabytes of raw XML to disk, our ETL streams directly out of `7z` into year-partitioned Parquet tables in constant memory, parsing 1.27 million Super User development posts in 50.9 seconds. **[CLICK — pause 1s]** For ground truth, we extract moderator duplicate links (`LinkTypeId = 3`) and strictly orient every pair from newer duplicate to older original — flipping 5.8% reversed links and leaving 102,878 Python duplicate pairs.
 
-## Slide 2: Big data and ETL (Satyam, 1:10 to 2:00, about 100 words)
-The data is the Stack Exchange archive. It is 68.9 gigabytes compressed, so volume is real. It has text, HTML with
-code blocks, and links between posts, so it has variety too. Super User, with about 517 thousand questions, is a
-small site in the same format that we used for development. We wrote an ETL that streams the XML out of the archive
-without unpacking it, and writes three Parquet tables split by year: post records, question text and post links.
-Memory stays constant however large the archive is. Titles are short, and bodies mix prose with code, so we keep code in a separate stream from the words.
+## Slide 3: Evaluation Methodology & Metrics (Satyam, 2:10 to 2:55, ~90 words)
+A pruning system requires evaluating accuracy and work saved together: reduction alone would reward an empty candidate set, and recall alone would reward comparing everything. Our primary metric is **Macro Recall@K**, averaging per-question retrieval up to rank 10 — which we clearly distinguish from pair-level recall in error analysis. **Reduction Ratio** measures the fraction of all $\binom{N}{2}$ pairs excluded, while **MAP** and **NDCG@10** evaluate candidate ordering. **[CLICK — pause 1s]** Crucially, measured Precision@K is a strict lower bound because unlabelled duplicates count as misses. **[HANDOFF]** Iesrat will now walk through our Spark similarity engine and parameter studies.
 
-## Slide 3: Answer key (Satyam, 2:00 to 2:45, about 90 words)
-To measure results we need known duplicates. Moderators link duplicates, and we use those links as the answer key.
-For each link we put the newer question first, using the creation time. Links with equal timestamps are dropped,
-and so are links where a question is missing. About 2.6 percent of Super User questions are labelled duplicates.
-Our python subset of Stack Overflow has 102,878 labelled pairs. The chart shows questions per year on Super User. These pairs are the ground truth for every experiment that follows.
+## Slide 4: Distributed Similarity Architecture (Iesrat, 2:55 to 3:40, ~90 words)
+Our architecture connects five Parquet data contracts from raw text to verified pairs. **[CLICK — pause 1s]** Spark DataFrames manage I/O, partitioning, and bucket shuffles, while our custom NumPy algorithms execute inside `mapPartitions` — amortizing Python-JVM overhead across batches. Spark's built-in `MinHashLSH` is isolated strictly as a baseline in E5. **[CLICK — pause 1s]** Notice two critical design choices: MinHash runs in linear $O(N \cdot n \cdot \bar{s})$ time, whereas unbounded LSH has an $O(N^2)$ worst-case under heavy bucket collisions. Hook 1 enforces `size_limit(L)` to bound emitted pairs, and Hook 2 supports optional group blocking.
 
-## Slide 4: Evaluation (Satyam, 2:45 to 3:50, about 130 words)
-Our main metric is Recall at K. For each duplicate question, we ask whether its original is in the top K candidates,
-and we average over questions. Precision at K divides by K and is only a lower bound, because many true duplicates
-were never labelled. The reduction ratio tells us how much work we saved: it is the share of all question pairs
-that we do not have to compare. We also report MAP and NDCG at 10. One evaluation command reads our candidate
-files and writes one row of metrics per run, so every experiment is measured the same way. For example, if the original is ranked third, it counts as a hit for K of 5 and 10, but not for K of 1. A question with no candidates counts as zero.
+## Slide 5: Shingling & Text Representation (E1) (Iesrat, 3:40 to 4:30, ~100 words)
+In Experiment E1, we strip HTML, isolate `<code>` and `<pre>` blocks into a separate stream, and benchmark 14 tokenization options on 4,000 Super User pairs. Adding bodies with common words dropped gave the highest AUC at 0.957, yet only 11.8% of duplicates reached Jaccard 0.2 and each question averaged 30.8 shingles. We selected **title word 1-grams**: **35.2%** reach Jaccard 0.2, **8.95%** exceed 0.4 — the highest of all 14 options — random-pair overlap stays zero, and compact **9.6-shingle** sets keep downstream Spark stages fast. Bodies improve the AUC but dilute the shared words that LSH needs, so short titles suit the candidate stage better.
 
-## Slide 5: Pipeline (Iesrat, 3:50 to 4:40, about 100 words)
-Our pipeline has four stages. Raw text becomes shingles, shingles become MinHash signatures, and signatures go
-through LSH to give candidate pairs. All four stages are our own code. We use Spark's MinHashLSH only as a baseline
-to compare against. Spark DataFrames read, group and write the data, and our own Python code, using NumPy, runs
-inside mapPartitions to build signatures and pairs. There is also an option to split the bands into passes to save
-memory, although the full runs used one pass. Each stage reads and writes Parquet tables with fixed columns, so a stage can be repeated on its own, and team members could work on different stages at the same time.
+## Slide 6: MinHash Signatures from Scratch (E2) (Iesrat, 4:30 to 5:10, ~90 words)
+We compress variable-length shingle sets into fixed signatures using universal hashing modulo $2^{31}-1$ from scratch. Across 32 to 256 hashes, measured standard deviation tracks the theoretical $\sqrt{s(1-s)/n}$ curve tightly with bias below 0.005 across exact-similarity bins. At **$n = 128$**, measured spread at $s=0.51$ is **0.049** versus **0.044** theory, requiring just **1 KB per question**. Using independent seeded RNG guarantees prefix stability, letting smaller signatures act as exact prefixes during ablations. So the signatures are reliable; the next question is how to turn them into candidate pairs.
 
-## Slide 6: Shingling, E1 (Iesrat, 4:40 to 5:35, about 110 words)
-Shingling turns a question into a set of items. We strip the HTML, and we keep code blocks in a separate stream. In
-experiment E1 we compared 14 ways of cutting the text. Title and body with common words dropped gave the best AUC,
-0.957, but few duplicates share enough of those shingles. We chose word one-grams from the title only. With them,
-35 percent of duplicate pairs reach a Jaccard similarity of 0.2, random pairs share almost nothing, and each
-question has only about ten shingles, so everything after is cheaper. Word one-grams of the title are cheap: signatures, buckets and the exact check are all smaller. The price is that titles hold few words, which limits recall, as we will see.
+## Slide 7: LSH Banding & S-Curves (E3) (Iesrat, 5:10 to 6:05, ~110 words)
+Splitting 128-hash signatures into $b$ bands of $r$ rows produces an S-curve collision probability $1-(1-s^r)^b$ around threshold $t \approx (1/b)^{1/r}$. **[CLICK — pause 1s]** On both Super User and Stack Overflow samples, our implementation matches theoretical S-curves within **0.9 to 3.1 percentage points** on average. **[CLICK — pause 1s]** While `b=16, r=8` starves recall at just 1.2%–1.7%, loosening to `b=64, r=2` keeps 11.4% of all Stack Overflow pairs — an impossible candidate explosion at 2.2 million questions. **`b=32, r=4`** hits the sweet spot: **99.57%–99.84% reduction** and **8.9%–11.5% Recall@10**. That is the trade-off in one setting: enough collisions to find similar titles, few enough to stay tractable. **[HANDOFF]** Next, Navjot examines bucket skew, blocking, and verification.
 
-## Slide 7: MinHash, E2 (Iesrat, 5:35 to 6:30, about 110 words)
-MinHash turns each set into a short signature. We use a family of simple modular hash functions, and the chance
-that two signatures agree at one position equals the Jaccard similarity of the sets. In experiment E2 we tried
-signature lengths of 32, 64, 128 and 256. The error follows the theory closely. At similarity 0.5 and length 128,
-the measured spread is 0.049 against 0.044 in theory. We chose 128: it is accurate enough and takes only one
-kilobyte per question. A fixed seed means a short signature is a prefix of a longer one. A signature is the smallest hash value at each position, so one pass over the shingles gives it, with no shuffle. Signing five thousand questions took about half a second on one core.
+## Slide 8: Big-Bucket Skew & Pruning Policies (E7) (Navjot, 6:05 to 7:00, ~110 words)
+With `b=32, r=4` fixed, the next question is what happens when real Stack Overflow text makes some buckets enormous. It creates extreme bucket skew. **[CLICK — pause 1s]** Left unbounded, 46.4 million buckets would emit 8.17 billion raw pairs — yet just **659 buckets** (`0.0014%`) over size 1,000 hold **89.9% of all pairs**, and one single bucket holds **35.2%**. **[CLICK — pause 1s]** Hook 1 pre-counts bucket sizes and drops buckets over 1,000 before pair enumeration, bounding the slowest task to **148 seconds**. Dropping the top 5% common shingles reduced wall time to 2,261 seconds, but ran without a size limit and changed the underlying shingles — making it non-comparable while allowing the tail task to spike 2.7× to **403 seconds**.
 
-## Slide 8: LSH, E3 (Iesrat, 6:30 to 7:40, about 140 words)
-LSH splits a signature into b bands of r rows. Two questions become candidates if they match in at least one band,
-with probability one minus one minus s to the r, to the b. We tried three settings on Super User. With b equal 16
-we find almost nothing. With b equal 64 and r equal 2 we reach 29.8 percent recall but create 3.9 million candidates
-for only 9,583 questions. We chose b equal 32 and r equal 4: 99.8 percent of pairs are never compared, and recall
-at 10 is 11.5 percent. Measured curves follow theory within one to three points. We repeated this on 9,574 Stack
-Overflow questions and reached the same choice. The threshold is roughly where the S-curve rises; for b 32 and r 4 it is about 0.42. Most labelled duplicates are below that, which helps explain the low recall.
+## Slide 9: Topic Partitioning & Tag Blocking (E6) (Navjot, 7:00 to 7:50, ~100 words)
+To test whether frequent-tag partitioning safely accelerates LSH, Hook 2 prefixes bucket keys with either 72 SON frequent-tagset groups or the single top tag. **[CLICK — pause 1s]** Blocking cuts candidates by **60%** — yet wall-clock time drops by only **7.9%**, because Spark shuffle and bucket skew still dominate runtime. **[CLICK — pause 1s]** Worse, tags are chosen by the asker, so two phrasings of the same problem often land in different tag groups and blocking removes that pair before LSH sees it: SON blocking separates **54.4%** of labelled duplicate pairs, dropping Recall@10 from 3.78% to 2.71%. We explicitly **reject blocking** in the core pipeline.
 
-## Slide 9: Big buckets, E7 (Navjot, 7:40 to 8:45, about 130 words)
-Some buckets get very big, because popular words put many questions together. A bucket of ten thousand questions
-means about 50 million pairs for one executor to build. Without a limit, just 659 of 46 million buckets would hold
-almost 90 percent of all bucket pairs. Our size limit counts each bucket and drops the ones over 1,000 before any
-pair is built. We also tried dropping the most common shingles. That run was faster and had higher recall, but it
-also had no size limit and changed the shingles, so the two runs are not a fair comparison. We have not measured
-the recall lost to the size limit alone. For the core and scaling runs we use the size limit alone.
+## Slide 10: Exact Verification & Re-Ranking (E4) (Navjot, 7:50 to 8:40, ~100 words)
+In Contract C5, we verify emitted candidates using exact Jaccard and TF-IDF cosine similarity rather than relying solely on signature estimates. On 5,000 Super User questions, exact Jaccard changes the top-1 pick for **17.7%** of queries because MinHash slightly overestimates sparse overlap. **[CLICK — pause 1s]** Across 4,107 queries, **Recall@10 remains flat at 11.5%–11.6%** because re-ranking cannot rescue missed LSH candidates. **[CLICK — pause 1s]** However, re-ranking with TF-IDF over **titles plus bodies** lifts **Recall@1 from 8.7% to 10.5%** and boosts MAP — proving body text helps at fine-grained ranking even though it diluted LSH. **[HANDOFF]** Jubayer will now present our cluster deployment and full-scale results.
 
-## Slide 10: Tag blocking, E6 (Navjot, 8:45 to 9:45, about 120 words)
-Another idea is to compare only questions in the same tag group, using frequent tag sets found with the SON
-algorithm. Groups are added to the bucket keys, so questions from different groups never meet. This cut candidates by
-60 percent, but run time by only 8 percent, and Recall at 10 fell from 3.8 to 2.7 percent. Using the single most
-frequent tag cut candidates by 68 percent and time by 23 percent, but recall was 2.4 percent. The reason is that
-the assumption often fails: 54 percent of labelled duplicate pairs fall into different groups. The lesson is that an idea that saves work can cost more recall than it is worth when its assumption fails.
+## Slide 11: Cluster Topology & Full-Scale Core Run (Jubayer, 8:40 to 9:35, ~110 words)
+With the method fixed, here is how it ran at full scale. **[CLICK — pause 1s]** We deployed Spark 3.5.3 and Hadoop 3.3.6 HDFS across two 16 GB laptops over wired 1 Gbps Ethernet: an Intel i7 Laptop A acting as Master, NameNode, and worker (`8 cores, 8 GB`), and an AMD Ryzen 7 Laptop B worker (`4 cores, 5 GB` core; `8 cores` in scaling). **[CLICK — pause 1s]** Running the locked configuration across all **2,204,200 Python questions** completed in **77.3 minutes**: 17.8 minutes for shingling and MinHash, and 59.5 minutes for LSH and evaluation, writing **105.6 GB of shuffle** at just **976 MB peak task memory**, achieving **99.97% pair reduction** and **3.78% macro Recall@10**.
 
-## Slide 11: Verification, E4 (Navjot, 9:45 to 10:55, about 140 words)
-LSH only gives an estimate of the similarity. In verification we fetch the real shingle sets and compute the exact
-Jaccard similarity, then rank the candidates again. We compared three rankings: the MinHash estimate, exact
-Jaccard, and TF-IDF cosine similarity. Exact Jaccard changes the top candidate for 17.7 percent of questions, so
-the estimate does overstate similarity. But Recall at 10 stays at about 11.5 percent for all rankers on 4,107
-questions. Recall at 1 is 8.9 percent for the estimate, 8.7 for exact
-Jaccard, 10.0 for TF-IDF on titles and 10.5 with bodies. Verification is cheap, because it only runs on candidates that LSH has already kept.
+## Slide 12: Baseline Comparison (E5) (Jubayer, 9:35 to 10:30, ~110 words)
+A pruning rate only means something against a baseline, so E5 compares our pipeline with exact search and with Spark's own LSH. On Super User, exact all-pairs search already balloons from 4.9 million pairs at 10k questions to **98.8 million pairs** (`355 s`) at 50k, making 100k infeasible locally. **[CLICK — pause 1s]** Comparing on a shared **9,650-question** sample, our `b=32, r=4` setting achieves **11.6% Recall@10** while emitting **78,091 candidates** — **47 times fewer** than exact search at `J >= 0.1` (`3.67M`). Spark's `MinHashLSH` returned only 99 candidates (`2.4%` recall), primarily due to its stricter `J >= 0.6` threshold; we intentionally omit runtime comparisons because laptop runs varied up to **4.6×**.
 
-## Slide 12: Cluster (Jubayer, 10:55 to 11:45, about 100 words)
-We ran the full experiments on two laptops joined by a wired gigabit link. Laptop A, an Intel i7, runs the Spark
-master, the HDFS name node, a worker and a data node. Laptop B, an AMD Ryzen 7, runs a worker and a data node. Both
-have 16 gigabytes. We use Spark 3.5.3 and Hadoop 3.3.6, with two copies of each block. In the full core run Laptop A
-gave 8 cores and Laptop B 4 cores. Each stage saves its output, so any stage can be repeated alone. Spark event logs go to HDFS, and they are the source of every run time, stage time and shuffle size in our scaling results.
+## Slide 13: Scalability Analysis: Cores, Machines & Data (E8) (Jubayer, 10:30 to 11:30, ~120 words)
+We evaluated scaling systematically across three tests. **[CLICK — pause 1s]** In Test A on 25% local data, moving from 1 to 8 cores yields **1.00× to 3.47× speedup**, with efficiency dropping from 84% to 43% (rough Amdahl serial share `0.16`) as median task duration slows from `1.54 s` to `2.44 s` and the longest straggler occupies **19%** of the run. **[CLICK — pause 1s]** Adding Laptop B on HDFS in Test B cuts 8-core runtime from **1,932 s to 960 s** — a **2.01× speedup**. **[CLICK — pause 1s]** Finally, scaling data 10× from 10% to 100% increases median runtime only **6.09×** (`602 s -> 3,664 s`) while shuffle volume grows strictly linearly **10.03×** (`11.6 -> 115.9 GB`), noting that 100% runs enabled `spark.speculation=true` after a restart.
 
-## Slide 13: Baselines, E5 (Jubayer, 11:45 to 12:45, about 120 words)
-We compared our LSH with exact search and Spark's MinHashLSH on one shared sample of 9,650 Super User
-questions. Exact search reaches Recall at 10 of 35.1 percent, on this sample, which shows how limited title words are. Our b equal 32 setting reaches 11.6 percent with 47 times fewer candidates. The b equal 64 setting
-comes close to exact search but removes almost no candidates. Spark's version returns only 99 candidates, mostly
-because of its 0.6 similarity cutoff. We did not compare run times, because two runs of the same command differed
-by up to 4.6 times. Exact search itself only reaches about 35 percent, because only 68.5 percent of labelled pairs share enough title words to pass its 0.1 similarity cutoff.
+## Slide 14: Operational Challenges & System Limitations (Jubayer, 11:30 to 12:15, ~90 words)
+Running multi-hour workloads on consumer hardware surfaced concrete lessons. **[CLICK — pause 1s]** Operationally, one 100% run hung over five hours on a final task (unisolated cause, resolved via restart and speculation), an OS Java update broke an active cluster job, a disk-full 100% run (`71.2 min`) was replaced, and `size_limit(1000)` drops oversized buckets without logging counts. **[CLICK — pause 1s]** Methodologically, `size_limit`-only recall loss was not isolated at 2.2M scale, incomplete labels make Precision@K a lower bound, and scaling to 24.1M questions (`~11 h`, `~1.3 TB` shuffle) remains an unmeasured linear extrapolation. **[HANDOFF]** Satyam will explain our headline recall.
 
-## Slide 14: Scalability, E8 (Jubayer, 12:45 to 14:05, about 160 words)
-For scaling, we used a quarter of the data. On one laptop, 8 cores were 3.47 times faster than one core, and
-efficiency falls from 84 percent to 43 percent. Three stages take almost 90 percent of the time, and the longest task
-alone is 19 percent of the 8-core run. Two laptops with 8 cores each took 960 seconds, against 1,932 for the Intel
-laptop alone. For data size, we ran 10, 25, 50 and 100 percent on both laptops. The times were 602, 1,073, 2,104 and
-3,664 seconds. Ten times the data took 6.09 times as long. One caution: only the 100 percent runs used Spark
-speculation, after a restart, and an earlier attempt had stalled. So the full-size time is not precise. The median task also slowed from 1.5 to 2.4 seconds on 8 cores, which suggests that tasks compete for a resource, although we could not tell which. Shuffle output grew in step with the data, from 11.6 to 115.9 gigabytes.
+## Slide 15: Error Analysis: Why Recall@10 Is 3.8% (Satyam, 12:15 to 13:15, ~120 words)
+Is **3.8% Recall@10** an LSH failure or a dataset property? **[CLICK — pause 1s]** Across all **102,878 labelled Python duplicate pairs**, **71.3%** share under **0.2** exact title Jaccard similarity, and **96.2% of top-10 misses** sit below the `s = 0.38` LSH midpoint. **[CLICK — pause 1s]** Crucially, when title overlap reaches `J >= 0.8`, DupHunter puts **96.2%** into top-10 (**100% of identical titles**). S-curve theory predicts **9.4%** (`9,702`) candidates versus **8.3%** (`8,535`) emitted; ranking then narrows `8,535` down to `3,697` (**3.6% pair-level / 3.78% macro**). In other words, the low recall mostly reflects how the duplicates are worded, not a failure of the hashing. Low title lexical overlap is the dominant factor observed alongside the unisolated `~1.1 pp` bucket-limit and variance gap. **[HANDOFF]** Navjot will conclude.
 
-## Slide 15: Challenges and limitations (Jubayer, 14:05 to 15:05, about 120 words)
-We had three challenges. Very large buckets, handled by the size limit. A 100 percent run that hung on its last
-task for hours; we do not know why, so we restarted both laptops and repeated it. And an automatic update that
-replaced Java during a run, so we restarted and ran that test again. The main limitation is the text. We use only
-title words, and 71 percent of labelled pairs have a title similarity under 0.2, so recall is low. Labels are
-incomplete, our baseline comparison uses Super User, and the recall lost to the size limit alone is not measured. We state the same limits in the report.
+## Slide 16: Conclusions & Future Work (Navjot, 13:15 to 14:00, ~90 words)
+**[CLICK — pause 1s]** To summarize: DupHunter pruned **99.97%** of pairs across 2.2 million questions in **77.3 minutes**, closely matching MinHash and LSH theory while quantitatively proving why `size_limit` is necessary, why SON blocking fails, and how TF-IDF lifts top-1 precision. **[CLICK — pause 1s]** Going forward, overcoming the `71.3%` lexical ceiling motivates hybrid semantic-embedding retrieval after fast LSH filtering; additionally, logging dropped bucket pairs, accelerating Python band expansion, and running the full 24.1 million question archive remain clear next steps. Our code and reproducible `50k` sample are on GitHub. **[HANDOFF]** To close, each of us will state what we built.
 
-## Slide 16: Conclusions and future work (Satyam, 15:05 to 15:55, about 100 words)
-To conclude, on the full python subset our LSH rules out 99.97 percent of all pairs and reaches Recall at 10 of
-3.8 percent. Theory holds: measured curves are within one to three points. Scaling is real but limited: 3.47 times
-on eight cores, and ten times the data took 6.09 times as long. For future work we would test text where duplicates
-overlap more, or embeddings, measure the recall lost to the size limit, speed up our LSH, and run on all of Stack
-Overflow. Our code and instructions are on GitHub. The main obstacle to better recall is the text.
-
-## Slide 17: Contributions (everyone, 15:55 to 16:55, 15 seconds each)
-- Satyam: I built the ETL, the dataset profile and answer key, the evaluation library and error analysis, the
-  scaling scripts and analysis, and the repository checks.
-- Iesrat: I built shingling, MinHash and banded LSH, including the hooks for bucket policies and groups.
-- Navjot: I built exact verification and TF-IDF re-ranking, SON and tag blocking, the big-bucket comparison, the
-  Laptop B cluster setup, and I ran the scaling tests and the Stack Overflow E3 measurement. I also assembled the report.
-- Jubayer: I set up the Spark and HDFS cluster on Laptop A, loaded the Stack Overflow data, built the exact and
-  Spark baselines, recorded the full core run and produced the Stack Overflow dataset profile.
+## Slide 17: Individual Contributions (All Four, 14:00 to 15:00, ~120 words, ~11s each)
+- **Satyam:** I built the streaming XML-to-Parquet ETL, Super User profile and time-oriented answer key, the unified evaluation library, the 102,878-pair error analysis, scaling analysis, and CI submission checks.
+- **Iesrat:** I implemented custom HTML and code-aware shingling in E1, universal-hash MinHash in E2, and banded LSH in E3 with the bucket-policy and grouping hooks.
+- **Navjot:** I implemented exact verification and TF-IDF re-ranking in E4, tag blocking in E6, the E7 bucket study, Laptop B cluster setup, E8 and Stack Overflow E3 runs, and assembled the report.
+- **Jubayer:** I configured the Spark Master and HDFS cluster on Laptop A, ingested the Stack Overflow dataset, built the E5 baselines, and executed the full 2.2M core run. Thank you — we welcome your questions.

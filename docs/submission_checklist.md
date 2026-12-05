@@ -23,18 +23,41 @@ checks that every item has a location and that the report, files and links are i
 | 13 | Individual contributions reported | Report section 11 | planned |
 | 14 | Appropriate references included | `docs/report/refs.bib`; the references section of the report | planned |
 | 15 | Source code and run instructions included or linked | `README.md` (Reproducing the results); module READMEs | planned |
-| 16 | Presentation prepared | `docs/presentation/deck.pdf` | planned |
-| 17 | Final report submitted in the required format | `docs/report/main.pdf`, 10 to 15 pages without references and appendices | planned |
+| 16 | Presentation prepared | `docs/presentation/deck.pptx`, `docs/presentation/speaker_scripts.md` | planned |
+| 17 | Final report submitted in the required format | `docs/report/main.pdf` (built from `docs/report/main.tex`), 10 to 15 pages without references and appendices | planned |
 
 Change `planned` to `done` when the place exists and has been read by someone who did not write it.
 
 ## Hand-in (due December 4)
 
-- [ ] Final report PDF uploaded to D2L
-- [ ] Slides (`docs/presentation/deck.pdf`) and the pre-recorded video (15 to 20 minutes, all four members speak) uploaded to the D2L
-      Dropbox. The video is not committed to Git
-- [ ] Code: repository link submitted (the repository must be readable by the instructor and the TAs)
-- [ ] Data: the instructor has said what to submit (the full dump is 68.9 GB; the plan is the download script, the
-      sample ids and small processed samples). The answer: _not asked yet_
-- [ ] `python scripts/check_submission.py` prints `ready to submit`
-- [ ] Confirmation screenshot of the D2L upload posted in issue #25
+Source of the rules: the course outline (pages 2 to 5) says that the project **report, code and data** are due on
+the last day of classes, December 4, and that a team that does not submit **all three** gets a grade of zero for
+every member on the project components. Slides are due at least 12 hours before the scheduled presentation time, and
+a student who misses the presentation gets zero for it, so all four members must speak in the video. Files go to the
+D2L Dropbox. A teammate relayed a D2L announcement (video, slides, report as one PDF, code as a zip or a GitHub link
+shared with the instructor and the TA); nobody has yet posted that announcement in #124, so its details are unconfirmed.
+
+- [ ] **Report**: final PDF (`docs/report/main.pdf`, built with `scripts/build_report.sh`; committing with
+      `git add -f docs/report/main.pdf` is optional repo hygiene once `#123` is complete) uploaded to D2L as one PDF
+- [ ] **Code**: link to https://github.com/satyambhanot/DupHunter (public, default branch `dev`) or `DupHunter_Group4_Code.zip`
+      without `data/` (merging into `main` is optional repo hygiene unless requested)
+- [ ] **Data (required)**: compact package `DupHunter_Group4_Data.zip` prepared per the scope in `docs/data_submission.md` (instructor message to be attached to #124)
+      (dataset reference/link, `scripts/download_data.sh` with release 2026-09-30 & download dates, sample IDs, 50k
+      Super User processed sample + answer key + `pairs_e1`, and rebuild README; see `docs/data_submission.md`) and
+      uploaded to D2L once the Stack Overflow cluster download date is confirmed
+- [ ] **Slides** (`deck.pptx` with the student numbers added, and its PDF export from PowerPoint; the PDF is a build output and is not tracked) uploaded at least 12 hours before the presentation time
+- [ ] **Video**: all four members speak, target 15:00 (15:00 satisfies both the 15 min course outline allocation and
+      the 15 to 20 min guideline window); uploaded to the D2L Dropbox; it is not committed to Git (#122)
+- [ ] From a clean clone, these commands build and check everything that the repository can check:
+
+      ```bash
+      pip install -r requirements.txt && pip install ruff pytest pypdf
+      python -m pytest -q && ruff check . && python scripts/check_readme.py
+      bash scripts/build_report.sh                   # needs tectonic or pdflatex; writes docs/report/main.pdf
+      python scripts/check_submission.py           # prints "repository checks passed"
+      python scripts/package_submission.py         # code zip, code link, report copy, manifest
+      ```
+
+      The data archive and the numbered slides are placed in `data/final_submission/` by hand
+      (`docs/data_submission.md`); run `python scripts/package_submission.py --verify` afterwards.
+- [ ] Confirmation screenshot of every D2L upload posted in issue #124 (hide anything private)

@@ -1,0 +1,36 @@
+# Data for the hand-in
+
+The course outline (pages 2 and 5) lists the project **data** with the report and the code: all three are due on
+December 4. The team understands from Professor Karami that we do **not** need to upload the 68.9 GB raw archive or the 3.3 GB
+processed Stack Overflow Parquet tables.
+
+## Submission scope
+
+This scope follows that guidance. The instructor's message is not stored in the repository: attach it (or a screenshot) to issue #124 before the hand-in. The data submission consists of:
+
+1. A link/reference to the dataset: Stack Exchange Data Dump, release **2026-09-30** (September 30, 2026),
+   <https://archive.org/details/stackexchange_20260930> (licence: CC BY-SA 4.0).
+2. `scripts/download_data.sh` documenting the `stackexchange_20260930` release and download dates (`superuser.com.7z`:
+   2026-11-12; `stackoverflow.com.7z`: downloaded on cluster Laptop A prior to 2026-11-18, exact date to be confirmed by
+   cluster owner).
+3. Exact sample IDs corresponding to the submitted sample records (plus E5 shared sample IDs `results/e5_baselines/sample_ids.csv`).
+4. A small processed sample so the pipeline runs quickly (`python_sample`: 50,000 Super User questions; `answer_key`:
+   14,639 duplicate pairs; `pairs_e1`: 4,000 labelled/random pairs).
+5. Clear `README` instructions for running the sample and rebuilding the full processed tables from the raw download.
+
+## Compact data archive (`DupHunter_Group4_Data.zip`)
+
+Built under `data/final_submission/DupHunter_Group4_Data.zip` (gitignored by `data/*`) with:
+
+- `README_DATA.md` (source link, version/dates, inventory, sample commands, full ETL rebuild instructions)
+- `scripts/download_data.sh`
+- `configs/sample.json`, `configs/e1_representation.json`
+- `sample/python_sample/` (50,000 Super User questions), `sample/answer_key/` (14,639 pairs), `sample/pairs_e1/` (4,000 pairs)
+- `sample_ids/superuser_python_sample_ids.csv` (50,000 IDs), `sample_ids/superuser_pairs_e1_ids.csv` (4,000 pair IDs), `sample_ids/e5_shared_sample_ids.csv` (9,650 IDs; only 43% lie inside `python_sample`, so E5 needs the full Super User tables)
+- `MANIFEST.sha256`
+
+## Full-dataset artifacts (not required for upload)
+
+- Raw archives (`stackoverflow.com.7z` 68.9 GB, `superuser.com.7z` 1.4 GB): reproduced via `scripts/download_data.sh`.
+- Full processed Parquet tables: Stack Overflow `python` subset (`posts_text` 1.8 GB, `posts_meta` 1.6 GB, `answer_key`
+  1.8 MB; 3.3 GB logical on cluster HDFS) and Super User full Parquet (`320 MB`); reproduced via `README.md` and `src/etl/README.md`.

@@ -95,8 +95,8 @@ def test_only_tracked_files_count_inside_a_repo(tmp_path):
 
 def test_required_paths_name_the_missing_one(tmp_path):
     (tmp_path / "a.txt").write_text("x")
-    ok, message = cs.required_paths(tmp_path, ["a.txt", "docs/report/main.pdf"])
-    assert not ok and "docs/report/main.pdf" in message and "a.txt" not in message
+    ok, message = cs.required_paths(tmp_path, ["a.txt", "docs/report/main.tex"])
+    assert not ok and "docs/report/main.tex" in message and "a.txt" not in message
     assert cs.required_paths(tmp_path, ["a.txt"])[0]
 
 

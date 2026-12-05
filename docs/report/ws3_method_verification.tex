@@ -118,6 +118,14 @@ $740{,}022{,}352$), and raises Recall@10 by $+25.8\%$ ($0.047498$ vs. $0.037762$
 $403.50$\,s).
 % source: results/e7_buckets/bucket_comparison.csv, results/e7_buckets/README.md
 
+The same setting appears with three run times in this report: 3,127~s for E6 \texttt{none}, 3,034~s for
+E7 \texttt{size\_limit} and 3,571~s for the core run. These are separate Spark applications. E6 and E7 time
+only candidate generation (\texttt{find\_candidates}, forced with a count), while the core run time covers the
+whole application, which also scores the candidates and writes the candidate and per-pair tables. The first two
+differ by 3\%. In the data-size runs (Test C) the slowest of three runs of one size took up to 24\% longer than the
+fastest, so differences of a few percent between single runs are not meaningful.
+% source: src/blocking/blocking.py; src/verification/buckets.py; results/core_pipeline_summary.md; results/e8_scaling/analysis/summary.csv
+
 \begin{table*}[t]
   \centering
   \small

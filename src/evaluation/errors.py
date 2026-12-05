@@ -160,19 +160,26 @@ def plot_recall(table: pd.DataFrame, title: str, path: str | Path) -> None:
     bars = ax.bar(
         labels, table["recall"].fillna(0.0), color=np.where(table["low_n"], "#bbbbbb", "#3b6ea5")
     )
-    for bar, n in zip(bars, table["n_pairs"], strict=True):
+    expected = list(table["expected"]) if "expected" in table else [None] * len(table)
+    for bar, n, exp in zip(bars, table["n_pairs"], expected, strict=True):
+        height = float(bar.get_height())
+        # Keep counts clear of both the bar top and nearby LSH theory markers.
+        if exp is not None and -0.02 <= (float(exp) - height) <= 0.10:
+            y = max(height, float(exp)) + 0.035
+        else:
+            y = height + 0.015
         ax.text(
             bar.get_x() + bar.get_width() / 2,
-            bar.get_height(),
+            y,
             f"n={n}",
             ha="center",
             va="bottom",
-            fontsize=8,
+            fontsize=7,
         )
     if "expected" in table:
         ax.plot(labels, table["expected"], "o--", color="#c0392b", label="LSH theory")
         ax.legend()
-    ax.set_ylim(0, 1.1)
+    ax.set_ylim(0, 1.15)
     ax.set_ylabel(f"Recall@{TOP_K}")
     ax.set_title(f"{title} (grey bars: fewer than {MIN_PAIRS} pairs)")
     plt.setp(ax.get_xticklabels(), rotation=45, ha="right")

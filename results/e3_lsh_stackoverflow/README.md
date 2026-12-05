@@ -1,17 +1,17 @@
 # E3 on Stack Overflow Python questions: LSH band/row setting (issue #13)
 
 Question: which `(bands, rows)` setting should we use on the Stack Overflow Python dataset?
-Method: a sample of **9,574 Stack Overflow Python questions** (the questions of the 4,000 pairs of `pairs_e1` plus 2,000 more from the 150,000-question `python_sample` export) with **2,115 labelled duplicate queries** whose original is also in the sample. Shingles are the E1 choice (word 1-grams of the title), signatures the E2 choice (`n = 128`). Reproduce with:
+Method: a sample of **9,574 Stack Overflow Python questions** (the questions of the 4,000 pairs of `pairs_e1` plus 2,000 more from the 150,000-question `python_sample` export) with **2,115 labelled duplicate queries** whose original is also in the sample. Shingles are the E1 choice (word 1-grams of the title), signatures the E2 choice (`n = 128`). Reproduce with (`<DATA_DIR>` is the folder that holds your copy of the Stack Overflow Parquet tables):
 
 ```bash
 # 1. Export the 150,000-question Stack Overflow Python sample (using a config with sample_size: 150000)
-python -m src.etl.exports --parquet-root /home/navjot/so-data \
-    --answer-key /home/navjot/so-data/answer_key --output /home/navjot/so-e3-exports \
+python -m src.etl.exports --parquet-root <DATA_DIR>/so-data \
+    --answer-key <DATA_DIR>/so-data/answer_key --output <DATA_DIR>/so-e3-exports \
     --config /tmp/so_sample_150k.json
 
 # 2. Measure LSH trade-offs and S-curves
-python -m src.similarity.lsh_measure --pairs /home/navjot/so-e3-exports/pairs_e1 \
-    --posts /home/navjot/so-e3-exports/python_sample --answer-key /home/navjot/so-data/answer_key \
+python -m src.similarity.lsh_measure --pairs <DATA_DIR>/so-e3-exports/pairs_e1 \
+    --posts <DATA_DIR>/so-e3-exports/python_sample --answer-key <DATA_DIR>/so-data/answer_key \
     --out results/e3_lsh_stackoverflow
 ```
 

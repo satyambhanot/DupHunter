@@ -3,6 +3,7 @@
 
 Usage (from the repository root)::
 
+    scripts/build_report.sh                                # builds docs/report/main.pdf first
     python scripts/check_submission.py                     # every check
     python scripts/check_submission.py --skip-links        # offline
     python scripts/check_submission.py --report docs/report/main.pdf --url https://github.com/<owner>/<repo>
@@ -30,8 +31,9 @@ CHECKLIST = "docs/submission_checklist.md"
 REQUIRED_PATHS = [
     "README.md",
     "requirements.txt",
-    "docs/report/main.pdf",
-    "docs/presentation/deck.pdf",
+    "docs/report/main.tex",
+    "docs/presentation/deck.pptx",
+    "docs/presentation/speaker_scripts.md",
     "docs/CONTRACTS.md",
     "results/dataset_stats.md",
     "results/metrics.csv",
@@ -89,7 +91,7 @@ def pdf_page_texts(path: Path) -> list[str]:
 def pdf_pages(path: Path, lo: int = MIN_PAGES, hi: int = MAX_PAGES) -> Result:
     """The report body (without references and appendices) has between ``lo`` and ``hi`` pages."""
     if not path.exists():
-        return False, f"report PDF {path} is missing"
+        return False, f"report PDF {path} is missing; build it with scripts/build_report.sh"
     try:
         body = body_page_count(pdf_page_texts(path))
     except Exception as error:  # an unreadable PDF is a failed check, not a crash
@@ -210,7 +212,14 @@ def main(argv: list[str] | None = None) -> int:
     for name, (ok, message) in results:
         print(f"{'PASS' if ok else 'FAIL'}  {name}: {message}")
     failed = sum(not ok for _, (ok, _) in results)
-    print("ready to submit" if not failed else f"{failed} check(s) failed", file=sys.stderr)
+    if failed:
+        print(f"{failed} check(s) failed", file=sys.stderr)
+    else:
+        print(
+            "repository checks passed (not checked here: the video, the data archive, "
+            "instructor confirmations and the D2L uploads)",
+            file=sys.stderr,
+        )
     return 1 if failed else 0
 
 
