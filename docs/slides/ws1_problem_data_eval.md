@@ -1,7 +1,7 @@
 # WS1 slide pack: problem, dataset, preparation, experimental design, error analysis and speedup
 
 Presenter: Satyam Bhanot. Content for the deck that WS2 assembles (issue #23). One slide per `##` heading:
-at most 5 bullets, a figure line (`—` when there is none) and speaker notes. Numbers come from
+at most 5 bullets, a figure line (`none` when there is none) and speaker notes. Numbers come from
 `results/` (`dataset_stats.md`, `e7_buckets/`, `error_analysis/`, `e8_scaling/analysis/`,
 `dataset/superuser_etl/`).
 
@@ -13,7 +13,7 @@ at most 5 bullets, a figure line (`—` when there is none) and speaker notes. N
 - Our approach: MinHash and locality-sensitive hashing (LSH), implemented by us in Spark.
 - One problem studied in depth: every stage is a design choice settled by an experiment (E1 to E8).
 
-Figure: —
+Figure: none
 
 Notes: Start with the user's view: a person types a question and is shown the older one that already
 answers it. Then the cost problem: n questions give n(n-1)/2 pairs.
@@ -25,7 +25,7 @@ answers it. Then the cost problem: n questions give n(n-1)/2 pairs.
 - Q3: what slows the system down at scale, and how do cores, a second machine and more data change it?
 - Q4 (secondary): does grouping by frequent tag sets (SON) save work without losing many duplicates?
 
-Figure: —
+Figure: none
 
 Notes: Q1 to Q3 must be finished. Q4 is secondary and last in the proposal's cut order; we completed it.
 
@@ -49,7 +49,7 @@ first. Body statistics for Stack Overflow cover the python questions only, becau
 - Super User: 1,270,172 posts in 51 seconds.
 - HTML is removed and text cut into shingles later, so experiment E1 can compare choices.
 
-Figure: —
+Figure: none
 
 Notes: Memory stays flat because each row is cleared as it is read; a 600,000-row test used about 250 MB.
 
@@ -60,7 +60,7 @@ Notes: Memory stays flat because each row is cleared as it is read; a 600,000-ro
 - Many real duplicates were never labelled, so precision is a lower bound.
 - The labels are human decisions and not always consistent.
 
-Figure: —
+Figure: none
 
 Notes: Say the lower bound out loud; it is the first question a grader asks about precision.
 
@@ -71,7 +71,7 @@ Notes: Say the lower bound out loud; it is the first question a grader asks abou
 - Pipeline runs record metrics with their settings (core runs: results/metrics.csv); configs/ holds settings.
 - Cluster: two laptops (Intel i7-13650HX and AMD Ryzen 7 5800H, 16 GB each), Spark 3.5.3, HDFS.
 
-Figure: —
+Figure: none
 
 Notes: Both baseline samples are from Super User. E3 compares the measured S-curve with the theoretical
 one on labelled and random pairs.

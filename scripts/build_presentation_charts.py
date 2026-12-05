@@ -284,7 +284,7 @@ def chart_s06_e1_representation() -> Path:
     ax.set_xticks([8, 10, 20, 50, 100, 200, 500])
     ax.get_xaxis().set_major_formatter(mticker.ScalarFormatter())
     ax.set_xlabel(
-        "Mean Shingles per Question (log scale — lower = faster MinHash)",
+        "Mean Shingles per Question (log scale, lower = faster MinHash)",
         fontsize=11.5,
         fontweight="bold",
     )
@@ -645,7 +645,7 @@ def chart_s11_e4_reranking() -> Path:
     b1 = ax.bar(x - w, r1, width=w, color=UC_RED, label="Recall@1 (%)", zorder=3)
     b2 = ax.bar(x, maps, width=w, color=BLUE, label="MAP (x100)", zorder=3)
     b3 = ax.bar(
-        x + w, r10, width=w, color=MUTED, label="Recall@10 (%) — Candidate Ceiling", zorder=3
+        x + w, r10, width=w, color=MUTED, label="Recall@10 (%), Candidate Ceiling", zorder=3
     )
 
     ax.grid(axis="y", color=GRID, linestyle="--", linewidth=0.8, zorder=0)

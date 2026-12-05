@@ -2,9 +2,9 @@
 
 This directory holds the master slide specifications, speaker scripts, and rehearsal documentation for the final **DupHunter** presentation (**ENSF 612, Group 4**).
 
-- **Main Presentation (`docs/presentation/deck.pptx`, exported as `deck.pdf`):** 18 slides (Title Slide + Slides 1–17), scheduled at **16:00** with every optional sentence and about 14:49 without them (cut list in `speaker_scripts.md`; the only length that satisfies both readings is **15:00**) to satisfy both the **Course Outline** (15 minutes) and **Project Guidelines §8** (15–20 minutes). Built on the University of Calgary "Dynamic" slide master with speaker scripts in each slide's notes and presentation-grade figures generated from committed `results/*.csv` tables via `scripts/build_presentation_charts.py`.
+- **Main Presentation (`docs/presentation/deck.pptx`, exported as `deck.pdf`):** 18 slides (Title Slide + Slides 1–17), calculated at **15:24** with every optional sentence and about 14:12 without them (cut list in `speaker_scripts.md`; the target that satisfies both readings is **15:00**). The talk has four consecutive speaker sections with three handoffs, and nobody speaks twice to satisfy both the **Course Outline** (15 minutes) and **Project Guidelines §8** (15–20 minutes). Built on the University of Calgary "Dynamic" slide master with speaker scripts in each slide's notes and presentation-grade figures generated from committed `results/*.csv` tables via `scripts/build_presentation_charts.py`.
 - **Technical Q&A Appendix (`docs/presentation/appendix.pptx`, exported as `appendix.pdf`):** 6 dedicated backup slides (`A1`–`A6`) kept outside the timed 18-slide main deck so Q&A defense evidence (equations, full 14-option E1 trade-off, `102,878`-pair error-analysis table, E5 fairness analysis, E8 three-runtime reconciliation, and reproducibility/data-package scope) does not crowd the 15-minute presentation or violate repository slide/file-size checks.
-- **Submission Copies (`data/final_submission/`):** `DupHunter_Group4_Presentation.{pptx,pdf}` and `DupHunter_Group4_Presentation_Appendix.{pptx,pdf}` add the four team members' University of Calgary IDs on Slide 1 and Slide 18 at build time (omitted from tracked git files to satisfy `tests/test_repo_hygiene.py`).
+- **Submission Copies (`data/final_submission/`):** `DupHunter_Group4_Presentation.{pptx,pdf}` and `DupHunter_Group4_Presentation_Appendix.{pptx,pdf}` add the four team members' University of Calgary IDs on the title slide and slide 17 at build time (omitted from tracked git files to satisfy `tests/test_repo_hygiene.py`).
 
 ---
 
@@ -14,18 +14,18 @@ All 12 required items of **Course Project Guidelines §8** (listed verbatim belo
 
 | # | Official Guidelines §8 Item | Slides | Presenter(s) | Appendix Backup |
 |---:|---|---|---|---|
-| 1 | Problem and motivation | 1 | Satyam Bhanot | — |
+| 1 | Problem and motivation | 1 | Satyam Bhanot | none |
 | 2 | Dataset | 2 | Satyam Bhanot | A6 |
 | 3 | Data preprocessing | 2, 5 | Satyam Bhanot, Iesrat Jahan | A2, A6 |
 | 4 | Methodology | 3, 4, 5, 6, 7 | Satyam Bhanot, Iesrat Jahan | A1 |
-| 5 | Algorithms | 4, 5, 6, 7, 9, 10 | Iesrat Jahan, Navjot Singh Shienh | A1 |
-| 6 | System and implementation architecture | 4, 8, 11 | Iesrat Jahan, Navjot Singh Shienh, Md Jubayer Khan | A5 |
+| 5 | Algorithms | 4, 5, 6, 7, 9, 10 | Satyam Bhanot, Iesrat Jahan, Md Jubayer Khan | A1 |
+| 6 | System and implementation architecture | 4, 8, 11 | Satyam Bhanot, Iesrat Jahan, Md Jubayer Khan | A5 |
 | 7 | Experimental design | 3, 7, 12, 13 | Satyam Bhanot, Iesrat Jahan, Md Jubayer Khan | A4, A5 |
-| 8 | Results | 5, 6, 7, 8, 9, 10, 11, 12, 13 | Iesrat Jahan, Navjot Singh Shienh, Md Jubayer Khan | A2, A3, A4, A5 |
-| 9 | Analysis of results | 5, 6, 7, 8, 9, 10, 12, 13, 15 | All members | A1, A3, A4, A5 |
-| 10 | Challenges and limitations | 14, 15 | Md Jubayer Khan, Satyam Bhanot | A3, A5 |
-| 11 | Conclusions and future work | 16 | Navjot Singh Shienh | — |
-| 12 | Contributions of individual group members | 17 | All four members | A6 |
+| 8 | Results | 5, 6, 7, 8, 9, 10, 11, 12, 13 | Iesrat Jahan, Md Jubayer Khan | A2, A3, A4, A5 |
+| 9 | Analysis of results | 5, 6, 7, 8, 9, 10, 12, 13, 15 | Iesrat Jahan, Md Jubayer Khan, Navjot Singh Shienh | A1, A3, A4, A5 |
+| 10 | Challenges and limitations | 14, 15 | Navjot Singh Shienh | A3, A5 |
+| 11 | Conclusions and future work | 16 | Navjot Singh Shienh | none |
+| 12 | Contributions of individual group members | 17 | Navjot Singh Shienh, for all four members | A6 |
 
 **Presentation Grading Rubric Coverage (20% total):**
 - *Problem & motivation (2%):* Title, Slide 1
@@ -35,21 +35,20 @@ All 12 required items of **Course Project Guidelines §8** (listed verbatim belo
 - *Experimental results & analysis (4%):* Quantitative trade-offs across Slides 5–13 and flagship Slide 15 (+ Appendix A3, A4, A5)
 - *Understanding & Q&A readiness (2%):* Explicit caveats on Slides 8, 9, 12, 13, 14, 15 + 6-slide Appendix `A1–A6`
 - *Organization & presentation quality (2%):* 5-act decision-driven flow (`15:00` paced) + Slide 16 + UCalgary design system
-- *Individual contribution & participation (1%):* Balanced 4-speaker timing + Slide 17
+- *Individual contribution & participation (1%):* four equal speaking sections (24% to 27% of the time each) + Slide 17
 
 ---
 
-## 2. Rehearsal Timetable (Scheduled 16:00 at 130 words a minute; Balanced Participation)
+## 2. Rehearsal Timetable (Calculated 15:24 at 130 words a minute; Not Yet Timed)
 
-| Presenter | Assigned Slides | Start | End | Duration | Share |
-|---|---|---:|---:|---:|---:|
-| **Satyam Bhanot** | Title, Slides 1–3; Slide 15; Slide 17 share | 0:00 / 12:55 | 2:55 / 14:10 | 4 min 25 s | 27.6% |
-| **Iesrat Jahan** | Slides 4–7; Slide 17 share | 2:55 | 6:25 | 3 min 45 s | 23.4% |
-| **Navjot Singh Shienh** | Slides 8–10; Slide 16; Slide 17 share | 6:25 / 14:10 | 9:05 / 15:00 | 3 min 45 s | 23.4% |
-| **Md Jubayer Khan** | Slides 11–14; Slide 17 share | 9:05 | 12:55 | 4 min 5 s | 25.5% |
-| **All four** | Slide 17 (merged above, ~15 s each) | 15:00 | 16:00 | 60 s | — |
+| Section | Presenter | Assigned slides | Start | End | Duration | Share |
+|---:|---|---|---:|---:|---:|---:|
+| 1 | **Satyam Bhanot** | Title, slides 1 to 4 (problem, data, evaluation design, pipeline) | 0:00 | 3:47 | 3 min 47 s | 24.6% |
+| 2 | **Iesrat Jahan** | Slides 5 to 9 (E1, E2, E3, E7, E6) | 3:47 | 7:52 | 4 min 5 s | 26.5% |
+| 3 | **Md Jubayer Khan** | Slides 10 to 13 (E4, cluster and core run, E5, E8) | 7:52 | 11:39 | 3 min 47 s | 24.6% |
+| 4 | **Navjot Singh Shienh** | Slides 14 to 17 (limits, error analysis, conclusions, contributions) | 11:39 | 15:24 | 3 min 45 s | 24.3% |
 
-Scripts in `docs/presentation/speaker_scripts.md` hold about 1,900 spoken words. At a conservative 130 words a minute plus 1.5 s per click and handoff they last about 16:00; removing the `((optional))` sentences (ordered cut list at the end of that file) gives about 14:49. The guidelines say 15 to 20 minutes and the outline allots 15, so aim for 15:00 to 15:15. Only a timed recording confirms the real duration. *(Note: Navjot's assignment on Slide 16 is subject to final team confirmation during rehearsal.)*
+Scripts in `docs/presentation/speaker_scripts.md` hold about 1,900 spoken words. At 130 words a minute plus 1.5 s per click and handoff they last about 15:24; removing the `((optional))` sentences (ordered cut list at the end of that file) gives about 14:12. The guidelines say 15 to 20 minutes and the outline allots 15, so aim for 15:00. These are calculated times. Only a timed recording confirms the real duration. Slide 17 is read by the last speaker for all four members (the guidelines ask for the contributions to be included, and each member still presents one full section). Whether the team accepts this arrangement is for the team to confirm.
 
 **Rehearsal & Recording Checklist (Student-Executed):**
 1. Open `DupHunter_Group4_Presentation.pptx` in Microsoft PowerPoint and step through **Slide Show Mode** to verify every progressive click animation (`[CLICK]` cues on Slides 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; slides 6 and 17 have none) and ensure total spoken + click duration lands at about **15:00** (cut optional sentences in order if longer).
@@ -93,14 +92,14 @@ Every answer relies strictly on committed results, explicitly marking unmeasured
 ### Q2: How closely do measured S-curves match theory, and why are there small gaps? (Appendix A1)
 - **Defense:** Measured S-curve probabilities differ from $1-(1-s^r)^b$ by only `0.9–3.1` percentage points on average (up to ~10 pp in sparse bins of 40–85 pairs). Measured rates slightly trail prediction above `J = 0.4` partly because theory is evaluated at bin midpoints while empirical pairs skew toward the lower edge of each bin (`results/e3_lsh_real/README.md`).
 
-### Q3: Why is Recall@10 only `3.8%` on the 2.2M Stack Overflow run — did LSH or `size_limit(1000)` fail? (Appendix A3)
+### Q3: Why is Recall@10 only `3.8%` on the 2.2M Stack Overflow run: did LSH or `size_limit(1000)` fail? (Appendix A3)
 - **Defense:** Neither indicates an LSH bug, though `size_limit`-only loss was not isolated separately. S-curve theory applied to the exact title Jaccard distribution of all `102,878` pairs expects only **9,702 (9.4%)** candidates even with **no bucket limit**, because **71.3%** of duplicates have title `J < 0.2` and **96.2% of misses** sit below `s = 0.38`. LSH emitted **8,535 (8.3%)** candidates; ranking then placed `3,697` (`3.6%` pair-level / `3.78%` macro) into top-10, while reaching **96.2%** top-10 recall when `J >= 0.8` (`100%` of `92` identical-title pairs). The `~1.1 pp` candidate difference between `9.4%` theory and `8.3%` observed was not isolated, so we do not attribute it to a single cause (`results/error_analysis/README.md`). At `J = 0.2` the S-curve `1-(1-s^4)^32` gives a candidate probability of about `5%` and at `J = 0.38` about `50%`, so pairs with few shared title words are rarely proposed, but that is a probability, not an impossibility.
 
 ### Q4: Why handle big buckets by dropping `>1,000` instead of salting/splitting or pruning shingles? (Appendix A3/A5)
-- **Defense:** Without a limit, `659` buckets (`0.0014%`) generate `89.92%` of all `8.17B` bucket pairs (`results/e7_buckets/bucket_profile.csv`). Splitting/salting preserves all quadratic work (growing total comparisons by ~1/3 at 3 chunks, `src/verification/README.md`) and was not benchmarked at full scale. `drop_common_shingles(0.05)` ran in `2,261 s` (`4.75%` R@10) vs. `3,034 s` (`3.78%` R@10), but ran *without* a size limit and changed the shingles — and its slowest task still spiked **2.7×** to `403.5 s` (`results/e7_buckets/bucket_comparison.csv`).
+- **Defense:** Without a limit, `659` buckets (`0.0014%`) generate `89.92%` of all `8.17B` bucket pairs (`results/e7_buckets/bucket_profile.csv`). Splitting/salting preserves all quadratic work (growing total comparisons by ~1/3 at 3 chunks, `src/verification/README.md`) and was not benchmarked at full scale. `drop_common_shingles(0.05)` ran in `2,261 s` (`4.75%` R@10) vs. `3,034 s` (`3.78%` R@10), but ran *without* a size limit and changed the shingles, and its slowest task still spiked **2.7×** to `403.5 s` (`results/e7_buckets/bucket_comparison.csv`).
 
 ### Q5: What limits speedup across cores and nodes in E8, and why did `10×` data take `6.09×` runtime? (Appendix A5)
-- **Defense:** Strong scaling reaches `3.47×` on 8 cores (`43%` efficiency; rough Amdahl fit `s = 0.16`). Three stages (`12, 15, 17`) dominate `88–92%` of runtime, median tasks slow from `1.54 s` to `2.44 s` under shared-resource contention, and the slowest task takes `196 s` (`19%` of run). For `10×` data (`10% -> 100%`), median runtime grows `6.09×` (`602 -> 3,664 s`) while shuffle grows linearly `10.03×` (`11.56 -> 115.94 GB`) — noting that 100% runs enabled `spark.speculation=true` after a stalled-run restart (`results/e8_scaling/analysis/README.md`, `docs/e8_runbook.md`). Note also the runtime-boundary difference: Core `3,571 s` includes Parquet candidate writes and evaluation, whereas E6 `none` (`3,127 s`) and E7 `size_limit` (`3,034 s`) timed only `find_candidates().cache().count()`.
+- **Defense:** Strong scaling reaches `3.47×` on 8 cores (`43%` efficiency; rough Amdahl fit `s = 0.16`). Three stages (`12, 15, 17`) dominate `88–92%` of runtime, median tasks slow from `1.54 s` to `2.44 s` under shared-resource contention, and the slowest task takes `196 s` (`19%` of run). For `10×` data (`10% -> 100%`), median runtime grows `6.09×` (`602 -> 3,664 s`) while shuffle grows linearly `10.03×` (`11.56 -> 115.94 GB`), noting that 100% runs enabled `spark.speculation=true` after a stalled-run restart (`results/e8_scaling/analysis/README.md`, `docs/e8_runbook.md`). Note also the runtime-boundary difference: Core `3,571 s` includes Parquet candidate writes and evaluation, whereas E6 `none` (`3,127 s`) and E7 `size_limit` (`3,034 s`) timed only `find_candidates().cache().count()`.
 
 ### Q6: Why is Precision@K called a lower bound, and why aren't Spark `MinHashLSH` runtimes directly compared in E5? (Appendix A4)
 - **Defense:** Moderator duplicate links omit many true duplicates, so unlabelled duplicates retrieved by DupHunter count as misses, making measured Precision@K at most the true precision. On E5, Spark `MinHashLSH` (`2.4%` R@10, `99` cands) filtered at `J >= 0.6` whereas exact search used `J >= 0.1` (`35.1%` R@10, `3.67M` cands) and our `b=32, r=4` emitted `78,091` cands (`47×` fewer than exact, `11.6%` R@10); local runtimes varied up to `4.6×` across repeated invocations (`results/e5_baselines/README.md`).
@@ -110,8 +109,8 @@ Every answer relies strictly on committed results, explicitly marking unmeasured
 ## 5. Artifact Files
 
 - `docs/presentation/recording_guide.md`: final recording checklist, numbering note, requirement traceability matrix and extra Q&A answers.
-- `docs/slides/deck.md`: Master 18-slide Markdown source (`0:00–16:00` timing metadata, CI-checked keywords and `results/` citations).
-- `docs/presentation/speaker_scripts.md`: Paced delivery scripts (~120–125 wpm with `[CLICK]` and `[HANDOFF]` cues).
+- `docs/slides/deck.md`: Master 18-slide Markdown source (`0:00–15:24` timing metadata, CI-checked keywords and `results/` citations).
+- `docs/presentation/speaker_scripts.md`: Speaker notes in one fixed format (speaker, estimated time, section, script, animation cues, transition) at a calculated 130 words a minute.
 - `scripts/build_presentation_charts.py`: Reproducible generator reading `results/*.csv` into `docs/presentation/assets/*.png`.
 - `scripts/build_presentation.py`: Programmatic builder generating `docs/presentation/deck.pptx` (18 slides), `docs/presentation/appendix.pptx` (6 slides), and UCID-tagged submission decks under `data/final_submission/` when supplied on the CLI.
 - `docs/presentation/deck.pdf` & `docs/presentation/appendix.pdf`: Microsoft PowerPoint PDF exports (`deck.pdf` at 180 DPI is kept untracked on disk like `docs/report/main.pdf` so full chart resolution is preserved while tracked `deck.pptx`, `appendix.pptx`, `appendix.pdf`, and `assets/*.png` remain under `1,000,000` bytes).
