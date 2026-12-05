@@ -675,7 +675,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         2.75,
         0.88,
         title="Raw Archive (Volume & Variety)",
-        body=["**68.9 GB** SO .7z (2026-09-30)", "Text, HTML code, PostLinks graph"],
+        body=["**68.9 GB** SO .7z (to 2026-09-30)", "Text, HTML code, PostLinks graph"],
         fill=C_BG,
         border=C_LINE,
         title_size=11.5,
@@ -903,7 +903,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     s5 = _setup_content_slide(
         prs,
         "Act II · System & Pipeline Architecture",
-        "Distributed Similarity Architecture: Hashing Needs No Shuffle, Only Search Does",
+        "Distributed Similarity Architecture: Hashing Is Row-Wise, LSH Needs the Big Shuffle",
         (
             "Sources: docs/CONTRACTS.md, results/e2_signature/cost.csv, "
             "results/e7_buckets/bucket_profile.csv"
@@ -963,8 +963,8 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         0.72,
         body=[
             (
-                "**Map-Only Execution (Zero Shuffle):** Spark reads Parquet; NumPy runs "
-                "inside `mapPartitions`."
+                "**Row-wise hashing (no shuffle by design):** NumPy runs inside "
+                "`mapPartitions`. The logged run still wrote `18.1 GB` here; cause not traced."
             )
         ],
         fill=C_BLUE_BG,
@@ -1004,7 +1004,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     kpis = [
         ("1,024 B", "per signature (2.26 GB for 2.2M Q)", C_BLUE),
         ("70.5M", "band entries in the LSH table", C_BLUE),
-        ("105.6 GB", "shuffle write, full core run", C_RED),
+        ("105.6 GB", "shuffle write, LSH + evaluation phase", C_RED),
         ("976 MB", "peak task memory, one pass", C_GREEN),
     ]
     for ki, (val, lab, col) in enumerate(kpis):
@@ -2440,7 +2440,7 @@ def build_appendix_deck(
             ),
             "**DupHunter_Group4_Data.zip (26.1 MiB, 28 files with SHA-256)** contains:",
             (
-                "`download_data.sh` (Sept 30, 2026 release), `50,000`-Q SU processed sample, "
+                "`download_data.sh` (dump through Sept 30, 2026), `50,000`-Q SU processed sample, "
                 "`14,639`-pair answer key, `4,000`-pair E1 sample, exact CSV IDs, and rebuild "
                 "guide."
             ),

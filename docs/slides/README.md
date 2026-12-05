@@ -2,7 +2,7 @@
 
 This directory holds the master slide specifications, speaker scripts, and rehearsal documentation for the final **DupHunter** presentation (**ENSF 612, Group 4**).
 
-- **Main Presentation (`docs/presentation/deck.pptx`, exported as `deck.pdf`):** 18 slides (Title Slide + Slides 1–17), scheduled at **15:40** (about 15:15 without the optional sentences) to satisfy both the **Course Outline** (15 minutes) and **Project Guidelines §8** (15–20 minutes). Built on the University of Calgary "Dynamic" slide master with speaker scripts in each slide's notes and presentation-grade figures generated from committed `results/*.csv` tables via `scripts/build_presentation_charts.py`.
+- **Main Presentation (`docs/presentation/deck.pptx`, exported as `deck.pdf`):** 18 slides (Title Slide + Slides 1–17), scheduled at **16:00** with every optional sentence and about 14:49 without them (cut list in `speaker_scripts.md`; the only length that satisfies both readings is **15:00**) to satisfy both the **Course Outline** (15 minutes) and **Project Guidelines §8** (15–20 minutes). Built on the University of Calgary "Dynamic" slide master with speaker scripts in each slide's notes and presentation-grade figures generated from committed `results/*.csv` tables via `scripts/build_presentation_charts.py`.
 - **Technical Q&A Appendix (`docs/presentation/appendix.pptx`, exported as `appendix.pdf`):** 6 dedicated backup slides (`A1`–`A6`) kept outside the timed 18-slide main deck so Q&A defense evidence (equations, full 14-option E1 trade-off, `102,878`-pair error-analysis table, E5 fairness analysis, E8 three-runtime reconciliation, and reproducibility/data-package scope) does not crowd the 15-minute presentation or violate repository slide/file-size checks.
 - **Submission Copies (`data/final_submission/`):** `DupHunter_Group4_Presentation.{pptx,pdf}` and `DupHunter_Group4_Presentation_Appendix.{pptx,pdf}` add the four team members' University of Calgary IDs on Slide 1 and Slide 18 at build time (omitted from tracked git files to satisfy `tests/test_repo_hygiene.py`).
 
@@ -34,25 +34,25 @@ All 12 required items of **Course Project Guidelines §8** (listed verbatim belo
 - *Implementation & system design (3%):* Slides 4, 8, 11, 13 (+ Appendix A5)
 - *Experimental results & analysis (4%):* Quantitative trade-offs across Slides 5–13 and flagship Slide 15 (+ Appendix A3, A4, A5)
 - *Understanding & Q&A readiness (2%):* Explicit caveats on Slides 8, 9, 12, 13, 14, 15 + 6-slide Appendix `A1–A6`
-- *Organization & presentation quality (2%):* 5-act decision-driven flow (`15:40` paced) + Slide 16 + UCalgary design system
+- *Organization & presentation quality (2%):* 5-act decision-driven flow (`15:00` paced) + Slide 16 + UCalgary design system
 - *Individual contribution & participation (1%):* Balanced 4-speaker timing + Slide 17
 
 ---
 
-## 2. Rehearsal Timetable (Scheduled 15:40 at 130 words a minute; Balanced Participation)
+## 2. Rehearsal Timetable (Scheduled 16:00 at 130 words a minute; Balanced Participation)
 
 | Presenter | Assigned Slides | Start | End | Duration | Share |
 |---|---|---:|---:|---:|---:|
-| **Satyam Bhanot** | Title, Slides 1–3; Slide 15; Slide 17 share | 0:00 / 12:35 | 2:55 / 13:50 | 4 min 25 s | 28.2% |
-| **Iesrat Jahan** | Slides 4–7; Slide 17 share | 2:55 | 6:05 | 3 min 25 s | 21.8% |
-| **Navjot Singh Shienh** | Slides 8–10; Slide 16; Slide 17 share | 6:05 / 13:50 | 8:45 / 14:40 | 3 min 45 s | 23.9% |
-| **Md Jubayer Khan** | Slides 11–14; Slide 17 share | 8:45 | 12:35 | 4 min 5 s | 26.1% |
-| **All four** | Slide 17 (merged above, ~15 s each) | 14:40 | 15:40 | 60 s | — |
+| **Satyam Bhanot** | Title, Slides 1–3; Slide 15; Slide 17 share | 0:00 / 12:55 | 2:55 / 14:10 | 4 min 25 s | 27.6% |
+| **Iesrat Jahan** | Slides 4–7; Slide 17 share | 2:55 | 6:25 | 3 min 45 s | 23.4% |
+| **Navjot Singh Shienh** | Slides 8–10; Slide 16; Slide 17 share | 6:25 / 14:10 | 9:05 / 15:00 | 3 min 45 s | 23.4% |
+| **Md Jubayer Khan** | Slides 11–14; Slide 17 share | 9:05 | 12:55 | 4 min 5 s | 25.5% |
+| **All four** | Slide 17 (merged above, ~15 s each) | 15:00 | 16:00 | 60 s | — |
 
-Scripts in `docs/presentation/speaker_scripts.md` hold about 1,900 spoken words. At a conservative 130 words a minute plus 1.5 s per click and handoff they last about 15:40; removing the `((optional))` sentences (listed at the end of that file) gives about 15:15. The guidelines require 15 to 20 minutes, so aim for 15:00 to 16:00. Only a timed recording confirms the real duration. *(Note: Navjot's assignment on Slide 16 is subject to final team confirmation during rehearsal.)*
+Scripts in `docs/presentation/speaker_scripts.md` hold about 1,900 spoken words. At a conservative 130 words a minute plus 1.5 s per click and handoff they last about 16:00; removing the `((optional))` sentences (ordered cut list at the end of that file) gives about 14:49. The guidelines say 15 to 20 minutes and the outline allots 15, so aim for 15:00 to 15:15. Only a timed recording confirms the real duration. *(Note: Navjot's assignment on Slide 16 is subject to final team confirmation during rehearsal.)*
 
 **Rehearsal & Recording Checklist (Student-Executed):**
-1. Open `DupHunter_Group4_Presentation.pptx` in Microsoft PowerPoint and step through **Slide Show Mode** to verify every progressive click animation (`[CLICK]` cues on Slides 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; slides 6 and 17 have none) and ensure total spoken + click duration lands between **15:00 and 16:00**.
+1. Open `DupHunter_Group4_Presentation.pptx` in Microsoft PowerPoint and step through **Slide Show Mode** to verify every progressive click animation (`[CLICK]` cues on Slides 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; slides 6 and 17 have none) and ensure total spoken + click duration lands at about **15:00** (cut optional sentences in order if longer).
 2. Keep `DupHunter_Group4_Presentation_Appendix.{pptx,pdf}` ready in a second window during live Q&A or defense.
 3. Verify the recorded video plays cleanly with balanced audio across all four team members before uploading deliverables to D2L.
 
@@ -110,7 +110,7 @@ Every answer relies strictly on committed results, explicitly marking unmeasured
 ## 5. Artifact Files
 
 - `docs/presentation/recording_guide.md`: final recording checklist, numbering note, requirement traceability matrix and extra Q&A answers.
-- `docs/slides/deck.md`: Master 18-slide Markdown source (`0:00–15:40` timing metadata, CI-checked keywords and `results/` citations).
+- `docs/slides/deck.md`: Master 18-slide Markdown source (`0:00–16:00` timing metadata, CI-checked keywords and `results/` citations).
 - `docs/presentation/speaker_scripts.md`: Paced delivery scripts (~120–125 wpm with `[CLICK]` and `[HANDOFF]` cues).
 - `scripts/build_presentation_charts.py`: Reproducible generator reading `results/*.csv` into `docs/presentation/assets/*.png`.
 - `scripts/build_presentation.py`: Programmatic builder generating `docs/presentation/deck.pptx` (18 slides), `docs/presentation/appendix.pptx` (6 slides), and UCID-tagged submission decks under `data/final_submission/` when supplied on the CLI.

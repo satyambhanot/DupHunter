@@ -2,12 +2,12 @@
 
 Numbering: the cover is unnumbered. Content slides show "SLIDE n OF 17" in the kicker, and the PDF page is n + 1 (for example slide 3 is PDF page 4). Appendix slides are A1 to A6.
 
-Timing: the script lasts about 15:40 at a conservative 130 words a minute (about 15:15 without the `((optional))` sentences; list at the end of `speaker_scripts.md`). The guidelines require 15 to 20 minutes and the course outline allots 15. These are calculations, not measurements. Record a timed rehearsal before the final take.
+Timing: the full script lasts about 16:00 at a conservative 130 words a minute, and about 14:49 with every `((optional))` sentence removed. The guidelines say 15 to 20 minutes and the course outline allots 15 minutes per team, so the only length that satisfies both readings is 15:00. Aim for 15:00 to 15:15. The ordered cut list, with the running total after each cut, is at the end of `speaker_scripts.md`. These are calculations, not measurements: record a timed rehearsal before the final take. If the instructor confirms that 15 to 20 minutes is acceptable, the optional sentences can stay.
 
 ## Rehearsal and recording checklist
 1. Open the final `.pptx` in PowerPoint and run Slide Show. Confirm the clicks per slide are 0, 2, 2, 2, 2, 1, 0, 2, 2, 2, 2, 2, 1, 3, 2, 2, 2, 0 (title, then slides 1 to 17). This was checked once automatically; check it again on the recording machine.
 2. Read the notes aloud once as a group. Replace any word a speaker cannot say comfortably, but keep the numbers.
-3. Rehearse with a timer. If the total is over 16:00, drop optional sentences (slides 2 to 4 first). If it is under 15:00, speak more slowly instead of adding content.
+3. Rehearse with a timer. If the total is over 15:15, cut optional sentences in the order given in the cut list until you reach 15:00. If it is under 15:00, speak more slowly or put sentences back; do not add new content.
 4. Practise the six handoffs: Satyam to Iesrat (slide 3), Iesrat to Navjot (7), Navjot to Jubayer (10), Jubayer to Satyam (14), Satyam to Navjot (15), Navjot to everyone (16).
 5. On every graph slide, point to the axis first, then the key mark, then say what it means.
 6. Record in one quiet room per speaker or one shared room, with the same microphone level. Check the audio of each speaker before the full take.
@@ -50,3 +50,7 @@ Rubric criteria: problem and motivation (title, 1); dataset and preprocessing (2
 **Scaling.** *What limits the speedup?* Efficiency falls from 84% to 43% at 8 cores, median task time rises, and the longest task is 19% of the run. The 100% run used speculation and its three repeats differ by 24%.
 
 **Scope.** *What did you not measure?* The recall cost of the size limit at full scale, the full 24 million question run (the 11 hour figure is an estimate), and E4 and E5 on Stack Overflow (they used Super User).
+
+**Dataset.** *Which dump did you use?* The Stack Exchange data dump on the Internet Archive (item `stackexchange_20260930`). The newest Super User post in our copy was created on 2026-09-30, and the archive files are dated 2026-10-06. The date we downloaded it is a team detail to confirm.
+
+**Architecture.** *Does hashing really need no shuffle?* In the design, shingling and MinHash process each question on its own inside `mapPartitions`, so no shuffle is needed. The logged Spark run for that phase still wrote 18.1 GB of shuffle, and we did not trace why. The large shuffle (105.6 GB) is in LSH candidate generation and evaluation.
