@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Download a Stack Exchange site archive into data/raw/.
-# Source: https://archive.org/details/stackexchange_20260930 (CC BY-SA 4.0)
+# Source: https://archive.org/details/stackexchange_20260930 (the item page states no licence; the licence terms were not verified)
 # Dataset release: September 30, 2026 (stackexchange_20260930)
 # Project download dates:
 #   - superuser.com.7z: 2026-11-12

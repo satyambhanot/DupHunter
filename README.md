@@ -111,17 +111,19 @@ The stages, in order:
        --representation word --k 1 --fields title
    python -m src.similarity.minhash --shingles data/parquet/shingles --out data/parquet/signatures \
        --n 128 --seed 42 --created-from data/parquet/superuser/posts_text
-   python -m src.similarity.lsh --input data/parquet/signatures --output data/parquet/candidates -b 16 -r 8
+   python -m src.similarity.lsh --input data/parquet/signatures --output data/parquet/candidates -b 32 -r 4
    ```
+   `-b 32 -r 4` is the selected configuration of the full-scale run. The command-line default is the
+   baseline `-b 16 -r 8`. To reproduce the default, use `-b 16 -r 8` here and the same values in step 3.
    See [src/similarity/README.md](src/similarity/README.md).
 3. **Evaluation.** Candidates against the answer key (one metrics row per run, plus the per-pair table), then the
    error analysis. `--posts-text` and `--shingles` fill the tags, body length and exact similarity; without them
    the error analysis skips those three breakdowns.
    ```bash
    python -m src.evaluation.evaluate --candidates data/parquet/candidates --answer-key data/answer_key/superuser \
-       --out data/metrics.csv --experiment E3 --settings '{"b": 16, "r": 8}' --n-questions 516669 \
+       --out data/metrics.csv --experiment E3 --settings '{"b": 32, "r": 4}' --n-questions 516669 \
        --per-pair-out data/per_pair --posts-text data/parquet/superuser/posts_text --shingles data/parquet/shingles
-   python -m src.evaluation.errors --per-pair data/per_pair --out data/error_analysis --bands 16 --rows 8
+   python -m src.evaluation.errors --per-pair data/per_pair --out data/error_analysis --bands 32 --rows 4
    ```
    See [src/evaluation/README.md](src/evaluation/README.md).
 4. **Scaling.** Run on the cluster by the cluster owners with `python -m src.scaling.run_scaling --test A --dry-run`
@@ -134,4 +136,4 @@ The stages, in order:
 ## Data
 
 Stack Exchange Data Dump, release 2026-09-30, from the Internet Archive
-(<https://archive.org/details/stackexchange_20260930>), licensed CC BY-SA 4.0.
+(<https://archive.org/details/stackexchange_20260930>). The item page states no licence and we did not verify the licence terms of this release, so check Stack Exchange's current terms before reusing the data.
