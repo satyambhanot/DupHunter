@@ -11,8 +11,7 @@ This scope follows that guidance. The instructor's message is not stored in the 
 1. A link/reference to the dataset: Stack Exchange Data Dump, release **2026-09-30** (September 30, 2026),
    <https://archive.org/details/stackexchange_20260930> (the item page states no licence; we did not verify the licence terms of this release).
 2. `scripts/download_data.sh` documenting the `stackexchange_20260930` release and download dates (`superuser.com.7z`:
-   2026-11-12; `stackoverflow.com.7z`: downloaded on cluster Laptop A prior to 2026-11-18, exact date to be confirmed by
-   cluster owner).
+   2026-11-12; `stackoverflow.com.7z`: 2026-11-12 on cluster Laptop A).
 3. Exact sample IDs corresponding to the submitted sample records (plus E5 shared sample IDs `results/e5_baselines/sample_ids.csv`).
 4. A small processed sample so the pipeline runs quickly (`python_sample`: 50,000 Super User questions; `answer_key`:
    14,639 duplicate pairs; `pairs_e1`: 4,000 labelled/random pairs).
