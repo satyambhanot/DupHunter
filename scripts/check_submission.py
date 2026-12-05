@@ -69,8 +69,25 @@ _END_OF_BODY = re.compile(
 Result = tuple[bool, str]
 
 
+_COVER = re.compile(r"University of Calgary.*Group\s+\d", re.DOTALL)
+
+
+def front_matter_pages(page_texts: list[str]) -> int:
+    """1 if the first page is a cover page (University of Calgary, group number, no abstract)."""
+    first = page_texts[0] if page_texts else ""
+    return int(bool(_COVER.search(first)) and "Abstract" not in first)
+
+
 def body_page_count(page_texts: list[str]) -> int:
-    """Pages of body text: before the references or an appendix, and the page where they start."""
+    """Pages of body text: before the references or an appendix, and the page where they start.
+
+    The documented interpretation: a cover page is front matter and is not counted. The guidelines
+    exclude references and appendices and do not mention a cover; ``page_breakdown`` also reports
+    the count with the cover included.
+    """
+    front = front_matter_pages(page_texts)
+    if front:
+        return body_page_count(page_texts[front:])
     for number, text in enumerate(page_texts):
         # a heading line, not a mention in the running text; the first page is never the end
         found = _END_OF_BODY.search(text) if number > 0 else None
@@ -79,6 +96,20 @@ def body_page_count(page_texts: list[str]) -> int:
             # in the middle of a column, as in a two-column report), the page still holds body text
             return number if found.start() < 300 else number + 1
     return len(page_texts)
+
+
+def page_breakdown(page_texts: list[str]) -> dict[str, int]:
+    """Total, front matter, body (page where references start included) and reference-only pages."""
+    front = front_matter_pages(page_texts)
+    body = body_page_count(page_texts)
+    total = len(page_texts)
+    return {
+        "total": total,
+        "front": front,
+        "body": body,
+        "reference_only": total - front - body,
+        "body_with_cover": body + front,
+    }
 
 
 def pdf_page_texts(path: Path) -> list[str]:
@@ -93,12 +124,18 @@ def pdf_pages(path: Path, lo: int = MIN_PAGES, hi: int = MAX_PAGES) -> Result:
     if not path.exists():
         return False, f"report PDF {path} is missing; build it with scripts/build_report.sh"
     try:
-        body = body_page_count(pdf_page_texts(path))
+        texts = pdf_page_texts(path)
+        body = body_page_count(texts)
+        counts = page_breakdown(texts)
     except Exception as error:  # an unreadable PDF is a failed check, not a crash
         return False, f"cannot read {path}: {error}"
     if not lo <= body <= hi:
         return False, f"report body has {body} pages, expected {lo} to {hi} (references excluded)"
-    return True, f"report body has {body} pages"
+    return True, (
+        f"report body has {body} pages without the cover; "
+        f"{counts['body_with_cover']} with it ({counts['total']} pages in all: "
+        f"{counts['front']} front matter, {body} body, {counts['reference_only']} references only)"
+    )
 
 
 def hand_in_files(root: Path) -> list[Path]:

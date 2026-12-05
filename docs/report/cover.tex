@@ -1,0 +1,69 @@
+% Cover page. Student numbers (UCIDs) are never written in this file: they come from private_info.tex,
+% which is gitignored and loaded only by the private build (see README_BUILD.md). Without it the
+% UCID column is left out, so the public sources compile to a cover page with names only.
+\providecommand{\ucidSatyam}{}
+\providecommand{\ucidIesrat}{}
+\providecommand{\ucidNavjot}{}
+\providecommand{\ucidJubayer}{}
+
+\newcommand{\courseTitle}{ENSF 612: Engineering Large-Scale Data Analytics Systems}  % source: docs/proposal/ENSF612_Project_Proposal_v3.tex
+\newcommand{\courseTerm}{Fall 2026}  % source: docs/proposal/ENSF612_Project_Proposal_v3.tex
+\newcommand{\courseInstructor}{Dr.\ Ebrahim Karami}
+\newcommand{\groupNumber}{4}  % source: ENSF 612 group assignment (group 4)
+\newcommand{\submissionDate}{December 2026}  % source: month only; the exact D2L date is not recorded
+
+\edef\ucidtest{\ucidSatyam}
+\newif\ifshowucids
+\ifx\ucidtest\empty \showucidsfalse \else \showucidstrue \fi
+
+\newcommand{\teamtable}{%
+  \ifshowucids
+    \begin{tabular}{ll}
+      \textbf{Name} & \textbf{UCID}\\[2pt]
+      Satyam Bhanot & \ucidSatyam\\
+      Iesrat Jahan & \ucidIesrat\\
+      Navjot Singh Shienh & \ucidNavjot\\
+      Md Jubayer Khan & \ucidJubayer
+    \end{tabular}
+  \else
+    \begin{tabular}{l}
+      Satyam Bhanot\\
+      Iesrat Jahan\\
+      Navjot Singh Shienh\\
+      Md Jubayer Khan
+    \end{tabular}
+  \fi}
+
+\newcommand{\makecover}{%
+  \pagenumbering{roman}%
+  \begin{titlepage}
+    \centering
+    \vspace*{0.2cm}
+    {\Large\bfseries University of Calgary\par}
+    \vspace{0.2cm}
+    {\large Schulich School of Engineering\par}  % source: https://calendar.ucalgary.ca/courses/1645011
+    {\large Department of Electrical and Software Engineering\par}
+    \vspace{1.6cm}
+    {\large Final Project Report\par}
+    \vspace{0.5cm}
+    {\LARGE\bfseries DupHunter\par}
+    \vspace{0.3cm}
+    \rule{0.5\textwidth}{0.4pt}\par
+    \vspace{0.3cm}
+    {\Large Scalable Near-Duplicate Question Detection\\ on Stack Overflow with Spark MinHash-LSH\par}
+    \vspace{1.8cm}
+    {\large\courseTitle\par}
+    \vspace{0.2cm}
+    {\large\courseTerm\par}
+    \vspace{0.2cm}
+    {\large Instructor: \courseInstructor\par}
+    \vspace{1.4cm}
+    {\large\bfseries Group \groupNumber\par}
+    \vspace{0.5cm}
+    \teamtable
+    \vfill
+    {\large Submitted: \submissionDate\par}
+    \vspace{2cm}
+  \end{titlepage}
+  \pagenumbering{arabic}%
+}
