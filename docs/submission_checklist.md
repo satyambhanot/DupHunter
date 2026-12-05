@@ -23,8 +23,8 @@ checks that every item has a location and that the report, files and links are i
 | 13 | Individual contributions reported | Report section 11 | planned |
 | 14 | Appropriate references included | `docs/report/refs.bib`; the references section of the report | planned |
 | 15 | Source code and run instructions included or linked | `README.md` (Reproducing the results); module READMEs | planned |
-| 16 | Presentation prepared | `docs/presentation/deck.pdf` | planned |
-| 17 | Final report submitted in the required format | `docs/report/main.pdf`, 10 to 15 pages without references and appendices | planned |
+| 16 | Presentation prepared | `docs/presentation/deck.pptx`, `docs/presentation/speaker_scripts.md` | planned |
+| 17 | Final report submitted in the required format | `docs/report/main.pdf` (built from `docs/report/main.tex`), 10 to 15 pages without references and appendices | planned |
 
 Change `planned` to `done` when the place exists and has been read by someone who did not write it.
 
@@ -41,12 +41,23 @@ shared with the instructor and the TA); nobody has yet posted that announcement 
       `git add -f docs/report/main.pdf` is optional repo hygiene once `#123` is complete) uploaded to D2L as one PDF
 - [ ] **Code**: link to https://github.com/satyambhanot/DupHunter (public, default branch `dev`) or `DupHunter_Group4_Code.zip`
       without `data/` (merging into `main` is optional repo hygiene unless requested)
-- [ ] **Data (required)**: compact package `DupHunter_Group4_Data.zip` prepared per Professor Karami's confirmed scope
+- [ ] **Data (required)**: compact package `DupHunter_Group4_Data.zip` prepared per the scope in `docs/data_submission.md` (instructor message to be attached to #124)
       (dataset reference/link, `scripts/download_data.sh` with release 2026-09-30 & download dates, sample IDs, 50k
       Super User processed sample + answer key + `pairs_e1`, and rebuild README; see `docs/data_submission.md`) and
       uploaded to D2L once the Stack Overflow cluster download date is confirmed
-- [ ] **Slides** (`docs/presentation/deck.pptx` and `deck.pdf`) uploaded at least 12 hours before the presentation time
+- [ ] **Slides** (`deck.pptx` with the student numbers added, and its PDF export from PowerPoint; the PDF is a build output and is not tracked) uploaded at least 12 hours before the presentation time
 - [ ] **Video**: all four members speak, target 15:00 (15:00 satisfies both the 15 min course outline allocation and
       the 15 to 20 min guideline window); uploaded to the D2L Dropbox; it is not committed to Git (#122)
-- [ ] `python scripts/check_submission.py` prints `ready to submit`
+- [ ] From a clean clone, these commands build and check everything that the repository can check:
+
+      ```bash
+      pip install -r requirements.txt && pip install ruff pytest pypdf
+      python -m pytest -q && ruff check . && python scripts/check_readme.py
+      bash scripts/build_report.sh                   # needs tectonic or pdflatex; writes docs/report/main.pdf
+      python scripts/check_submission.py           # prints "ready to submit"
+      python scripts/package_submission.py         # code zip, code link, report copy, manifest
+      ```
+
+      The data archive and the numbered slides are placed in `data/final_submission/` by hand
+      (`docs/data_submission.md`); run `python scripts/package_submission.py --verify` afterwards.
 - [ ] Confirmation screenshot of every D2L upload posted in issue #124 (hide anything private)

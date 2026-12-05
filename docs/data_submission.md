@@ -1,12 +1,12 @@
 # Data for the hand-in
 
 The course outline (pages 2 and 5) lists the project **data** with the report and the code: all three are due on
-December 4. Professor Karami confirmed that we do **not** need to upload the 68.9 GB raw archive or the 3.3 GB
+December 4. The team understands from Professor Karami that we do **not** need to upload the 68.9 GB raw archive or the 3.3 GB
 processed Stack Overflow Parquet tables.
 
-## Confirmed submission scope
+## Submission scope
 
-Per instructor guidance, the data submission consists of:
+This scope follows that guidance. The instructor's message is not stored in the repository: attach it (or a screenshot) to issue #124 before the hand-in. The data submission consists of:
 
 1. A link/reference to the dataset: Stack Exchange Data Dump, release **2026-09-30** (September 30, 2026),
    <https://archive.org/details/stackexchange_20260930> (licence: CC BY-SA 4.0).

@@ -43,13 +43,13 @@ All 12 required items of **Course Project Guidelines §8** (listed verbatim belo
 
 | Presenter | Assigned Slides | Start | End | Duration | Share |
 |---|---|---:|---:|---:|---:|
-| **Satyam Bhanot** | Title, Slides 1–3; Slide 15; Slide 17 share | 0:00 / 12:35 | 2:50 / 13:30 | 3 min 56 s | 26.2% |
-| **Iesrat Jahan** | Slides 4–7; Slide 17 share | 2:50 | 6:15 | 3 min 36 s | 24.0% |
-| **Navjot Singh Shienh** | Slides 8–10; Slide 16; Slide 17 share | 6:15 / 13:30 | 8:55 / 14:15 | 3 min 36 s | 24.0% |
-| **Md Jubayer Khan** | Slides 11–14; Slide 17 share | 8:55 | 12:35 | 3 min 52 s | 25.8% |
-| **All four** | Slide 17 (merged above, ~11 s each) | 14:15 | 15:00 | 45 s | — |
+| **Satyam Bhanot** | Title, Slides 1–3; Slide 15; Slide 17 share | 0:00 / 12:15 | 2:55 / 13:15 | 4 min 10 s | 27.8% |
+| **Iesrat Jahan** | Slides 4–7; Slide 17 share | 2:55 | 6:05 | 3 min 25 s | 22.8% |
+| **Navjot Singh Shienh** | Slides 8–10; Slide 16; Slide 17 share | 6:05 / 13:15 | 8:40 / 14:00 | 3 min 35 s | 23.9% |
+| **Md Jubayer Khan** | Slides 11–14; Slide 17 share | 8:40 | 12:15 | 3 min 50 s | 25.6% |
+| **All four** | Slide 17 (merged above, ~15 s each) | 14:00 | 15:00 | 60 s | — |
 
-Scripts in `docs/presentation/speaker_scripts.md` are paced at ~120–125 wpm including explicit `[CLICK]` animation pauses and speaker handoff buffers so **15:00** is achievable in live rehearsal. *(Note: Navjot's assignment on Slide 16 is subject to final team confirmation during rehearsal.)*
+Scripts in `docs/presentation/speaker_scripts.md` hold about 1,800 spoken words, which is 14 to 15 minutes at 120 to 125 wpm plus about one second per `[CLICK]`; confirm the **15:00** target with a timed recording. *(Note: Navjot's assignment on Slide 16 is subject to final team confirmation during rehearsal.)*
 
 **Rehearsal & Recording Checklist (Student-Executed):**
 1. Open `DupHunter_Group4_Presentation.pptx` in Microsoft PowerPoint and step through **Slide Show Mode** to verify every progressive click animation (`[CLICK]` cues on Slides 1, 2, 4, 7, 8, 9, 10, 11, 13, 15 in content numbering) and ensure total spoken + click duration lands between **15:00 and 16:00**.

@@ -6,7 +6,7 @@ header: "DupHunter: Scalable Duplicate Question Detection on Apache Spark"
 footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentation"
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 0:00 - 0:20 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 0:00 - 0:40 -->
 # DupHunter: Scalable Duplicate Question Detection on Apache Spark
 ### Custom MinHash & Banded LSH Across 2.2 Million Stack Overflow Questions
 **ENSF 612: Engineering Large-Scale Data Analytics Systems — Group 4, December 2026**
@@ -19,7 +19,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 0:20 - 1:05 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 0:40 - 1:20 -->
 ## 1. Problem Formulation: Exhaustive Search Across 2.2M Questions Requires 2.43 Trillion Comparisons
 - **Context:** Stack Overflow holds **24,133,975** questions in this data release (`results/dataset_stats.md`); duplicate questions fragment community knowledge and waste expert effort.
 - **Theoretical All-Pairs Space:** Pairwise comparison across $N = 2{,}204{,}200$ `python` questions yields:
@@ -29,7 +29,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 1:05 - 2:05 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 1:20 - 2:10 -->
 ## 2. Big Data Streaming ETL & Answer Key: 68.9 GB Archive Ingested in Constant Memory
 - **Big Data 5 Vs & Dataset Scale (`results/dataset_stats.md`):**
   - **Volume:** **68.9 GB** compressed Stack Overflow XML (`24.13M` Q, `36.10M` A); **2,204,200** `python` Q; **1.4 GB** Super User dev archive (`516,669` Q).
@@ -40,7 +40,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 2:05 - 2:50 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 2:10 - 2:55 -->
 ## 3. Evaluation Methodology: Separating Pruning Power from Ranking Quality
 - **Recall@K ($K=1, 5, 10$):** Distinguish **Macro Recall@K** (per-question average $|\text{top-}K \cap R_q| / |R_q|$, `3.78%` / `3.8%` full run) from **Pair-Level Recall@K** (each labelled pair counted once, `3.6%`, `results/error_analysis/README.md`).
 - **Reduction Ratio (RR):** Share of all $\binom{N}{2}$ pairs excluded without comparison:
@@ -51,7 +51,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Iesrat Jahan | Allocated Time: 2:50 - 3:40 -->
+<!-- Presenter: Iesrat Jahan | Allocated Time: 2:55 - 3:40 -->
 ## 4. Distributed Similarity Pipeline Architecture: Custom NumPy Inside Spark `mapPartitions`
 - **Contract Data Flow:** Raw Text (C1) $\to$ Shingles (C2) $\to$ MinHash Signatures (C3) $\to$ LSH Candidates (C4) $\to$ Verified Pairs (C5).
 - **Execution Separation:** Spark DataFrames handle Parquet I/O, partitioning, and bucket shuffles; **custom NumPy code** runs inside `mapPartitions` for signatures and bucket pair enumeration (Spark `MinHashLSH` used only in E5).
@@ -72,7 +72,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Iesrat Jahan | Allocated Time: 4:30 - 5:15 -->
+<!-- Presenter: Iesrat Jahan | Allocated Time: 4:30 - 5:10 -->
 ## 6. MinHash Signatures from Scratch (E2): 128 Universal Hashes Match Theory at 1 KB/Q
 - **Universal Modular Hashing:** $h_i(x) = (a_i x + b_i) \bmod (2^{31}-1)$, $P(h_i(A)=h_i(B)) = J(A,B)$.
 - **Empirical Verification (`results/e2_signature/accuracy.csv`, `cost.csv`):**
@@ -83,7 +83,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Iesrat Jahan | Allocated Time: 5:15 - 6:15 -->
+<!-- Presenter: Iesrat Jahan | Allocated Time: 5:10 - 6:05 -->
 ## 7. LSH Banding & S-Curves (E3): `b=32, r=4` Tracks Theory Within 1–3 Points Across Both Sites
 - **Banded Candidate Probability:** $P(\text{cand}) = 1 - (1 - s^r)^b$ with inflection threshold $t \approx (1/b)^{1/r}$.
 - **Cross-Site Empirical Results (`results/e3_lsh_real/tradeoff.csv`, `results/e3_lsh_stackoverflow/tradeoff.csv`):**
@@ -95,7 +95,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Navjot Singh Shienh | Allocated Time: 6:15 - 7:15 -->
+<!-- Presenter: Navjot Singh Shienh | Allocated Time: 6:05 - 7:00 -->
 ## 8. Big-Bucket Skew & Pruning Policies (E7): 659 Buckets Hold 89.9% of All 8.17B Pairs
 - **Severe Power-Law Skew (`results/e7_buckets/bucket_profile.csv`):** Without limits, `46,377,062` buckets (`70.53M` entries) generate `8,169,806,898` candidate pairs; **659 buckets (`0.0014%`) > 1,000 members hold 89.92%** (`7.35B` pairs), and the single largest bucket (`75,810` Q) holds **35.17%**.
 - **Hook 1 (`size_limit(1000)`):** Pre-counts bucket sizes in one shuffle and drops buckets `> 1,000` before pair materialization (`3,034 s`, slowest task **148.4 s**, `740.0M` cands, `3.78%` R@10).
@@ -105,7 +105,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Navjot Singh Shienh | Allocated Time: 7:15 - 8:05 -->
+<!-- Presenter: Navjot Singh Shienh | Allocated Time: 7:00 - 7:50 -->
 ## 9. Topic Partitioning & Tag Blocking (E6): SON Cuts 60% of Candidates but Separates 54% of True Duplicates
 - **Hook 2 (`--groups`):** Prefixes bucket keys with a frequent-tag group ID so cross-group pairs never collide (`143` SON tagsets, `72` groups, SON `64.68 s` vs. FPGrowth `9.88 s`).
 - **Empirical Failure Analysis (`results/e6_blocking/blocking_comparison.csv`):**
@@ -117,7 +117,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Navjot Singh Shienh | Allocated Time: 8:05 - 8:55 -->
+<!-- Presenter: Navjot Singh Shienh | Allocated Time: 7:50 - 8:40 -->
 ## 10. Exact Verification & Candidate Re-Ranking (E4): Exact Jaccard Flips 17.7% Top-1; TF-IDF Lifts R@1 to 10.5%
 - **Refinement Stage (Contract C4 $\to$ C5):** Evaluates true shingle Jaccard $J_{\text{exact}}(A,B)$ and optional TF-IDF cosine similarity only on emitted LSH candidates.
 - **Verification Accuracy (`5,000` SU Q, `2,780` queries, `13,417` pairs, `results/e4_verification/ranking_comparison.csv`):**
@@ -129,7 +129,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Md Jubayer Khan | Allocated Time: 8:55 - 9:50 -->
+<!-- Presenter: Md Jubayer Khan | Allocated Time: 8:40 - 9:35 -->
 ## 11. Cluster Topology & Full-Scale Core Run: 99.97% Pair Reduction Across 2.2M Questions in 77 Min
 - **Physical Testbed (`results/core_pipeline_summary.md`):** Two 16 GB consumer laptops connected via wired 1 Gbps Ethernet, Apache Spark 3.5.3 standalone, Hadoop 3.3.6 HDFS (rep=2), Java 17:
   - **Laptop A (i7-13650HX):** Master + NameNode + Worker/DataNode (`8 cores, 8 GB` worker, `4 GB/exec`).
@@ -142,7 +142,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Md Jubayer Khan | Allocated Time: 9:50 - 10:40 -->
+<!-- Presenter: Md Jubayer Khan | Allocated Time: 9:35 - 10:30 -->
 ## 12. Baseline Comparison (E5): 47× Fewer Candidates Than Exact Search Without MLlib's Cutoff Trap
 - **Exact All-Pairs Scaling (`results/e5_baselines/runs.csv`):** Grows from `4.9M` pairs (`10k` Q) to `98.8M` pairs (`50k` Q, `355 s` best engine); `100k` infeasible locally.
 - **Shared `9,650` Super User Sample (`results/e5_baselines/shared_sample.csv`):**
@@ -154,7 +154,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Md Jubayer Khan | Allocated Time: 10:40 - 11:50 -->
+<!-- Presenter: Md Jubayer Khan | Allocated Time: 10:30 - 11:30 -->
 ## 13. Scalability Analysis (E8): 3.47× on 8 Cores, 2.01× on 2 Laptops, 6.09× Time for 10× Data
 - **Test A — Strong Scaling (25% SO, Laptop B local, medians of 3 runs):** Speedup **1.00× / 1.69× / 2.92× / 3.47×** (`1/2/4/8` cores); efficiency falls `100% -> 43%` (Amdahl rough fit `s=0.16`, `88–92%` in stages `12/15/17`, median task slows `1.54 -> 2.44 s`, longest task `196 s` = `19%`, shuffle constant `28.0 GB`).
 - **Test B — Multi-Node HDFS (25% SO):** `Laptop A (8c): 1,932 s` $\to$ `A+B (4+4c): 1,154 s` $\to$ `A+B (8+8c): 960 s` (**2.01×** over A:8, **1.20×** over 4+4; `B:8` local excluded from HDFS comparison).
@@ -164,7 +164,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Md Jubayer Khan | Allocated Time: 11:50 - 12:35 -->
+<!-- Presenter: Md Jubayer Khan | Allocated Time: 11:30 - 12:15 -->
 ## 14. Operational Challenges & System Limitations: Real Failure Modes and Study Boundaries
 - **Cluster & Engineering Challenges (`docs/e8_runbook.md`):**
   - *Oversized Buckets:* `size_limit(1000)` prevents executor OOM cleanly via pre-count shuffle, but does not log dropped pair IDs.
@@ -176,7 +176,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Satyam Bhanot | Allocated Time: 12:35 - 13:30 -->
+<!-- Presenter: Satyam Bhanot | Allocated Time: 12:15 - 13:15 -->
 ## 15. Error Analysis: Why Headline Recall@10 Is 3.8% — Lexical Title Ceiling & Funnel Diagnosis
 - **Complete `102,878`-Pair Diagnostic (`results/error_analysis/README.md`, `recall_by_similarity.csv`):**
   - **71.3%** of labelled duplicates share exact title Jaccard $J < 0.2$; **96.2%** of top-10 misses fall below $s = 0.38$ (50% LSH threshold).
@@ -188,7 +188,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: Navjot Singh Shienh | Allocated Time: 13:30 - 14:15 -->
+<!-- Presenter: Navjot Singh Shienh | Allocated Time: 13:15 - 14:00 -->
 ## 16. Conclusions & Future Work: Validated Sub-Quadratic Engine Ready for Semantic Recall
 - **Verified Engineering Conclusions:**
   1. **Scale & Pruning:** Pruned **99.97%** of pairs across `2.20M` Python questions in `77.3 min` (`105.6 GB` LSH shuffle, `976 MB` peak task mem).
@@ -202,7 +202,7 @@ footer: "ENSF 612 Engineering Large-Scale Data Analytics Systems — Presentatio
 
 ---
 
-<!-- Presenter: All Members | Allocated Time: 14:15 - 15:00 -->
+<!-- Presenter: All Members | Allocated Time: 14:00 - 15:00 -->
 ## 17. Individual Contributions
 - **Satyam Bhanot (WS1):** Streaming XML-to-Parquet ETL, Super User dataset profile and time-oriented answer key, unified evaluation library and `102,878`-pair error analysis, E8 scaling scripts and analysis, CI and submission checks.
 - **Iesrat Jahan (WS2):** Custom HTML/code-aware shingling (E1), modular universal-hash MinHash with prefix stability (E2), and banded LSH engine (E3) with bucket-policy and grouping hooks.

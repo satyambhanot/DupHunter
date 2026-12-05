@@ -23,7 +23,7 @@ Every script takes its **input paths, output paths, and Spark master as argument
 
 ## Small files from the cluster owners
 
-Satyam writes the code for these (#6) and Jubayer runs it on Stack Overflow (#3). They are shared on the team drive, never in git: `python_tags`, `python_sample`, and `pairs_e1`. Link: _to be added when #3 is done_.
+Satyam writes the code for these (#6) and Jubayer runs it on Stack Overflow (#3). They are shared on the team drive, never in git: `python_tags`, `python_sample`, and `pairs_e1`. The compact sample that goes into the hand-in is described in `docs/data_submission.md`.
 
 ## Sharing results
 
