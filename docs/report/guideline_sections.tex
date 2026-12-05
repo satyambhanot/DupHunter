@@ -29,7 +29,7 @@ about $2.4 \times 10^{12}$ question pairs.
 $n = 128$. Each band record carries the whole signature, so the data moved by LSH grows as $Nbn$: for
 2,204,200 questions and 32 bands, about 70 million records and 72~GB of signature values before
 % source: configs/full_run.json; results/e7_buckets/bucket_comparison.csv
-serialisation and compression. A bucket's members are gathered in one record, up to $L$ signatures.
+serialization and compression. A bucket's members are gathered in one record, up to $L$ signatures.
 % source: src/similarity/lsh.py
 Bucket sizes are counted before oversized buckets are dropped, so their records are still moved to
 one task, and a skewed key can slow a stage.

@@ -18,12 +18,12 @@ the C2 shingle sets and compute exact Jaccard similarity:
   J(A, B) = \frac{|A \cap B|}{|A \cup B|}.
 \end{equation}
 A shared \texttt{Ranker} protocol (\texttt{src/verification/rankers.py}) supports both
-\texttt{EstimatedRanker} and \texttt{ExactJaccardRanker}. As a stretch extension (\#40),
+\texttt{EstimatedRanker} and \texttt{ExactJaccardRanker}. As an extension,
 \texttt{TfidfRanker} (\texttt{src/verification/rerank.py}) computes unit-normalized TF-IDF
 cosine similarity \cite{salton1988tfidf} over the top-$k$ verified candidates per query to resolve
 lexical ties using rare-term weights.
 
-\subsection{Big-Bucket Skew Mitigation (E7)}
+\subsection{Big-Bucket Skew Mitigation (E7)}\label{sec:bucketpolicy}
 Popular or boilerplate title shingles can push many questions into a single LSH bucket, turning a
 single Spark partition into a quadratic bottleneck. Through Contract Hook 1
 (\texttt{--bucket-policy}), \texttt{src/verification/buckets.py} profiles bucket sizes (max size,
@@ -35,12 +35,12 @@ total implied pairs, and largest-bucket pair share) and compares three policies 
   \item \textbf{Drop common shingles (\texttt{drop\_common\_shingles}):} prune shingles whose
         document frequency exceeds \texttt{drop\_common\_share} in \texttt{ShingleConfig}.
 \end{enumerate}
-As a stretch alternative (\#41), \texttt{salt\_split} (\texttt{src/verification/salt\_split.py})
+As an alternative, \texttt{salt\_split} (\texttt{src/verification/salt\_split.py})
 cuts oversized buckets into chunks and emits chunk-pair sub-buckets, so all candidate pairs are
 preserved while work spreads across tasks. It is implemented and unit-tested, but it was not run at
 scale: its full-scale run was cut at the checkpoint to prioritize the core E6 and E7 cluster runs.
 
-\subsection{Frequent-Tagset Blocking with SON (E6)}
+\subsection{Frequent-Tagset Blocking with SON (E6)}\label{sec:son}
 To study whether topic partitioning reduces LSH work (Q4), we implement the two-pass Savasere,
 Omiecinski, and Navathe (SON) algorithm \cite{savasere1995son} with Apriori
 \cite{agrawal1994apriori} in Spark RDDs (\texttt{src/blocking/son.py}). Pass~1 mines locally
@@ -160,8 +160,8 @@ buckets earlier in Stage C1 $\to$ C2. The two E7 runs are not a like-for-like co
 and no run without any limit was made, so the pairs removed by \texttt{size\_limit} alone are not
 measured. The core and E8 scaling runs use \texttt{size\_limit} alone; combining it with
 \texttt{drop\_common\_shingles} is a candidate that was not run. At the checkpoint, the full-scale
-\texttt{salt\_split} run (\#41) was cut so the cluster time went to the core E6 and E7 runs, while
-E4 TF-IDF re-ranking (\#40) was completed. The AI-impact study and the streaming check had been
+\texttt{salt\_split} run was cut so the cluster time went to the core E6 and E7 runs, while
+E4 TF-IDF re-ranking was completed. The AI-impact study and the streaming check had been
 dropped earlier, when we revised the proposal after feedback.
 
 \paragraph{Tag blocking trade-off.} Blocking by frequent tagsets shrinks candidate comparisons
@@ -173,7 +173,7 @@ within topics, but any duplicate pair whose questions do not share the same assi
 \newcommand{\wsthreeContribution}{%
 \paragraph{Navjot Singh Shienh (WS3: Candidate Refinement, Blocking, and Report Assembly).}
 Implemented exact Jaccard verification (\texttt{verify.py}, \texttt{rankers.py}, E4) and TF-IDF
-cosine re-ranking (\texttt{rerank.py}, \#40); two-pass Spark RDD SON mining and tag-blocking
+cosine re-ranking (\texttt{rerank.py}); two-pass Spark RDD SON mining and tag-blocking
 assignment (\texttt{son.py}, \texttt{blocking.py}, E6); big-bucket profiling and
 \texttt{size\_limit} vs. \texttt{drop\_common\_shingles} comparison (\texttt{buckets.py}, E7) and
 \texttt{salt\_split} (\texttt{salt\_split.py}, not run at scale);

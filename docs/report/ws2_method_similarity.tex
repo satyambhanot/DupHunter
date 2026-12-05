@@ -31,7 +31,7 @@ are partitioned into $b$ bands of $r$ rows, yielding the characteristic $S$-curv
 $1 - (1 - s^r)^b$.
 
 \paragraph{Distributed similarity on Apache Spark.}
-Spark's \texttt{MinHashLSH} \cite{zaharia2016spark} amplifies only by OR over several hash tables, without
+Spark \cite{zaharia2016spark} ships \texttt{MinHashLSH}, which amplifies only by OR over several hash tables, without
 the choice of rows per band. We implement shingling, MinHash and banded LSH ourselves on Spark DataFrames, with hooks for
 oversized buckets and topic blocking; the library is used only as a baseline (E5).
 }
@@ -86,8 +86,8 @@ The curve rises steeply near the threshold
 
 \paragraph{Distributed candidate generation and plug-in hooks.}
 Signatures are grouped by (band, bucket key) and the pairs inside each bucket are listed. Two hooks keep this from
-exploding on popular buckets: \texttt{--bucket-policy} drops or limits buckets above a size (e.g.\ $|B| > 1{,}000$; E7), and
-\texttt{--groups} prefixes the keys with a topic group, so questions of different groups never meet (E6).
+exploding on popular buckets: \texttt{--bucket-policy} limits buckets above a size (Section~\ref{sec:bucketpolicy}) and
+\texttt{--groups} prefixes the keys with a topic group, so questions of different groups never meet (Section~\ref{sec:son}).
 Candidates follow Contract C4: \texttt{dup\_id} (the newer question), \texttt{cand\_id} and \texttt{est\_sim}.
 }
 

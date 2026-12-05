@@ -36,7 +36,7 @@ evaluation against moderators' duplicate labels, and a study of scale on a two-l
 }
 
 \newcommand{\wsoneDataset}{%
-\section{Dataset and data preparation}
+\section{Dataset and Data Preparation}
 
 \paragraph{Source.} We use the Stack Exchange data dump from the Internet Archive (item
 \texttt{stackexchange\_20260930}, posts up to 2026-09-30; licence CC BY-SA 4.0) \cite{stackexchange2026dump}. Stack Overflow is the target: its archive is 68,929,051,847 bytes
@@ -80,7 +80,7 @@ questions leaves out duplicates tagged otherwise.
 }
 
 \newcommand{\wsoneDesign}{%
-\section{Experimental design}
+\section{Experimental Design}
 
 \paragraph{Evaluation.} For every duplicate question in the answer key the system ranks earlier
 questions, breaking ties by id. Recall@$K$ is the share of its labelled originals among the first $K$,
@@ -168,7 +168,7 @@ reach the top 100 but 35.9\% the top 10. For pairs at 0.42 or above, the top-10 
 % source: results/error_analysis/README.md
 
 \paragraph{Speedup.} Efficiency falls from 84\% on 2 cores to 43\% on 8. An Amdahl fit gives a serial
-share of 0.16, but it is rough (2.68 predicted against 2.92 measured on 4 cores), so it summarises
+share of 0.16, but it is rough (2.68 predicted against 2.92 measured on 4 cores), so it summarizes
 all overheads. Three stages take 88\% to 92\% of the run time. The median task slows from 1.54~s on
 1 core to 2.44~s on 8, suggesting competition for a resource we have not identified, and at 8 cores
 the longest task alone is 19\% of the run. Shuffle write stays at 28.0~GB. With 8 cores each, two
