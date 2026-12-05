@@ -239,7 +239,7 @@ def test_presentation_and_report_sources_have_no_em_dashes():
     bad = [
         str(p)
         for p in paths
-        if "—" in p.read_text(encoding="utf-8")
+        if "\u2014" in p.read_text(encoding="utf-8")
         or "---" in p.read_text(encoding="utf-8")
         and p.suffix == ".tex"
     ]
