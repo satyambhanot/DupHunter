@@ -69,8 +69,16 @@ _END_OF_BODY = re.compile(
 Result = tuple[bool, str]
 
 
+_COVER = re.compile(r"University of Calgary.*Group\s+\d", re.DOTALL)
+
+
 def body_page_count(page_texts: list[str]) -> int:
-    """Pages of body text: before the references or an appendix, and the page where they start."""
+    """Pages of body text: before the references or an appendix, and the page where they start.
+
+    A cover page (University of Calgary, group number, no abstract) is front matter and not counted.
+    """
+    if page_texts and _COVER.search(page_texts[0]) and "Abstract" not in page_texts[0]:
+        return body_page_count(page_texts[1:])
     for number, text in enumerate(page_texts):
         # a heading line, not a mention in the running text; the first page is never the end
         found = _END_OF_BODY.search(text) if number > 0 else None

@@ -39,3 +39,8 @@ docs/presentation/deck.pdf
 .ruff_cache/
 .pytest_cache/
 results/e8_scaling/run_metrics/
+
+# Private report build: real UCIDs, the wrapper that loads them, and the PDF built from them
+docs/report/private_info.tex
+docs/report/main_submission.tex
+docs/report/main_submission.*
