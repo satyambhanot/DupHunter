@@ -10,7 +10,7 @@ Stack Exchange Data Dump, release **2026-09-30** (September 30, 2026), on the In
 | Site | File | Size | Download Date |
 |---|---|---|---|
 | Super User (development) | `superuser.com.7z` | 1.4 GB (1.31 GiB) | 2026-11-12 |
-| Stack Overflow (main runs) | `stackoverflow.com.7z` | 68.9 GB (64.2 GiB) | Prior to 2026-11-18 on cluster Laptop A (exact date TBD by cluster owner) |
+| Stack Overflow (main runs) | `stackoverflow.com.7z` | 68.9 GB (64.2 GiB) | Prior to 2026-11-18 on cluster Laptop A (exact date not recorded) |
 
 Note that the download links repeat the release folder name twice:
 

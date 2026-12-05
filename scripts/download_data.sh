@@ -4,7 +4,7 @@
 # Dataset release: September 30, 2026 (stackexchange_20260930)
 # Project download dates:
 #   - superuser.com.7z: 2026-11-12
-#   - stackoverflow.com.7z: downloaded on cluster Laptop A prior to 2026-11-18 (exact date TBD by cluster owner)
+#   - stackoverflow.com.7z: downloaded on cluster Laptop A prior to 2026-11-18 (exact date not recorded)
 # Usage: scripts/download_data.sh superuser|stackoverflow
 set -euo pipefail
 
