@@ -47,6 +47,8 @@ C_AMBER = RGBColor(0xB4, 0x53, 0x09)
 C_AMBER_BG = RGBColor(0xFE, 0xF3, 0xC7)
 
 FONT_MAIN = "Calibri"
+# Content slides show "SLIDE n OF 17" in the kicker; the cover is unnumbered, so PDF page = n + 1.
+SLIDE_NUMBERING = {"total": 0}
 P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
 
 
@@ -130,13 +132,16 @@ def _setup_content_slide(
     r.font.color.rgb = C_WHITE
 
     # Section kicker above title (UCalgary Gold on red header banner)
+    kicker_text = kicker.upper()
+    if SLIDE_NUMBERING["total"]:
+        kicker_text += f"  ·  SLIDE {len(prs.slides) - 1} OF {SLIDE_NUMBERING['total']}"
     _add_textbox(
         slide,
         0.55,
         0.08,
         10.5,
         0.26,
-        kicker.upper(),
+        kicker_text,
         size=10,
         bold=True,
         color=C_GOLD,
@@ -525,6 +530,7 @@ def _add_click_appear_animations(slide, click_groups: list[list]) -> None:
 
 
 def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None = None) -> None:
+    SLIDE_NUMBERING["total"] = 17
     prs = Presentation(str(template))
     _clear_slides(prs)
     scripts = _load_speaker_scripts()
@@ -753,111 +759,145 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     )
     _add_click_appear_animations(s3, [b_c1 + [a3_1], g3_c6])
 
-    # ---- Slide 4 (3: Evaluation Methodology) ----
+    # ---- Slide 4 (3: Experimental Design & Evaluation Metrics) ----
     s4 = _setup_content_slide(
         prs,
-        "Act I · Evaluation Framework",
-        "Evaluation Methodology: Balancing Pruning Ratio Against Macro & Pair-Level Recall",
-        "Sources: src/evaluation/README.md, results/metrics.csv, results/error_analysis/README.md",
+        "Act I · Experimental Design & Evaluation Metrics",
+        "Nine Studies, One Question Each, Scored by Recall@10 and Work Saved",
+        "Sources: configs/, src/evaluation/README.md, results/metrics.csv (core run, 100% data)",
         scripts.get(3, ""),
     )
-    _add_card(
+    col_w, col_gap = 3.94, 0.20
+    columns = [
+        (
+            "I · Build the matcher",
+            C_RED,
+            [
+                ("E1 · Text representation", "Which text becomes shingles?", 5),
+                ("E2 · Signature length", "How many hash functions are enough?", 6),
+                ("E3 · Bands and rows", "Which b and r keep recall at low cost?", 7),
+            ],
+        ),
+        (
+            "II · Control cost and ranking",
+            C_BLUE,
+            [
+                ("E7 · Big buckets", "What should we do with huge buckets?", 8),
+                ("E6 · Tag blocking", "Can topic groups prune more, safely?", 9),
+                ("E4 · Verification", "Do exact Jaccard or TF-IDF help ranking?", 10),
+            ],
+        ),
+        (
+            "III · Prove it at scale",
+            C_GREEN,
+            [
+                ("Core run · 2.2M questions", "Locked setting on two laptops.", 11),
+                ("E5 · Baselines", "Better than exact search and Spark?", 12),
+                ("E8 · Scaling", "How does it scale with cores and data?", 13),
+            ],
+        ),
+    ]
+    for ci, (head, color, chips) in enumerate(columns):
+        x = 0.55 + ci * (col_w + col_gap)
+        _add_card(
+            s4,
+            x,
+            1.40,
+            col_w,
+            0.36,
+            title=head,
+            fill=color,
+            border=color,
+            title_color=C_WHITE,
+            title_size=13,
+            rounded=False,
+        )
+        if ci < 2:
+            _add_arrow(s4, x + col_w + 0.01, 1.58, x + col_w + col_gap - 0.01, 1.58, C_SLATE)
+        for ki, (name, question, slide_no) in enumerate(chips):
+            _add_card(
+                s4,
+                x,
+                1.84 + ki * 0.96,
+                col_w,
+                0.86,
+                title=name,
+                body=[f"{question}  → slide {slide_no}"],
+                accent=color,
+                title_size=13,
+                body_size=12,
+            )
+    score_head = _add_textbox(
         s4,
         0.55,
-        1.48,
-        5.95,
-        1.98,
-        title="1. Recall@K  (K = 1, 5, 10)",
-        body=[
-            (
-                "**Macro Recall@K (Primary):** per-question share |top-K intersect R_q| / "
-                "|R_q| averaged over duplicate queries (**3.78%** / 3.8% core run)."
-            ),
-            (
-                "**Pair-Level Recall@K:** counts every answer-key pair once (**3.6%** across "
-                "102,878 pairs). Queries with zero candidates score 0."
-            ),
-        ],
-        accent=C_RED,
-        title_size=14,
-        body_size=12.5,
+        4.72,
+        12.22,
+        0.32,
+        "Every study uses the same scorecard, because reduction or recall alone is trivial:",
+        size=13,
+        bold=True,
+        color=C_DARK,
     )
-    _add_card(
-        s4,
-        6.82,
-        1.48,
-        5.95,
-        1.98,
-        title="2. Reduction Ratio  (Work Saved)",
-        body=[
-            "**Formula:** RR = 1 - |Candidates| / [N(N-1)/2]",
-            (
-                "Measures fraction of the theoretical all-pairs space never materialized "
-                "(**99.97%** on 2.2M Q)."
-            ),
-            "Must pair with Recall@K: high RR alone is trivial.",
-        ],
-        accent=C_BLUE,
-        title_size=14,
-        body_size=12.5,
-    )
-    _add_card(
-        s4,
-        0.55,
-        3.68,
-        5.95,
-        1.92,
-        title="3. Order-Aware Ranking Metrics",
-        body=[
-            (
-                "**MAP (Mean Average Precision):** rewards placing known originals higher in "
-                "the candidate list (**0.0230** core run)."
-            ),
-            "**NDCG@10:** binary relevance with log rank discount (**0.0260** core run).",
-        ],
-        accent=C_DARK,
-        title_size=14,
-        body_size=12.5,
-    )
+    card_w, card_gap = 2.95, 0.14
+    score_specs = [
+        (
+            "Macro Recall@10 (primary)",
+            [
+                "Share of each question's known duplicates found in its top 10.",
+                "Core run: **3.78%** (3.6% counting each pair once).",
+            ],
+            C_RED,
+        ),
+        (
+            "Reduction ratio",
+            [
+                "1 - candidates / all pairs. An empty candidate set would score 100%.",
+                "Core run: **99.97%**.",
+            ],
+            C_BLUE,
+        ),
+        (
+            "MAP and NDCG@10",
+            [
+                "Reward ranking the known original high in the list.",
+                "Core run: **0.0230** and **0.0260**.",
+            ],
+            C_DARK,
+        ),
+    ]
+    g_score = [score_head]
+    for ki, (title, body, color) in enumerate(score_specs):
+        g_score += _add_card(
+            s4,
+            0.55 + ki * (card_w + card_gap),
+            5.08,
+            card_w,
+            1.32,
+            title=title,
+            body=body,
+            accent=color,
+            title_size=13,
+            body_size=11.5,
+        )
     c4_warn = _add_card(
         s4,
-        6.82,
-        3.68,
-        5.95,
-        1.92,
-        title="4. Precision@K Caveat  (Strict Lower Bound)",
+        0.55 + 3 * (card_w + card_gap),
+        5.08,
+        card_w,
+        1.32,
+        title="Precision@10 is a lower bound",
         body=[
-            "Divides hits by full K even when < K candidates exist.",
-            (
-                "**Incomplete Labels:** real duplicates never linked by moderators count as "
-                "false positives — measured Precision@K (**0.41%**) is a lower bound."
-            ),
+            "Duplicates that nobody linked count as misses.",
+            "Core run: **0.41%**.",
         ],
         fill=C_AMBER_BG,
         border=C_AMBER,
         accent=C_AMBER,
         title_color=C_AMBER,
-        title_size=14,
-        body_size=12.5,
+        title_size=13,
+        body_size=11.5,
     )
-    _add_card(
-        s4,
-        0.55,
-        5.76,
-        12.22,
-        0.56,
-        body=[
-            (
-                "**Unified Reproducible Scoring:** single CLI (`src/evaluation/evaluate.py`) "
-                "scores Contract C4/C5 Parquet outputs identically into "
-                "`results/metrics.csv`."
-            )
-        ],
-        fill=C_BG,
-        border=C_LINE,
-        body_size=12.0,
-    )
-    _add_click_appear_animations(s4, [c4_warn])
+    _add_click_appear_animations(s4, [g_score, c4_warn])
 
     # ---- Slide 5 (4: Distributed Similarity Architecture) ----
     s5 = _setup_content_slide(
@@ -1683,7 +1723,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
     s15 = _setup_content_slide(
         prs,
         "Act IV · Engineering Reflection & Study Boundaries",
-        "Operational Challenges & System Limitations: Real Failure Modes and Scope Bounds",
+        "Limits: Three Operational Problems and Three Study Boundaries",
         (
             "Sources: docs/e8_runbook.md, results/error_analysis/README.md, "
             "results/e8_scaling/analysis/README.md"
@@ -1798,7 +1838,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
             "**LSH Works:** **96.2%** top-10 at `J>=0.8` (**100%** of 92 identical titles).",
             (
                 "**Caveat:** Low lexical overlap is dominant, while the `~1.1 pp` candidate "
-                "gap mixes unisolated `size_limit` loss and estimation variance."
+                "gap mixes `size_limit` loss with other effects we did not isolate."
             ),
         ],
         fill=C_GREEN_BG,
@@ -1997,6 +2037,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
 def build_appendix_deck(
     template: Path, out_path: Path, ucids: dict[str, str] | None = None
 ) -> None:
+    SLIDE_NUMBERING["total"] = 0
     prs = Presentation(str(template))
     _clear_slides(prs)
 

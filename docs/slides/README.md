@@ -43,13 +43,13 @@ All 12 required items of **Course Project Guidelines §8** (listed verbatim belo
 
 | Presenter | Assigned Slides | Start | End | Duration | Share |
 |---|---|---:|---:|---:|---:|
-| **Satyam Bhanot** | Title, Slides 1–3; Slide 15; Slide 17 share | 0:00 / 11:55 | 2:50 / 13:15 | 4 min 25 s | 29.4% |
-| **Iesrat Jahan** | Slides 4–7; Slide 17 share | 2:50 | 5:55 | 3 min 20 s | 22.2% |
-| **Navjot Singh Shienh** | Slides 8–10; Slide 16; Slide 17 share | 5:55 / 13:15 | 8:30 / 14:00 | 3 min 35 s | 23.9% |
-| **Md Jubayer Khan** | Slides 11–14; Slide 17 share | 8:30 | 11:55 | 3 min 40 s | 24.4% |
+| **Satyam Bhanot** | Title, Slides 1–3; Slide 15; Slide 17 share | 0:00 / 12:05 | 3:00 / 13:15 | 4 min 25 s | 29.4% |
+| **Iesrat Jahan** | Slides 4–7; Slide 17 share | 3:00 | 6:10 | 3 min 25 s | 22.8% |
+| **Navjot Singh Shienh** | Slides 8–10; Slide 16; Slide 17 share | 6:10 / 13:15 | 8:40 / 14:00 | 3 min 30 s | 23.3% |
+| **Md Jubayer Khan** | Slides 11–14; Slide 17 share | 8:40 | 12:05 | 3 min 40 s | 24.4% |
 | **All four** | Slide 17 (merged above, ~15 s each) | 14:00 | 15:00 | 60 s | — |
 
-Scripts in `docs/presentation/speaker_scripts.md` hold about 1,870 spoken words, which is 14 to 15 minutes at 125 to 130 wpm plus about one second per `[CLICK]`; confirm the **15:00** target with a timed recording. *(Note: Navjot's assignment on Slide 16 is subject to final team confirmation during rehearsal.)*
+Scripts in `docs/presentation/speaker_scripts.md` hold about 1,900 spoken words, which is 14 to 15 minutes at 125 to 130 wpm plus about one second per `[CLICK]`; confirm the **15:00** target with a timed recording. *(Note: Navjot's assignment on Slide 16 is subject to final team confirmation during rehearsal.)*
 
 **Rehearsal & Recording Checklist (Student-Executed):**
 1. Open `DupHunter_Group4_Presentation.pptx` in Microsoft PowerPoint and step through **Slide Show Mode** to verify every progressive click animation (`[CLICK]` cues on Slides 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; slides 6 and 17 have none) and ensure total spoken + click duration lands between **15:00 and 16:00**.
@@ -66,7 +66,7 @@ Every figure and numerical claim in the main deck and appendix traces strictly t
 |---|---|---|
 | 1 (Problem) | `24,133,975` SO Q; `2,204,200` Python Q; $\binom{N}{2}=2.43 \times 10^{12}$ (theory); `740.0M` cands (`99.97%` RR); `s02_quadratic_scale.png` | `results/dataset_stats.md`, `results/metrics.csv`, arithmetic |
 | 2 (Data & ETL) | `68.9 GB` raw; `516,669` SU Q (`50.9 s` ETL for `1.27M` posts); `102,878` Python dup pairs; `14,639` SU pairs (`849` swapped, `1` equal-time); `s03_questions_per_year.png` | `results/dataset_stats.md`, `results/dataset/superuser_etl/`, `results/e7_buckets/bucket_comparison.csv` |
-| 3 (Evaluation) | Macro `3.78%` vs. pair `3.6%` Recall@10; lower-bound Precision@K; Reduction Ratio, MAP, NDCG@10 | `src/evaluation/README.md`, `results/error_analysis/README.md`, `results/metrics.csv` |
+| 3 (Experimental Design & Evaluation) | Nine-study roadmap (E1–E8 and the core run, with slide pointers); Macro `3.78%` vs. pair `3.6%` Recall@10; Reduction Ratio `99.97%`; MAP `0.0230`, NDCG@10 `0.0260`; lower-bound Precision@10 `0.41%` | `src/evaluation/README.md`, `results/error_analysis/README.md`, `results/metrics.csv` |
 | 4 (Architecture) | Contract pipeline `C1–C5`; custom `mapPartitions`; `1,024 B/sig`; `70.5M` band entries; complexity bounds | `docs/CONTRACTS.md`, `results/e2_signature/cost.csv`, `results/e7_buckets/bucket_profile.csv` |
 | 5 (E1 Shingling) | `14` options on `4,000` SU pairs; `word1_title` (`35.2%` $\ge 0.2$, `8.95%` $\ge 0.4$, `9.6` sh/Q, `0.896` AUC) vs. `word1_title_body_drop5` (`0.957` AUC, `11.8%` $\ge 0.2$, `30.8` sh/Q); `s06_e1_representation.png` | `results/e1_representation/options.csv` |
 | 6 (E2 MinHash) | Universal hash mod $2^{31}-1$; $n=128$ SD `0.049` vs. `0.044` theory at $s=0.51$, `|bias| < 0.005`, `5.12 MB` / `0.59 s` for `5k` Q; `s07_e2_minhash.png` | `results/e2_signature/accuracy.csv`, `results/e2_signature/cost.csv` |
