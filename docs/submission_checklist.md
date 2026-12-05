@@ -54,7 +54,7 @@ shared with the instructor and the TA); nobody has yet posted that announcement 
       pip install -r requirements.txt && pip install ruff pytest pypdf
       python -m pytest -q && ruff check . && python scripts/check_readme.py
       bash scripts/build_report.sh                   # needs tectonic or pdflatex; writes docs/report/main.pdf
-      python scripts/check_submission.py           # prints "ready to submit"
+      python scripts/check_submission.py           # prints "repository checks passed"
       python scripts/package_submission.py         # code zip, code link, report copy, manifest
       ```
 

@@ -26,7 +26,7 @@ Built under `data/final_submission/DupHunter_Group4_Data.zip` (gitignored by `da
 - `scripts/download_data.sh`
 - `configs/sample.json`, `configs/e1_representation.json`
 - `sample/python_sample/` (50,000 Super User questions), `sample/answer_key/` (14,639 pairs), `sample/pairs_e1/` (4,000 pairs)
-- `sample_ids/superuser_python_sample_ids.csv` (50,000 IDs), `sample_ids/superuser_pairs_e1_ids.csv` (4,000 pair IDs), `sample_ids/e5_shared_sample_ids.csv` (9,650 IDs)
+- `sample_ids/superuser_python_sample_ids.csv` (50,000 IDs), `sample_ids/superuser_pairs_e1_ids.csv` (4,000 pair IDs), `sample_ids/e5_shared_sample_ids.csv` (9,650 IDs; only 43% lie inside `python_sample`, so E5 needs the full Super User tables)
 - `MANIFEST.sha256`
 
 ## Full-dataset artifacts (not required for upload)

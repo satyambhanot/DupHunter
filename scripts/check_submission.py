@@ -212,7 +212,14 @@ def main(argv: list[str] | None = None) -> int:
     for name, (ok, message) in results:
         print(f"{'PASS' if ok else 'FAIL'}  {name}: {message}")
     failed = sum(not ok for _, (ok, _) in results)
-    print("ready to submit" if not failed else f"{failed} check(s) failed", file=sys.stderr)
+    if failed:
+        print(f"{failed} check(s) failed", file=sys.stderr)
+    else:
+        print(
+            "repository checks passed (not checked here: the video, the data archive, "
+            "instructor confirmations and the D2L uploads)",
+            file=sys.stderr,
+        )
     return 1 if failed else 0
 
 
