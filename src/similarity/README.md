@@ -124,6 +124,8 @@ across any `bands_per_pass` setting.
 python -m src.similarity.lsh --input data/parquet/signatures --output data/parquet/candidates -b 16 -r 8
 ```
 
+This example uses the command-line default `-b 16 -r 8`. The selected configuration of the full-scale run is `-b 32 -r 4`.
+
 ## LSH Parameter Study (Experiment E3)
 
 `lsh_study.py` analyzes (b, r) configurations for signature length $n = b \cdot r = 128$.

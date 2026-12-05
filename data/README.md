@@ -5,7 +5,7 @@ Nothing in this folder is tracked by git except this file.
 ## Source
 
 Stack Exchange Data Dump, release **2026-09-30** (September 30, 2026), on the Internet Archive:
-<https://archive.org/details/stackexchange_20260930> (licence: CC BY-SA 4.0).
+<https://archive.org/details/stackexchange_20260930> (the item page states no licence; we did not verify the licence terms of this release).
 
 | Site | File | Size | Download Date |
 |---|---|---|---|

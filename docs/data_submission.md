@@ -9,7 +9,7 @@ processed Stack Overflow Parquet tables.
 This scope follows that guidance. The instructor's message is not stored in the repository: attach it (or a screenshot) to issue #124 before the hand-in. The data submission consists of:
 
 1. A link/reference to the dataset: Stack Exchange Data Dump, release **2026-09-30** (September 30, 2026),
-   <https://archive.org/details/stackexchange_20260930> (licence: CC BY-SA 4.0).
+   <https://archive.org/details/stackexchange_20260930> (the item page states no licence; we did not verify the licence terms of this release).
 2. `scripts/download_data.sh` documenting the `stackexchange_20260930` release and download dates (`superuser.com.7z`:
    2026-11-12; `stackoverflow.com.7z`: downloaded on cluster Laptop A prior to 2026-11-18, exact date to be confirmed by
    cluster owner).

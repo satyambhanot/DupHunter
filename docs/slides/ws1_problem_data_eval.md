@@ -31,7 +31,7 @@ Notes: Q1 to Q3 must be finished. Q4 is secondary and last in the proposal's cut
 
 ## Dataset
 
-- Stack Exchange data dump, release 2026-09-30 (Internet Archive, CC BY-SA 4.0).
+- Stack Exchange data dump, release 2026-09-30 (Internet Archive; the item states no licence).
 - All of Stack Overflow: 24,133,975 questions, 36,100,225 answers, 753,625 duplicate links (68.9 GB).
 - Target: its 2,204,200 python questions, with 102,878 labelled pairs; 89.7% contain code.
 - Development: Super User, 516,669 questions and 753,503 answers, 2008 to 2026.
