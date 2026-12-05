@@ -1718,7 +1718,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         accent=C_AMBER,
         title_color=C_AMBER,
         title_size=15,
-        body_size=12.8,
+        body_size=17.5,
     )
     c15_right = _add_card(
         s15,
@@ -1748,7 +1748,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         accent=C_DARK,
         title_color=C_DARK,
         title_size=15,
-        body_size=12.8,
+        body_size=17.5,
     )
     _add_click_appear_animations(s15, [c15_left, c15_right])
 
@@ -1823,7 +1823,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         0.55,
         1.48,
         12.22,
-        2.22,
+        2.55,
         title="Verified Research & Systems Conclusions",
         body=[
             (
@@ -1850,14 +1850,14 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         border=C_LINE,
         accent=C_RED,
         title_size=14,
-        body_size=12.0,
+        body_size=14.0,
     )
     c17_bot = _add_card(
         s17,
         0.55,
-        3.86,
+        4.15,
         12.22,
-        2.38,
+        2.09,
         title="Concrete Future Work",
         body=[
             (
@@ -1883,7 +1883,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         accent=C_BLUE,
         title_color=C_BLUE,
         title_size=14,
-        body_size=12.0,
+        body_size=14.0,
     )
     _add_click_appear_animations(s17, [c17_top, c17_bot])
 
@@ -1911,7 +1911,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         ],
         accent=C_RED,
         title_size=13.5,
-        body_size=12.0,
+        body_size=15.0,
     )
     _add_card(
         s18,
@@ -1929,7 +1929,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         ],
         accent=C_BLUE,
         title_size=13.5,
-        body_size=12.0,
+        body_size=15.0,
     )
     _add_card(
         s18,
@@ -1947,7 +1947,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         ],
         accent=C_GREEN,
         title_size=13.5,
-        body_size=12.0,
+        body_size=15.0,
     )
     _add_card(
         s18,
@@ -1965,7 +1965,7 @@ def build_main_deck(template: Path, out_path: Path, ucids: dict[str, str] | None
         ],
         accent=C_DARK,
         title_size=13.5,
-        body_size=12.0,
+        body_size=15.0,
     )
     _add_card(
         s18,
