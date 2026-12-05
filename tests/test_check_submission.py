@@ -200,3 +200,9 @@ def test_main_exits_zero_when_everything_passes(tmp_path, monkeypatch):
 def test_only_a_heading_line_ends_the_body(heading, ends_body):
     texts = ["intro"] + ["text"] * 11 + [f"{heading}\n[1] a"]
     assert cs.body_page_count(texts) == (12 if ends_body else 13)
+
+
+def test_body_page_count_skips_cover_page():
+    cover = "University of Calgary\nFinal Report\nGroup 4\nSatyam Bhanot"
+    body = ["Abstract\nText"] + ["text"] * 13 + ["text\nReferences\n[1] x"]
+    assert cs.body_page_count([cover, *body]) == cs.body_page_count(body)

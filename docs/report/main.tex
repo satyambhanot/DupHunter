@@ -2,21 +2,22 @@
 
 \usepackage{amsmath,amssymb,booktabs,cite,graphicx,hyperref}
 \graphicspath{{../../}}
+\usepackage[font=small]{caption}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\hypersetup{pdftitle={DupHunter: Scalable Near-Duplicate Question Detection on Stack Overflow with Spark MinHash-LSH}}
 
+\input{cover}
 \input{ws1_intro_data_eval}
 \input{guideline_sections}
 \input{ws2_method_similarity}
 \IfFileExists{ws3_method_verification.tex}{\input{ws3_method_verification}}{}
 \IfFileExists{ws4_system_scaling.tex}{\input{ws4_system_scaling}}{}
 
-\title{DupHunter: Scalable Near-Duplicate Question Detection on Stack Overflow with Spark MinHash-LSH}
-\author{Satyam Bhanot \and Iesrat Jahan \and Navjot Singh Shienh \and Md Jubayer Khan\\[2pt]
-  ENSF 612 Course Project, Group 4}
-\date{December 2026}
-
 \begin{document}
 \raggedbottom
-\maketitle
+\makecover
 
 % Section 1: Abstract
 \begin{abstract}
