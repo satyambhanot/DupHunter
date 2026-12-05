@@ -2373,10 +2373,13 @@ def build_appendix_deck(
         1.48,
         5.95,
         2.35,
-        title="Confirmed Compact Data Package (Prof. Karami)",
+        title="Compact Data Package",
         body=[
-            "Instructor confirmed 68.9 GB raw archive & 3.3 GB Parquet tables are NOT required.",
-            "Submitted **DupHunter_Group4_Data.zip (26.1 MiB, 28/28 SHA-256)** containing:",
+            (
+                "The 68.9 GB raw archive and 3.3 GB Parquet tables are not uploaded; "
+                "the data package is the sample below."
+            ),
+            "**DupHunter_Group4_Data.zip (26.1 MiB, 28 files with SHA-256)** contains:",
             (
                 "`download_data.sh` (Sept 30, 2026 release), `50,000`-Q SU processed sample, "
                 "`14,639`-pair answer key, `4,000`-pair E1 sample, exact CSV IDs, and rebuild "
@@ -2416,11 +2419,10 @@ def build_appendix_deck(
         title="Software Engineering & Verification Discipline",
         body=[
             (
-                "**Automated Verification:** Full fast test suite (`416` tests incl. "
+                "**Automated Verification:** fast test suite (`418` tests, including "
                 "presentation timing, UCID hygiene, `<1 MB` limit, and strict report/result "
-                "checks), `ruff check`, and `scripts/check_submission.py` verified on final "
-                "release commits (`+1` deselected slow archive test verified on `ba0c6ff` "
-                "with identical ETL code)."
+                "checks), the slow archive test, `ruff check`, and "
+                "`scripts/check_submission.py`, all run on the final candidate."
             ),
             "**Exact Team Member Attribution:** "
             + ", ".join(
