@@ -2,31 +2,43 @@
 
 Section 16 of the project guidelines, with the place that satisfies each item. `python scripts/check_submission.py`
 checks that every item has a location and that the report, files and links are in order; run it before the hand-in
-(see issue #25). Report sections follow the numbering in the final-report issue (#24): 1 Abstract, 2 Introduction,
-3 Related work, 4 Dataset, 5 Methodology, 6 Implementation, 7 Experimental design, 8 Results, 9 Analysis,
-10 Conclusions, 11 Individual contributions.
+(see issue #25).
+
+**Report references.** Section numbers are those printed in the final PDF (`DupHunter_Group4_Final_Report.pdf`):
+the Abstract is unnumbered, then 1 Introduction, 2 Related Work, 3 Dataset and Data Preparation, 4 Method,
+5 Implementation and System Design, 6 Experimental Design, 7 Results, 8 Analysis, 9 Conclusions, Limitations and
+Future Work, 10 Individual Contributions, then References. "p." is the PDF page with the cover counted as page 1;
+the number printed on the page is one less (PDF p. 15 is printed page 14). The same page convention is used in the
+Evaluation Guide, whose Section 3 maps the guideline's twelve report items to pages and slides.
+
+**Status words.** *Implemented* means the code, files or text exist. *Evidence checked* means the location was
+compared with the compiled PDF and the repository on December 6, 2026 by the person who prepared this table. That is
+not an independent read: *cross-read pending* means a teammate who did not write the item has not yet posted that
+they read it (issue #124). *Team confirmation pending*, *recording pending* and *submission pending* name what is
+still needed from the team or at the D2L Dropbox.
 
 | # | Item | Where it is satisfied | Status |
 |---|---|---|---|
-| 1 | Problem clearly defined | Report section 2; `docs/proposal/ENSF612_Project_Proposal_v3.pdf` | planned |
-| 2 | Motivation and application described | Report section 2 | planned |
-| 3 | Dataset identified and described | Report section 4; `results/dataset_stats.md`; `data/README.md` | planned |
-| 4 | Data preprocessing explained | Report section 4; `src/etl/README.md` | planned |
-| 5 | Selected algorithms explained | Report section 5; `src/similarity/README.md`, `src/blocking/README.md` | planned |
-| 6 | Technical and system design details provided | Report section 6; `docs/cluster_setup.md`; `docs/CONTRACTS.md` | planned |
-| 7 | Proposed approach implemented | `src/` (link to the repository in the report) | planned |
-| 8 | Meaningful experiments conducted | Report section 8; `results/e1_*` to `results/e8_*`; `configs/` | planned |
-| 9 | Appropriate evaluation metrics reported | Report section 7; `src/evaluation/README.md`; `results/metrics.csv` | planned |
-| 10 | Relevant methods or baselines compared | Report section 8 (E5); `src/baselines/`; `results/e5_baselines/` | planned |
-| 11 | Computational cost and scalability analyzed | Report section 9; `results/e8_scaling/` | planned |
-| 12 | Limitations discussed | Report sections 9 and 10 | planned |
-| 13 | Individual contributions reported | Report section 11 | planned |
-| 14 | Appropriate references included | `docs/report/refs.bib`; the references section of the report | planned |
-| 15 | Source code and run instructions included or linked | `README.md` (Reproducing the results); module READMEs | planned |
-| 16 | Presentation prepared | `docs/presentation/deck.pptx`, `docs/presentation/speaker_scripts.md` | planned |
-| 17 | Final report submitted in the required format | `docs/report/main_submission.pdf` (private build; `docs/report/main.pdf` is the public one; both from `docs/report/main.tex`, see `docs/report/README_BUILD.md`), 10 to 15 pages without references and appendices | planned |
+| 1 | Problem clearly defined | Report section 1, p. 2; `docs/proposal/ENSF612_Project_Proposal_v3.pdf` | Implemented; evidence checked; cross-read pending |
+| 2 | Motivation and application described | Report section 1, p. 2 | Implemented; evidence checked; cross-read pending |
+| 3 | Dataset identified and described | Report section 3, p. 3; `results/dataset_stats.md`; `data/README.md`; `docs/data_submission.md` (licence terms unverified) | Implemented; evidence checked; cross-read pending |
+| 4 | Data preprocessing explained | Report section 3, p. 3; `src/etl/README.md` | Implemented; evidence checked; cross-read pending |
+| 5 | Selected algorithms explained | Report section 4, pp. 4 to 6; `src/similarity/README.md`, `src/blocking/README.md` | Implemented; evidence checked; cross-read pending |
+| 6 | Technical and system design details provided | Report section 5, pp. 6 to 7; `docs/cluster_setup.md`; `docs/CONTRACTS.md` | Implemented; evidence checked; cross-read pending |
+| 7 | Proposed approach implemented | `src/`; repository link in report section 5, p. 7; full test suite and CI pass on `dev` | Implemented; tests and CI verified; cross-read pending |
+| 8 | Meaningful experiments conducted | Report section 7, pp. 8 to 10 (E1 to E8); `results/e1_*` to `results/e8_*`; `configs/` | Implemented; evidence checked; cross-read pending |
+| 9 | Appropriate evaluation metrics reported | Report section 6, p. 7 (metrics) and section 7; `src/evaluation/README.md`; `results/metrics.csv` | Implemented; evidence checked; cross-read pending |
+| 10 | Relevant methods or baselines compared | Report section 7.3, p. 10 (E5) and section 8.3, p. 13; `src/baselines/`; `results/e5_baselines/` (E5 ran on Super User) | Implemented; evidence checked; cross-read pending |
+| 11 | Computational cost and scalability analyzed | Report sections 4.4 (p. 6), 7.4 (p. 10, E8) and 8.3 (p. 13); `results/e8_scaling/` | Implemented; evidence checked; cross-read pending |
+| 12 | Limitations discussed | Report section 8.4, p. 13 and section 9, p. 14; Evaluation Guide section 7 | Implemented; evidence checked; cross-read pending |
+| 13 | Individual contributions reported | Report section 10, p. 15; `docs/work_plan.md` | Team confirmation pending: credit for the E1 to E3 study scripts (#123) and Md Jubayer Khan's confirmation of his paragraph (#123) |
+| 14 | Appropriate references included | `docs/report/refs.bib`; References, pp. 15 to 17 | Implemented; evidence checked; cross-read pending |
+| 15 | Source code and run instructions included or linked | `README.md` (Getting started and Reproducing the results); module READMEs; `scripts/run_sample.sh`; Execution Guide; code link in report section 5, p. 7 | Implemented; compact-sample run verified from the final ZIPs; Stack Overflow rebuild and cluster path not retested; cross-read pending |
+| 16 | Presentation prepared | `docs/presentation/deck.pptx`, `docs/presentation/speaker_scripts.md`, the appendix deck | Implemented; recording pending (timed rehearsal not done, #122) |
+| 17 | Final report submitted in the required format | `docs/report/main_submission.pdf` (private build; `docs/report/main.pdf` is the public one; both from `docs/report/main.tex`, see `docs/report/README_BUILD.md`): 17 PDF pages, of which 14 are body pages (limit 10 to 15, without cover and references) | Format checked by `scripts/check_submission.py`; submission pending (no D2L receipt) |
 
-Change `planned` to `done` when the place exists and has been read by someone who did not write it.
+A row is marked as independently verified only after a teammate who did not write it posts, in #124, which rows
+they read. Until then no row is marked `done`. Rows 13, 16 and 17 also depend on the items under Hand-in below.
 
 ## Hand-in (due December 4)
 

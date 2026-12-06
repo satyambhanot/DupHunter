@@ -19,7 +19,7 @@
 \raggedbottom
 \makecover
 
-% Section 1: Abstract
+% Abstract (unnumbered)
 \begin{abstract}
 Many Stack Overflow questions repeat earlier ones. We present DupHunter, an Apache Spark system that
 looks for the earlier question using shingles, MinHash signatures and banded locality-sensitive
@@ -39,34 +39,34 @@ runs used Spark speculation.
 % source: docs/e8_runbook.md
 \end{abstract}
 
-% Section 2: Introduction (WS1)
+% Section 1: Introduction (WS1)
 \wsoneIntro
 \reportExpected
 
-% Section 3: Related Work (WS2)
+% Section 2: Related Work (WS2)
 \wstwoRelated
 \reportRelatedMore
 
-% Section 4: Dataset and Data Preparation (WS1)
+% Section 3: Dataset and Data Preparation (WS1)
 \wsoneDataset
 
 \reportFeatures
 
-% Section 5: Method (WS2 + WS3)
+% Section 4: Method (WS2 + WS3)
 \wstwoMethodology
 \ifdefined\wsthreeMethodology\wsthreeMethodology\fi
 \reportCost
 
-% Section 6: System and Cluster Design (WS4)
+% Section 5: Implementation and System Design (WS4)
 \section{Implementation and System Design}
 \wsfourSystem
 
 \reportImplementation
 
-% Section 7: Experimental Design (WS1)
+% Section 6: Experimental Design (WS1)
 \wsoneDesign
 
-% Section 8: Results (WS2 + WS3 + WS4)
+% Section 7: Results (WS2 + WS3 + WS4)
 \wstwoResults
 \ifdefined\wsthreeResults\wsthreeResults\fi
 \ifdefined\wsfourResults\wsfourResults\fi
@@ -74,7 +74,7 @@ runs used Spark speculation.
 \ifdefined\wsfourDataSize\wsfourDataSize\fi
 \reportScalingFigures
 
-% Section 9: Analysis and Discussion (WS2 + WS3 + WS4)
+% Section 8: Analysis and Discussion (WS2 + WS3 + WS4)
 \wstwoAnalysis
 \ifdefined\wsthreeAnalysis\wsthreeAnalysis\fi
 \ifdefined\wsfourAnalysis\wsfourAnalysis\fi
@@ -82,13 +82,13 @@ runs used Spark speculation.
 \ifdefined\wsfourDataSizeAnalysis\wsfourDataSizeAnalysis\fi
 \reportLargerScale
 
-% Section 10: Limitations, Scope Changes, and Conclusion
+% Section 9: Conclusions, Limitations and Future Work
 \section{Conclusions, Limitations and Future Work}
 \wsfourConclusion
 
 \reportFutureWork
 
-% Section 11: Individual Contributions
+% Section 10: Individual Contributions
 \section{Individual Contributions}
 \paragraph{Satyam Bhanot (WS1: Data Foundation and Evaluation).}
 \wsoneContribution
