@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\newcommand{\GuideName}{Evaluation Guide}
+\input{guide_preamble}
+\hypersetup{pdftitle={DupHunter Evaluation Guide}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries DupHunter: Evaluation Guide}\\[4pt]
+{\large Supplementary guide for the instructor and the teaching assistant}\\[4pt]
+ENSF 612, Fall 2026, University of Calgary, Group 4\\
+Satyam Bhanot, Iesrat Jahan, Navjot Singh Shienh, Md Jubayer Khan
+\end{center}
+
+This guide tells an evaluator what was submitted, where each item is, and how to check it without contacting the
+team. The companion \emph{Execution Guide} gives the commands to run the project. Nothing here changes the report.
+
+\section{What was submitted}
+
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\small}l X@{}}
+\toprule
+\textnormal{File} & Content \\
+\midrule
+DupHunter\_Group4\_Final\_Report.pdf & The final report (17 pages: cover, 14 pages of body, 2 pages of references). \\
+DupHunter\_Group4\_Presentation.pptx / .pdf & The presentation (18 slides), with speaker notes in the \texttt{.pptx}. \\
+DupHunter\_Group4\_Presentation\_Appendix.pptx / .pdf & Six technical appendix slides for questions. \\
+DupHunter\_Group4\_Code.zip & All tracked source code, configurations, tests and the recorded results, without \file{data/}. \\
+DupHunter\_Group4\_Code\_Link.txt & The repository URL, the branch and the exact commit of the code archive. \\
+DupHunter\_Group4\_Data.zip & The compact data package described in Section~\ref{sec:data} (27 MB). \\
+DupHunter\_Group4\_Evaluation\_Guide.pdf, \ DupHunter\_Group4\_Execution\_Guide.pdf & This guide and the Execution Guide. \\
+SUBMISSION\_MANIFEST.sha256 & SHA-256 checksum of every file above. \\
+\bottomrule
+\end{tabularx}
+
+To check the files, run \texttt{shasum -a 256 -c SUBMISSION\_MANIFEST.sha256} in the folder that holds them.
+
+\section{Dataset Submission and Instructor-Approved Scope}
+\label{sec:data}
+
+\subsection{Why the full dataset is not included}
+
+The project uses the Stack Exchange Data Dump. The raw Stack Overflow archive is \textbf{68.9 GB}, and the
+processed Stack Overflow \texttt{python} tables that the full-scale run reads are \textbf{3.3 GB} (logical size; about
+6.6 GB with HDFS replication 2). Both are too large to hand in, and both can be recreated from a public download.
+Dr.\ Ebrahim Karami confirmed in writing that a link or reference to the dataset is enough and that neither the
+68.9 GB archive nor the 3.3 GB Parquet tables have to be uploaded.
+
+\subsection{The approved compact submission}
+
+Dr.\ Karami asked for four items. \texttt{DupHunter\_Group4\_Data.zip} (and the Code ZIP) provide them.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth} >{\raggedright\arraybackslash}p{0.31\linewidth} >{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\toprule
+\textbf{Requested item} & \textbf{Where it is} & \textbf{How to verify it} \\
+\midrule
+\endhead
+1. Download script with the dataset version and download date
+ & \file{DupHunter_Group4_Data/scripts/download_data.sh} in the Data ZIP, and \file{scripts/download_data.sh} in the Code ZIP
+ & The header names release \texttt{stackexchange\_20260930} and the dates. The two copies are identical:
+   \texttt{diff} them. \\
+2. The sample IDs
+ & \file{DupHunter_Group4_Data/sample_ids/} (three CSV files)
+ & \texttt{superuser\_python\_sample\_ids.csv} lists the 50,000 \texttt{post\_id} values of the processed sample.
+   \texttt{superuser\_pairs\_e1\_ids.csv} lists the 4,000 labelled pairs. \texttt{e5\_shared\_sample\_ids.csv} lists
+   the 9,650 questions of the E5 baseline comparison. \\
+3. A small processed sample that runs the code quickly
+ & \file{DupHunter_Group4_Data/sample/} (\texttt{python\_sample}, \texttt{answer\_key}, \texttt{pairs\_e1}) and
+   \file{configs/}
+ & 50,000 Super User questions, 14,639 duplicate pairs and 4,000 labelled pairs, in the same Parquet format as the
+   full tables. Execution Guide, Path~A, runs the whole pipeline on it. \\
+4. README instructions to rebuild the full processed tables
+ & \file{DupHunter_Group4_Data/README_DATA.md} (section 4), \file{data/README.md} and \file{src/etl/README.md} in the
+   Code ZIP, and Path~B of the Execution Guide
+ & Each command in the instructions starts a module that exists in the Code ZIP. \texttt{scripts/check\_readme.py}
+   checks that every \texttt{python -m src\ldots} command in the READMEs answers \texttt{--help}. The Super User rebuild
+   (Path~B, steps B1 to B4) was rerun from the submitted Code ZIP and reproduced the submitted sample IDs exactly. The
+   Stack Overflow rebuild (68.9 GB) was not rerun. \\
+\bottomrule
+\end{longtable}
+
+Every file in the Data ZIP is also listed with its SHA-256 in \file{MANIFEST.sha256} inside it:
+
+\begin{lstlisting}
+unzip DupHunter_Group4_Data.zip
+cd DupHunter_Group4_Data
+shasum -a 256 -c MANIFEST.sha256      # every line should end in OK
+\end{lstlisting}
+
+\subsection{Two different dates}
+
+\begin{itemize}
+\item \textbf{Dataset snapshot: September 30, 2026.} The release is called \texttt{stackexchange\_20260930} on the
+  Internet Archive. It identifies which version of the data we used.
+\item \textbf{Download date: November 12, 2026.} This is when the team downloaded the archives
+  (\file{superuser.com.7z} and \file{stackoverflow.com.7z}; the latter on cluster Laptop A).
+\end{itemize}
+
+\subsection{How the compact sample supports a quick evaluation}
+
+The sample is the Super User site, the development set of the project, so it is not a Stack Overflow subset. It lets
+you run shingling, MinHash, LSH, evaluation and error analysis in a few minutes on a laptop (the optional E1 study takes
+longer), with the same code and settings as the full run ($n = 128$ hashes, $b = 32$ bands, $r = 4$ rows). The sample reproduces the
+\emph{method}. It does not reproduce the Stack Overflow numbers in the report: those need the full tables (Execution
+Guide, Paths~B and~C), and the sample numbers are different. E5 also needs the full Super User tables, because only
+43\% of its 9,650 questions lie inside the 50,000-question sample.
+
+\subsection{What the approval does not cover}
+
+The instructor's message settles \emph{what to submit}. It says nothing about the licence of the data. The Internet
+Archive item page states no licence and the team did not verify the licence terms of this release, so the Data ZIP
+contains a processed sample of Super User posts but the team makes no claim about redistribution rights. Check the
+current Stack Exchange terms before reusing the data.
+
+\section{Where to find the project's parts}
+
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Part} & \textbf{Location in the Code ZIP} \\
+\midrule
+Data preparation (ETL, answer key) & \file{src/etl/} \\
+Shingles, MinHash, LSH & \file{src/similarity/} \\
+Verification, re-ranking, big buckets & \file{src/verification/} \\
+SON and tag blocking & \file{src/blocking/} \\
+Evaluation and error analysis & \file{src/evaluation/} \\
+Baselines (exact search, Spark \texttt{MinHashLSH}) & \file{src/baselines/} \\
+Scaling tests and event-log parser & \file{src/scaling/}, \file{scripts/} \\
+Cluster scripts and configuration & \file{scripts/cluster/}, \file{configs/cluster/} \\
+Recorded results, one folder per experiment & \file{results/} \\
+Unit tests & \file{tests/} \\
+\bottomrule
+\end{tabular}
+
+\section{Main results, for orientation}
+
+All numbers are from the committed files in \file{results/} and are explained in the report.
+
+\begin{itemize}
+\item \textbf{Full-scale run:} 2,204,200 Stack Overflow \texttt{python} questions on two laptops, 77 minutes in total (shingles and MinHash, then candidates and evaluation).
+  LSH kept 740 million of $2.43\times10^{12}$ possible pairs (a reduction of 99.97\%) and reached a macro
+  Recall@10 of 3.78\%.
+\item \textbf{Why recall is low:} 71.3\% of the 102,878 labelled duplicate pairs have a title similarity below 0.2,
+  where LSH rarely makes a pair a candidate. For pairs with similarity 0.8 or more, 96.2\% reach the top ten.
+\item \textbf{Theory matches measurements:} the MinHash spread and the LSH S-curves agree with theory within 1 to 3
+  percentage points.
+\item \textbf{Scaling:} 3.47 times faster on 8 cores than on 1, 2.01 times faster on two laptops than on one, and
+  6.09 times the run time for 10 times the data.
+\end{itemize}
+
+\section{Limits an evaluator should know about}
+
+\begin{itemize}
+\item The full Stack Overflow tables and the raw archives are not in the Data ZIP, as approved. Rebuilding them takes
+  a download of 68.9 GB, a long ETL run, and a two-laptop cluster for the full-scale run (Execution Guide, Paths~B
+  and~C).
+\item Precision is only a lower bound, because moderators never linked many real duplicates.
+\item The time for all 24 million Stack Overflow questions (about 11 hours) is an estimate, not a measurement.
+\item The recall cost of the bucket size limit at full scale was not measured.
+\item The licence and redistribution terms of the data were not verified (Section~\ref{sec:data}).
+\end{itemize}
+
+\end{document}

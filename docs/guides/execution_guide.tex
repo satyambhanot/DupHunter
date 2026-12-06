@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\newcommand{\GuideName}{Execution Guide}
+\input{guide_preamble}
+\hypersetup{pdftitle={DupHunter Execution Guide}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries DupHunter: Execution Guide}\\[4pt]
+{\large How to run the project: three paths}\\[4pt]
+ENSF 612, Fall 2026, University of Calgary, Group 4
+\end{center}
+
+\section{Which path to use}
+
+\begin{tabularx}{\linewidth}{@{}l X l l@{}}
+\toprule
+\textbf{Path} & \textbf{Purpose} & \textbf{Download} & \textbf{Time} \\
+\midrule
+A & Run the whole pipeline on the submitted processed sample. \textbf{Start here.} & none & minutes \\
+B & Rebuild the full processed tables on one computer, then run the pipeline and the studies. & 1.4 GB (Super User), 68.9 GB (Stack Overflow) & hours \\
+C & Reproduce the two-laptop Spark and HDFS configuration. & as in B & many hours \\
+\bottomrule
+\end{tabularx}
+
+Paths~B and~C are for readers who want to reproduce the full-scale results. They are not needed to check that the code
+runs. The same code and the same settings (128 hashes, 32 bands of 4 rows) are used in all three paths.
+
+\subsection*{What was checked, and what was not}
+
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Part} & \textbf{Status} \\
+\midrule
+Path A & \ok{} in a clean virtual environment, from the submitted Code ZIP and Data ZIP (Section~\ref{sec:verified}). \\
+Path B, steps B1 to B4 (Super User) & \ok{} from the submitted Code ZIP, using the 1.4 GB archive: the commands of B3 and B4
+  ran in about 2 minutes (the archive test, \texttt{7z t}, took 50 seconds more). The counts below were reproduced, and the rebuilt sample has exactly
+  the submitted IDs (Section~\ref{sec:verified}). The download itself (B1) was not repeated. \\
+Path B, step B5 (full Super User pipeline) & \notok{} now. It uses the same modules as Path~A on larger input, and the recorded
+  result is in \file{results/}. \\
+Path B, Stack Overflow, and Path C & \notok{} in this guide. They are the commands the team used on its cluster in
+  November 2026. They need 68.9 GB of download and two machines, so they could not be rerun again here. \\
+\bottomrule
+\end{tabularx}
+
+\section{Requirements (all paths)}
+
+\begin{itemize}
+\item Python 3.10 or newer, and Java 17 (Spark 3.5.3 runs on it; the clean-environment check below used a newer Java).
+\item About 8 GB of RAM for Path~A. Path~B on Super User needs about 6 GB for Spark.
+\item \texttt{7z} for Path~B (\texttt{brew install p7zip} on macOS, \texttt{sudo apt install p7zip-full} on Ubuntu or
+  WSL2). On Windows, use WSL2 and keep the project inside the WSL file system.
+\item Internet access for \texttt{pip install}, and for Paths~B and~C.
+\end{itemize}
+
+\section{Path A: quick execution with the submitted sample}
+\label{sec:pathA}
+
+\subsection{A1. Extract the two ZIP files}
+
+Put \file{DupHunter_Group4_Code.zip} and \file{DupHunter_Group4_Data.zip} in one folder.
+
+\begin{lstlisting}
+unzip DupHunter_Group4_Code.zip
+cd DupHunter_Group4_Code
+mkdir -p data
+unzip ../DupHunter_Group4_Data.zip -d data/
+(cd data/DupHunter_Group4_Data && shasum -a 256 -c MANIFEST.sha256 | grep -vc ": OK")   # prints 0
+\end{lstlisting}
+
+If the ZIP files are somewhere else, change the path after \texttt{unzip}. The last line prints the number of files
+whose checksum does not match, so \texttt{0} is correct. On Linux use \texttt{sha256sum -c} instead of
+\texttt{shasum -a 256 -c}.
+
+\subsection{A2. Set up the environment}
+
+\begin{lstlisting}
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export PYSPARK_SUBMIT_ARGS="--driver-memory 3g pyspark-shell"
+export SPARK_LOCAL_IP=127.0.0.1        # needed on macOS; harmless elsewhere
+\end{lstlisting}
+
+\subsection{A3. What the sample contains}
+
+Everything is under \file{data/DupHunter_Group4_Data/}:
+
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Path} & \textbf{Content} \\
+\midrule
+\file{sample/python_sample/} & 50,000 Super User questions (\texttt{post\_id, created, tags, title, body, year}) \\
+\file{sample/answer_key/} & 14,639 ordered duplicate pairs (\texttt{dup\_id, original\_id, created}) \\
+\file{sample/pairs_e1/} & 4,000 labelled pairs (2,000 duplicates, 2,000 random) \\
+\file{sample_ids/} & the exact IDs of the three sets above, and the 9,650 IDs of the E5 comparison \\
+\file{configs/} & the sampling seed and sizes, and the 14 text representations of E1 \\
+\bottomrule
+\end{tabular}
+
+\subsection{A4. Run the pipeline on the sample}
+
+Run the commands in this order from \file{DupHunter_Group4_Code/}. Each writes under \file{data/sample_out/}
+and never touches \file{results/}, which holds the recorded results of the project.
+
+\begin{lstlisting}
+D=data/DupHunter_Group4_Data
+
+# 1. Shingles from the title words
+python -m src.similarity.shingles --posts $D/sample/python_sample \
+    --out data/sample_out/shingles --representation word --k 1 --fields title
+
+# 2. MinHash signatures (128 hashes)
+python -m src.similarity.minhash --shingles data/sample_out/shingles \
+    --out data/sample_out/signatures --n 128 --seed 42 \
+    --created-from $D/sample/python_sample
+
+# 3. LSH candidate pairs (32 bands of 4 rows)
+python -m src.similarity.lsh --input data/sample_out/signatures \
+    --output data/sample_out/candidates -b 32 -r 4
+
+# 4. Evaluation against the answer key
+python -m src.evaluation.evaluate --candidates data/sample_out/candidates \
+    --answer-key $D/sample/answer_key --universe $D/sample/python_sample \
+    --out data/sample_out/metrics.csv --experiment sample_check \
+    --settings '{"b": 32, "r": 4}' --per-pair-out data/sample_out/per_pair \
+    --posts-text $D/sample/python_sample --shingles data/sample_out/shingles
+
+# 5. Error analysis
+python -m src.evaluation.errors --per-pair data/sample_out/per_pair \
+    --out data/sample_out/error_analysis --bands 32 --rows 4
+
+# 6. E1 text-representation study on the 4,000 labelled pairs
+python -m src.similarity.representation_study --pairs $D/sample/pairs_e1 \
+    --config $D/configs/e1_representation.json --out data/sample_out/e1
+\end{lstlisting}
+
+\subsection{A5. View and check the results}
+
+Everything is under \file{data/sample_out/}. Open \file{metrics.csv} and compare it with the values below.
+
+\begin{lstlisting}
+cat data/sample_out/metrics.csv
+ls data/sample_out/error_analysis data/sample_out/e1
+\end{lstlisting}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth} >{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\toprule
+\textbf{Output} & \textbf{Expected} & \textbf{Meaning} \\
+\midrule
+\endhead
+\texttt{metrics.csv}: \texttt{recall@10} & 0.1169 & Share of duplicate pairs whose original is in the top ten \\
+\texttt{recall@1}, \texttt{recall@5} & 0.0805, 0.1097 & Same, for the top one and the top five \\
+\texttt{precision@10}, \texttt{map}, \texttt{ndcg@10} & 0.01236, 0.0936, 0.0997 & Ranking quality \\
+\texttt{reduction\_ratio} & 0.99895 & Share of all possible pairs that LSH did not make a candidate \\
+\texttt{n\_candidates} & 1,315,953 & Candidate pairs found by LSH \\
+Step~5 prints & \texttt{overall recall@10: 0.113 over 14639 pairs} & Recall over all 14,639 pairs; close to, but not equal to, the per-query value above \\
+\texttt{e1/options.csv} & 14 rows & Same first columns as \file{results/e1_representation/options.csv}; for example \texttt{word1\_title\_body} has AUC 0.9018 \\
+\bottomrule
+\end{longtable}
+
+The Spark messages on screen vary and can be ignored. Step~4 also prints ``Precision is a lower bound'', because some
+true duplicates were never labelled. The numbers are for the Super User sample. They differ from the Stack Overflow
+numbers in the report, because the data differ.
+
+\subsection{A5a. What was verified, and how long it took (Paths A and B)}
+\label{sec:verified}
+
+The submitted Code ZIP and Data ZIP were unzipped into an empty folder on a MacBook (Python 3.13, Java 20, 16 GB of memory), a new
+virtual environment was made, and \texttt{pip install -r requirements.txt} installed numpy 2.5, pandas 3.1, pyarrow 26 and
+pyspark 3.5.3. The manifest check printed no failure and steps 1 to 6 all exited with status 0. The values in the table above are
+the ones that run produced. Times, as a guide only: steps 1 and 2 about 10 seconds each, step 3 about 1.5 minutes,
+steps 4 and 5 about 15 seconds together, and step 6 (E1) about 17 minutes. Step~6 is optional, so skip it for a quick check.
+The \file{options.csv} it wrote agrees with the recorded one in the first four columns.
+
+For Path~B (Super User), steps B3 and B4 were then run in the same unzipped folder on the 1.4 GB \file{superuser.com.7z}
+of the November 2026 download. The ETL printed 516,669 questions and 753,503 answers (1,270,172 posts), 90,843 links with
+14,641 duplicate links, and 14,639 answer-key pairs (849 of them swapped so that the newer question comes first, and one
+dropped for equal timestamps). The rebuilt \texttt{python\_sample} had 50,000 rows with exactly the submitted
+\texttt{post\_id} values, and the rebuilt \texttt{pairs\_e1} had the 4,000 submitted pairs, so the submitted sample and
+its IDs can be reproduced from the download.
+
+\subsection{A6. Optional: run the unit tests}
+
+\begin{lstlisting}
+pip install -r requirements-dev.txt
+pytest                  # takes a few minutes; starts small local Spark sessions
+\end{lstlisting}
+
+The unit tests do not need the Data ZIP. The last test (\texttt{pytest -m slow}) reads the full Super User
+archive and needs the download of Path~B.
+
+\section{Path B: rebuild the full processed dataset on one computer}
+\label{sec:pathB}
+
+Work in the same \file{DupHunter_Group4_Code/} folder with the virtual environment active.
+
+\subsection{B1. Download the September 30, 2026 snapshot}
+
+The script downloads from the Internet Archive item \texttt{stackexchange\_20260930}
+(\url{https://archive.org/details/stackexchange_20260930}). The team downloaded both archives on November 12, 2026.
+
+\begin{lstlisting}
+./scripts/download_data.sh superuser        # 1.4 GB  -> data/raw/superuser.com.7z
+./scripts/download_data.sh stackoverflow    # 68.9 GB -> data/raw/stackoverflow.com.7z (optional)
+\end{lstlisting}
+
+A broken download resumes when you run the same command again. The two files have to end up in \file{data/raw/}.
+
+\subsection{B2. Verify the download}
+
+The script does not check a checksum. Check the size instead. The Stack Overflow archive has to be exactly
+68,929,051,847 bytes (about 64.2 GiB), which is what \file{scripts/cluster/verify_archive.py} expects.
+
+\begin{lstlisting}
+ls -l data/raw/                              # superuser.com.7z about 1.4 GB
+7z t data/raw/superuser.com.7z | tail -3     # "Everything is Ok"
+\end{lstlisting}
+
+\subsection{B3. Extract and prepare (Super User)}
+
+The ETL streams the \texttt{.7z} and does not unpack it to disk. On a 2026 MacBook, Super User took 44 seconds for the posts and
+under 1 second for the links, and the five commands together about 1.5 minutes. The Parquet output is about 320 MB.
+
+\begin{lstlisting}
+python -m src.etl.parse_posts --archive data/raw/superuser.com.7z --site superuser \
+    --output data/parquet/superuser
+python -m src.etl.parse_links --archive data/raw/superuser.com.7z --site superuser \
+    --output data/parquet/superuser
+python -m src.etl.profile --parquet-root data/parquet/superuser --site "Super User" \
+    --output data/superuser_dataset_stats.md
+python -m src.etl.answer_key --parquet-root data/parquet/superuser \
+    --output data/answer_key/superuser
+python -m src.etl.exports --parquet-root data/parquet/superuser \
+    --answer-key data/answer_key/superuser --output data/exports/superuser --tag ""
+\end{lstlisting}
+
+Expected: 1,270,172 posts (516,669 questions), 90,843 links of which 14,641 are duplicate links, and an answer key of
+14,639 pairs. The output paths are \file{data/parquet/superuser/} with \texttt{posts\_meta}, \texttt{posts\_text} and \texttt{post\_links}, and
+\file{data/answer_key/superuser}. The profile goes to \file{data/}, not to \file{results/}, so that the recorded
+\file{results/dataset_stats.md} stays unchanged. (The README writes it to \file{results/}.)
+
+\subsection{B4. Reproduce the submitted sample}
+
+The sample is made by \texttt{src.etl.exports} from the seed and sizes in
+\file{DupHunter_Group4_Data/configs/sample.json} (seed 0, 50,000 questions, 2,000 duplicate and 2,000 random pairs).
+Compare your rebuilt sample with the submitted IDs:
+
+\begin{lstlisting}
+python - <<'PY'
+import pandas as pd
+mine = pd.read_parquet("data/exports/superuser/python_sample")
+ids = pd.read_csv("data/DupHunter_Group4_Data/sample_ids/superuser_python_sample_ids.csv")
+print("python_sample", len(mine), set(mine.post_id) == set(ids.post_id))   # 50000 True
+p = pd.read_parquet("data/exports/superuser/pairs_e1")
+q = pd.read_csv("data/DupHunter_Group4_Data/sample_ids/superuser_pairs_e1_ids.csv")
+print("pairs_e1", len(p), set(zip(p.post_id_a, p.post_id_b, p.is_dup))
+      == set(zip(q.post_id_a, q.post_id_b, q.is_dup)))                     # 4000 True
+PY
+\end{lstlisting}
+
+\subsection{B5. Run the pipeline and the studies on the full Super User tables}
+
+\begin{lstlisting}
+export PYSPARK_SUBMIT_ARGS="--driver-memory 6g pyspark-shell"   # 3g is too little here
+python -m src.similarity.shingles --posts data/parquet/superuser/posts_text \
+    --out data/parquet/shingles --representation word --k 1 --fields title
+python -m src.similarity.minhash --shingles data/parquet/shingles \
+    --out data/parquet/signatures --n 128 --seed 42 \
+    --created-from data/parquet/superuser/posts_text
+python -m src.similarity.lsh --input data/parquet/signatures \
+    --output data/parquet/candidates -b 32 -r 4
+python -m src.evaluation.evaluate --candidates data/parquet/candidates \
+    --answer-key data/answer_key/superuser --out data/metrics.csv --experiment E3 \
+    --settings '{"b": 32, "r": 4}' --n-questions 516669 --per-pair-out data/per_pair \
+    --posts-text data/parquet/superuser/posts_text --shingles data/parquet/shingles
+python -m src.evaluation.errors --per-pair data/per_pair --out data/error_analysis \
+    --bands 32 --rows 4
+\end{lstlisting}
+
+The studies E1 to E7 each have a command and an expected result table in the README of their module
+(\file{src/similarity/}, \file{src/verification/}, \file{src/blocking/}, \file{src/baselines/}) and a recorded result
+in \file{results/e1_representation/} to \file{results/e7_buckets/}. The settings of every experiment are in
+\file{configs/}.
+
+\subsection{B6. Stack Overflow, one computer}
+
+The Stack Overflow \texttt{python} subset has 2,204,200 questions. Its processed tables are 3.3 GB (1.8 GB
+\texttt{posts\_text}, 1.6 GB \texttt{posts\_meta}, 1.8 MB answer key). The ETL reads the 68.9 GB archive once.
+
+\begin{lstlisting}
+python -m src.etl.parse_posts --archive data/raw/stackoverflow.com.7z --site stackoverflow \
+    --tag-filter python --output data/parquet/stackoverflow
+python -m src.etl.parse_links --archive data/raw/stackoverflow.com.7z --site stackoverflow \
+    --output data/parquet/stackoverflow
+python -m src.etl.answer_key --parquet-root data/parquet/stackoverflow \
+    --output data/answer_key/stackoverflow
+\end{lstlisting}
+
+\textbf{Warnings.} The download needs 68.9 GB of free disk space, and the output about 3.3 GB more. The full-scale run
+on these tables wrote 105.6 GB of shuffle in its final stage and took 77 minutes in total on two 8-core laptops with a combined 13 GB of
+Spark worker memory, so it does not fit on one ordinary laptop. For one computer, use Super User (B5) or a fraction
+of the Stack Overflow data. The commands in this section are \notok{} in this guide.
+
+\section{Path C: the two-laptop Spark and HDFS configuration}
+\label{sec:pathC}
+
+This is the configuration of the full-scale and scaling runs in the report: two laptops on wired gigabit Ethernet,
+HDFS with replication 2, and a Spark standalone cluster. Laptop A (Intel i7-13650HX, 16 GB) is the HDFS NameNode and a
+DataNode, the Spark master and a worker. Laptop B (AMD Ryzen 7 5800H, 16 GB) is a DataNode and a worker. Both run
+Ubuntu in WSL2, Java 17, Hadoop 3.3.x and Spark 3.5.3. The full instructions are in \file{docs/cluster_setup.md} (Laptop A)
+and \file{docs/cluster_laptop_b.md} (Laptop B).
+
+\subsection{C1. Both computers: prerequisites}
+
+\begin{lstlisting}
+# Windows: %UserProfile%\.wslconfig   [wsl2] memory=12GB (A), 10GB (B); networkingMode=mirrored
+# then in PowerShell: wsl --shutdown
+# In WSL on each laptop, from a checkout of the Code ZIP (not under /mnt/c):
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export HADOOP_HOME=$HOME/opt/hadoop-3.3.x        # use the installed version
+export SPARK_HOME=$HOME/opt/spark-3.5.x-bin-hadoop3
+export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
+export SPARK_CONF_DIR=$SPARK_HOME/conf
+export HDFS_DATA_DIR=$HOME/hadoop-data
+export MASTER_IP=<address of Laptop A that Laptop B can reach>
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+export PYSPARK_PYTHON=$PWD/.venv/bin/python      # the same path on both laptops
+\end{lstlisting}
+
+Allow the HDFS and Spark ports through the firewall on the trusted network only (list in
+\file{docs/cluster_setup.md}).
+
+\subsection{C2. Laptop A: configure, format once, start}
+
+\begin{lstlisting}
+python3 scripts/cluster/cluster_helpers.py render-config --template-dir configs/cluster \
+  --hadoop-conf-dir "$HADOOP_HOME/etc/hadoop" --spark-conf-dir "$SPARK_HOME/conf" \
+  --master-ip "$MASTER_IP" --hdfs-data-dir "$HDFS_DATA_DIR"
+bash scripts/cluster/format_namenode.sh      # ONCE, on an empty NameNode directory only
+bash scripts/cluster/start_cluster.sh
+bash scripts/cluster/check_cluster.sh
+\end{lstlisting}
+
+\subsection{C3. Laptop B: join the cluster}
+
+\begin{lstlisting}
+python3 scripts/cluster/cluster_helpers.py render-config --template-dir configs/cluster/laptop_b \
+  --hadoop-conf-dir "$HADOOP_HOME/etc/hadoop" --spark-conf-dir "$SPARK_HOME/conf" \
+  --master-ip "$MASTER_IP" --hdfs-data-dir "$HDFS_DATA_DIR"
+hdfs --daemon start datanode
+"$SPARK_HOME/sbin/start-worker.sh" "spark://${MASTER_IP}:7077"
+\end{lstlisting}
+
+Never format the NameNode on Laptop B.
+
+\subsection{C4. Laptop A: verify the cluster}
+
+\begin{lstlisting}
+hdfs dfsadmin -report | grep "Live datanodes"   # expect: Live datanodes (2)
+bash scripts/cluster/smoke_test_cluster.sh
+\end{lstlisting}
+
+Open \texttt{http://<MASTER\_IP>:9870} (HDFS) and \texttt{http://<MASTER\_IP>:8080} (Spark master): two live DataNodes
+and two workers with 8 cores each should be listed.
+
+\subsection{C5. Load the tables into HDFS (Laptop A)}
+
+Create the Stack Overflow tables of Path~B (B6) on Laptop A, or write them straight to HDFS, then check the paths that
+\file{configs/full_run.json} expects:
+
+\begin{lstlisting}
+hdfs dfs -mkdir -p /data/parquet/stackoverflow /data/answer_key/stackoverflow
+hdfs dfs -put data/parquet/stackoverflow/posts_text  /data/parquet/stackoverflow/
+hdfs dfs -put data/parquet/stackoverflow/posts_meta  /data/parquet/stackoverflow/
+hdfs dfs -put data/answer_key/stackoverflow/*        /data/answer_key/stackoverflow/
+hdfs dfs -du -h /data/parquet/stackoverflow          # about 3.4 GB before replication
+\end{lstlisting}
+
+\subsection{C6. Laptop A: run the core pipeline}
+
+\begin{lstlisting}
+export PYSPARK_PYTHON=$PWD/.venv/bin/python
+bash scripts/cluster/run_core.sh --fraction 1.0 --setting chosen
+\end{lstlisting}
+
+With \texttt{MASTER\_IP} set, the script submits \file{scripts/cluster/stages.py} to \texttt{spark://\$MASTER\_IP:7077}
+with the code of \file{src/} shipped to both workers. The settings are those of \file{configs/full_run.json} (128
+hashes, 32 bands of 4 rows, size limit 1,000). The measured full run took 77.3 minutes in total (17.8 minutes for shingles and MinHash, then 59.5 minutes for the candidates and the evaluation; \file{results/core_pipeline_summary.md}), and Spark wrote the event log to
+\file{hdfs:///spark-logs}. Check it in the Spark master UI (completed applications) and in the metrics file named in
+\file{configs/full_run.json}: Recall@10 of about 3.78\% and a reduction ratio of 99.97\%.
+
+\subsection{C7. Scaling tests (E8)}
+
+\begin{lstlisting}
+scripts/run_scaling.sh --test B --cores 8+8 --master spark://$MASTER_IP:7077 \
+  --event-log-dir hdfs://$MASTER_IP:9000/spark-logs \
+  --output-root hdfs://$MASTER_IP:9000/data/e8_scaling \
+  --app-arg=--posts-text --app-arg hdfs://$MASTER_IP:9000/data/stackoverflow/posts_text \
+  --app-arg=--posts-meta --app-arg hdfs://$MASTER_IP:9000/data/stackoverflow/posts_meta \
+  --app-arg=--answer-key --app-arg hdfs://$MASTER_IP:9000/data/answer_key/stackoverflow
+python scripts/parse_eventlogs.py --help      # turns the event logs into runs.csv
+python scripts/cluster/validate_runs.py --runs results/e8_scaling/runs.csv
+\end{lstlisting}
+
+\texttt{scripts/run\_scaling.sh --test A --dry-run} prints every command of a test without running it. The meaning of
+each test (A: cores, B: machines, C: data size) and the dropped runs are in \file{src/scaling/README.md} and
+\file{docs/e8_runbook.md}. The commands there use the \texttt{--app-arg} paths shown above. In the recorded runs the
+HDFS data directory was \file{/data/stackoverflow/} and not the path in \file{configs/full_run.json}, so set the
+\texttt{--app-arg} paths to wherever you put the tables in C5.
+
+\subsection{C8. What was verified in November 2026, and what was not}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4\linewidth} >{\raggedright\arraybackslash}p{0.56\linewidth}@{}}
+\toprule
+\textbf{Part} & \textbf{Status} \\
+\midrule
+\endhead
+Two live DataNodes, two Spark workers (16 cores), and the core run, scaling tests A, B and C on this cluster
+  & Run by the team in November 2026. The results are in \file{results/}, and screenshots of the Spark and HDFS pages
+  were kept as supplementary evidence. \\
+Commands in this section, run again now & \notok{}. They need two machines and the 68.9 GB archive. \\
+Cluster scripts' unit tests & Pass in the repository tests (\texttt{pytest tests/cluster}). \\
+Open observation & The HDFS NameNode page showed 7,106 under-replicated blocks while both DataNodes were live. The
+  team did not establish the cause. \\
+\bottomrule
+\end{longtable}
+
+\section{Troubleshooting}
+
+\begin{itemize}
+\item \textbf{\texttt{ModuleNotFoundError: src}}: run commands as modules from the \file{DupHunter_Group4_Code/} folder
+  (\texttt{python -m src.\ldots}), not as \texttt{python src/\ldots.py}.
+\item \textbf{Spark runs out of memory}: raise \texttt{--driver-memory} in \texttt{PYSPARK\_SUBMIT\_ARGS} (3g for Path~A,
+  6g for the full Super User site).
+\item \textbf{Spark cannot bind an address on macOS}: \texttt{export SPARK\_LOCAL\_IP=127.0.0.1}.
+\item \textbf{\texttt{7z} not found}: install \texttt{p7zip} (Path~B).
+\item \textbf{Different numbers}: the sample (Path~A) is Super User, so its numbers differ from the Stack Overflow
+  numbers in the report. Compare only runs on the same data.
+\end{itemize}
+
+\end{document}

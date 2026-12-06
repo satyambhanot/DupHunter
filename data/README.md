@@ -19,6 +19,13 @@ https://archive.org/download/stackexchange_20260930/stackexchange_20260930/super
 https://archive.org/download/stackexchange_20260930/stackexchange_20260930/stackoverflow.com.7z
 ```
 
+The dataset **snapshot** is September 30, 2026; the **download** date is November 12, 2026.
+
+The full raw archive (68.9 GB) and the full processed Stack Overflow tables (3.3 GB) are not part of the hand-in: the
+instructor confirmed in writing that a link or reference is sufficient. The hand-in carries a compact Data ZIP instead
+(download script, sample IDs, a 50,000-question Super User sample, and rebuild instructions; see
+`docs/data_submission.md`). The approval does not cover the dataset licence or redistribution terms.
+
 Use `scripts/download_data.sh superuser` or `scripts/download_data.sh stackoverflow`.
 
 ## Tables we use
@@ -39,6 +46,8 @@ python -m src.etl.exports --parquet-root data/parquet/superuser --answer-key dat
 ```
 
 For Stack Overflow (`python` subset), use `./scripts/download_data.sh stackoverflow` and pass `--tag-filter python` to `src.etl.parse_posts` (see `src/etl/README.md` and `scripts/cluster/run_etl_full.sh`).
+
+Step-by-step paths (run the sample, rebuild on one computer, run the two-computer cluster) are in the Execution Guide, `docs/guides/execution_guide.tex`.
 
 ## Expected layout
 
