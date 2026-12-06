@@ -17,7 +17,7 @@ team. The companion \emph{Execution Guide} gives the commands to run the project
 
 \section{What was submitted}
 
-\begin{tabularx}{\linewidth}{@{}>{\ttfamily\small}l X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\small\raggedright\arraybackslash}p{0.5\linewidth} X@{}}
 \toprule
 \textnormal{File} & Content \\
 \midrule
@@ -92,7 +92,7 @@ shasum -a 256 -c MANIFEST.sha256      # every line should end in OK
 \item \textbf{Dataset snapshot: September 30, 2026.} The release is called \texttt{stackexchange\_20260930} on the
   Internet Archive. It identifies which version of the data we used.
 \item \textbf{Download date: November 12, 2026.} This is when the team downloaded the archives
-  (\file{superuser.com.7z} and \file{stackoverflow.com.7z}; the latter on cluster Laptop A).
+  (the Super User archive and the Stack Overflow archive; the latter on cluster Laptop A).
 \end{itemize}
 
 \subsection{How the compact sample supports a quick evaluation}
@@ -143,7 +143,7 @@ Four workstreams (WS1 Satyam Bhanot: data, evaluation, scaling analysis; WS2 Ies
 Singh Shienh: verification and blocking; WS4 Md Jubayer Khan: cluster, baselines, full-scale runs).
 
 {\small
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth} >{\raggedright\arraybackslash}p{0.09\linewidth} >{\raggedright\arraybackslash}p{0.3\linewidth} >{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.07\linewidth} >{\raggedright\arraybackslash}p{0.06\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth} >{\raggedright\arraybackslash}p{0.07\linewidth} >{\raggedright\arraybackslash}p{0.27\linewidth} >{\raggedright\arraybackslash}p{0.26\linewidth} >{\raggedright\arraybackslash}p{0.06\linewidth} >{\raggedright\arraybackslash}p{0.06\linewidth}@{}}
 \toprule
 \textbf{Exp.} & \textbf{WS} & \textbf{Code} (\file{src/}) & \textbf{Recorded result} (\file{results/}) & \textbf{Report} & \textbf{Slide} \\
 \midrule
@@ -161,8 +161,7 @@ Error analysis & WS1 & \file{evaluation/errors.py} & \file{error_analysis/} & 10
 \bottomrule
 \end{longtable}}
 
-Each module has its own README with the command and the meaning of the result. The commands are in the Execution
-Guide, Section~\ref{sec:experiments}.
+Each module has its own README with the command and the meaning of the result. The commands are in the Execution Guide, Section~6.
 
 \subsection{Our own code and external libraries}
 
@@ -176,6 +175,7 @@ Guide, Section~\ref{sec:experiments}.
   \texttt{FPGrowth} (a check of our SON).
 \end{itemize}
 
+\Needspace{5\baselineskip}
 \section{Testing and validation}
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.6\linewidth}@{}}
