@@ -60,6 +60,7 @@ shared with the instructor and the TA); nobody has yet posted that announcement 
       REPORT_PRIVATE=1 bash scripts/build_report.sh  # needs tectonic or pdflatex and docs/report/private_info.tex
       python scripts/check_submission.py           # prints "repository checks passed"
       python scripts/package_submission.py         # code zip, code link, private report copy, manifest
+      python scripts/package_submission.py --guides   # the same, plus both supplementary guides built from docs/guides/ (needs tectonic or pdflatex)
       ```
 
       The data archive and the numbered slides are placed in `data/final_submission/` by hand

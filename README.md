@@ -79,6 +79,10 @@ pytest                                 # unit tests; they start a small local Sp
 ./scripts/download_data.sh superuser   # small site (about 1.4 GB) for development
 ```
 
+To run the whole pipeline on the submitted compact sample without any download (about 2.5 minutes), unzip
+`DupHunter_Group4_Data.zip` into `data/` and run `bash scripts/run_sample.sh` (`--help` lists the options; `--with-e1`
+adds the slow, optional E1 study).
+
 ## Reproducing the results
 
 Every script takes its input, output and Spark master as arguments (see [docs/dev_setup.md](docs/dev_setup.md)),

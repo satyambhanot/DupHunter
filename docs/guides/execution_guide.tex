@@ -191,6 +191,11 @@ the ones that run produced. Times, as a guide only: steps 1 and 2 about 10 secon
 steps 4 and 5 about 15 seconds together, and step 6 (E1) about 17 minutes. Step~6 is optional, so skip it for a quick check.
 The \file{options.csv} it wrote agrees with the recorded one in the first four columns.
 
+The wrapper \file{scripts/run_sample.sh} (A4) was tested the same way, in a second empty folder with a new virtual
+environment: before the packages were installed it stopped with a message naming the missing packages, without the Data ZIP
+it named the missing folder, with a changed file it refused the Data ZIP, and with \texttt{--data-zip} it ran steps 1 to 5 in
+120 seconds and wrote a \file{metrics.csv} identical to the one above.
+
 For Path~B (Super User), steps B3 and B4 were then run in the same unzipped folder on the 1.4 GB \file{superuser.com.7z}
 of the November 2026 download. The ETL printed 516,669 questions and 753,503 answers (1,270,172 posts), 90,843 links with
 14,641 duplicate links, and 14,639 answer-key pairs (849 of them swapped so that the newer question comes first, and one

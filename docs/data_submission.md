@@ -23,7 +23,7 @@ instructor asked for are:
 Two dates must not be confused: the dataset **snapshot** is September 30, 2026 (release `stackexchange_20260930`), and the
 **download** date is November 12, 2026.
 
-Two supplementary guides, built from `docs/guides/*.tex` with `bash scripts/build_guides.sh`, walk an evaluator through
+`bash scripts/run_sample.sh` runs the sample workflow with prerequisite checks. Two supplementary guides, built from `docs/guides/*.tex` with `bash scripts/build_guides.sh` (and added to the hand-in by `package_submission.py --guides`), walk an evaluator through
 this: the **Evaluation Guide** (section "Dataset Submission and Instructor-Approved Scope", with a requirement-to-evidence
 matrix) and the **Execution Guide** (Path A: run the sample; Path B: rebuild the full tables on one computer; Path C:
 the two-computer Spark and HDFS cluster).
