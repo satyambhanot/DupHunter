@@ -42,10 +42,13 @@ shared with the instructor and the TA); nobody has yet posted that announcement 
       `DupHunter_Group4_Final_Report.pdf`; the public `docs/report/main.pdf` has no UCIDs) uploaded to D2L as one PDF
 - [ ] **Code**: link to https://github.com/satyambhanot/DupHunter (public, default branch `dev`) or `DupHunter_Group4_Code.zip`
       without `data/` (merging into `main` is optional repo hygiene unless requested)
-- [ ] **Data (required)**: compact package `DupHunter_Group4_Data.zip` prepared per the scope in `docs/data_submission.md` (instructor message to be attached to #124)
+- [ ] **Data (required)**: compact package `DupHunter_Group4_Data.zip` prepared per the scope in `docs/data_submission.md` (compact scope approved in writing by Professor Karami; the message is kept privately, not in the repository)
       (dataset reference/link, `scripts/download_data.sh` with release 2026-09-30 & download dates, sample IDs, 50k
       Super User processed sample + answer key + `pairs_e1`, and rebuild README; see `docs/data_submission.md`) and
-      uploaded to D2L (the Stack Overflow cluster download date, 2026-11-12, is confirmed)
+      uploaded to D2L (the Stack Overflow cluster download date, 2026-11-12, is confirmed). The approval does not
+      cover the dataset licence or redistribution terms, which stay unverified
+- [ ] **Guides** (supplementary): `Evaluation_Guide.pdf` and `Execution_Guide.pdf`, built with `bash scripts/build_guides.sh`
+      from `docs/guides/`, included in the submission folder
 - [ ] **Slides** (`deck.pptx` with the student numbers added, and its PDF export from PowerPoint; the PDF is a build output and is not tracked) uploaded at least 12 hours before the presentation time
 - [ ] **Video**: all four members speak, target 15:00 (15:00 satisfies both the 15 min course outline allocation and
       the 15 to 20 min guideline window); uploaded to the D2L Dropbox; it is not committed to Git (#122)
@@ -57,6 +60,7 @@ shared with the instructor and the TA); nobody has yet posted that announcement 
       REPORT_PRIVATE=1 bash scripts/build_report.sh  # needs tectonic or pdflatex and docs/report/private_info.tex
       python scripts/check_submission.py           # prints "repository checks passed"
       python scripts/package_submission.py         # code zip, code link, private report copy, manifest
+      python scripts/package_submission.py --guides   # the same, plus both supplementary guides built from docs/guides/ (needs tectonic or pdflatex)
       ```
 
       The data archive and the numbered slides are placed in `data/final_submission/` by hand

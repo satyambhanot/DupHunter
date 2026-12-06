@@ -1,12 +1,15 @@
 # Data for the hand-in
 
 The course outline (pages 2 and 5) lists the project **data** with the report and the code: all three are due on
-December 4. The team understands from Professor Karami that we do **not** need to upload the 68.9 GB raw archive or the 3.3 GB
-processed Stack Overflow Parquet tables.
+December 4. Professor Karami confirmed in writing that a link or reference to the dataset is sufficient: we do **not**
+need to upload the 68.9 GB raw archive or the 3.3 GB processed Stack Overflow Parquet tables.
 
 ## Submission scope
 
-This scope follows that guidance. The instructor's message is not stored in the repository: attach it (or a screenshot) to issue #124 before the hand-in. The data submission consists of:
+The compact scope below is **instructor-approved**. The message itself is private and is not stored in the repository
+(the team keeps a copy with its submission records; issue #124 quotes it). The approval settles what to submit. It does
+not confirm the dataset licence or any redistribution terms, which the team did not verify. The four items the
+instructor asked for are:
 
 1. A link/reference to the dataset: Stack Exchange Data Dump, release **2026-09-30** (September 30, 2026),
    <https://archive.org/details/stackexchange_20260930> (the item page states no licence; we did not verify the licence terms of this release).
@@ -16,6 +19,14 @@ This scope follows that guidance. The instructor's message is not stored in the 
 4. A small processed sample so the pipeline runs quickly (`python_sample`: 50,000 Super User questions; `answer_key`:
    14,639 duplicate pairs; `pairs_e1`: 4,000 labelled/random pairs).
 5. Clear `README` instructions for running the sample and rebuilding the full processed tables from the raw download.
+
+Two dates must not be confused: the dataset **snapshot** is September 30, 2026 (release `stackexchange_20260930`), and the
+**download** date is November 12, 2026.
+
+`bash scripts/run_sample.sh` runs the sample workflow with prerequisite checks. Two supplementary guides, built from `docs/guides/*.tex` with `bash scripts/build_guides.sh` (and added to the hand-in by `package_submission.py --guides`), walk an evaluator through
+this: the **Evaluation Guide** (section "Dataset Submission and Instructor-Approved Scope", with a requirement-to-evidence
+matrix) and the **Execution Guide** (Path A: run the sample; Path B: rebuild the full tables on one computer; Path C:
+the two-computer Spark and HDFS cluster).
 
 ## Compact data archive (`DupHunter_Group4_Data.zip`)
 

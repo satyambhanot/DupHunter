@@ -5,6 +5,7 @@ Usage (from the repository root, after ``scripts/build_report.sh``)::
 
     python scripts/package_submission.py                 # private (official) build
     python scripts/package_submission.py --mode public   # public build, no UCIDs needed
+    python scripts/package_submission.py --guides        # adds the two supplementary guides
     python scripts/package_submission.py --verify        # checks the manifest of an existing folder
 
 The report always becomes ``DupHunter_Group4_Final_Report.pdf``. ``--mode private`` (the default,
@@ -18,6 +19,10 @@ commit it was built from, a copy of the report PDF and of the slides, and
 ``SUBMISSION_MANIFEST.sha256``. The data archive ``DupHunter_Group4_Data.zip`` is built from the
 local data folder and is not recreated here; if it is already in the output folder it is added
 to the manifest.
+With ``--guides`` it also builds the Evaluation Guide and the Execution Guide from their LaTeX
+sources in ``docs/guides`` (``scripts/build_guides.sh``), checks the PDFs, and adds them to the
+folder and to the manifest as ``DupHunter_Group4_Evaluation_Guide.pdf`` and
+``DupHunter_Group4_Execution_Guide.pdf``. The LaTeX sources travel in the code archive.
 The slides for upload carry the student numbers, which are not committed; put the numbered
 copy of the deck into the folder yourself (see docs/submission_checklist.md).
 """
@@ -40,6 +45,23 @@ PUBLIC_REPORT = "docs/report/main.pdf"
 PRIVATE_REPORT = "docs/report/main_submission.pdf"
 # the private files that must never reach the code archive
 PRIVATE_NAMES = ("private_info.tex", "main_submission.")
+GUIDE_DIR = "docs/guides"
+# source name -> (name in the hand-in, text that the compiled PDF must contain)
+GUIDES = {
+    "evaluation_guide": ("Evaluation_Guide", "Evaluation Guide"),
+    "execution_guide": ("Execution_Guide", "Execution Guide"),
+}
+GUIDE_SOURCES = (
+    *(f"{GUIDE_DIR}/{name}.tex" for name in GUIDES),
+    f"{GUIDE_DIR}/guide_preamble.tex",
+    f"{GUIDE_DIR}/README.md",
+    "scripts/build_guides.sh",
+)
+# text that must not appear in a guide: private networks and machine paths
+PRIVATE_ADDRESS = re.compile(
+    r"\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b"
+)
+MACHINE_PATH = re.compile(r"/Users/|/home/[a-z]|C:\\Users")
 TEAM = {
     "Satyam": "Satyam Bhanot",
     "Iesrat": "Iesrat Jahan",
@@ -135,6 +157,52 @@ def check_code_zip(archive: Path, root: Path = ROOT) -> None:
                 raise SystemExit(f"the code archive contains a UCID (in {name})")
 
 
+def guide_names() -> list[str]:
+    """The file names of the supplementary guides in the hand-in."""
+    return [f"{PREFIX}_{label}.pdf" for label, _ in GUIDES.values()]
+
+
+def build_guides(root: Path = ROOT) -> None:
+    """Compile both guides from their LaTeX sources; exits with the reason if that fails."""
+    script = root / "scripts" / "build_guides.sh"
+    if not script.is_file():
+        raise SystemExit("scripts/build_guides.sh is missing")
+    result = subprocess.run(["bash", str(script)], cwd=root, capture_output=True, text=True)
+    if result.returncode != 0:
+        tail = "\n".join((result.stdout + result.stderr).strip().splitlines()[-12:])
+        raise SystemExit(
+            "building the supplementary guides failed (needs tectonic or pdflatex):\n" + tail
+        )
+
+
+def check_guide(pdf: Path, expect: str, ucids: list[str] | None = None) -> None:
+    """Exit with a clear message unless ``pdf`` is a readable guide without private content."""
+    if not pdf.is_file() or pdf.stat().st_size == 0:
+        raise SystemExit(f"{pdf} is missing or empty: run bash scripts/build_guides.sh")
+    try:
+        text = pdf_text(pdf)
+    except Exception as error:  # pypdf raises several error types for damaged files
+        raise SystemExit(f"{pdf.name} is not a readable PDF: {error}") from error
+    if expect not in text:
+        raise SystemExit(f"{pdf.name} does not look like the {expect} (title not found)")
+    if any(u in text for u in ucids or []):
+        raise SystemExit(f"{pdf.name} contains a UCID")
+    checks = ((PRIVATE_ADDRESS, "a private network address"), (MACHINE_PATH, "a machine path"))
+    for pattern, what in checks:
+        found = pattern.search(text)
+        if found:
+            raise SystemExit(f"{pdf.name} contains {what}: {found.group(0)!r}")
+
+
+def check_guide_sources(archive: Path) -> None:
+    """Exit unless the code archive carries the guides' LaTeX sources and build instructions."""
+    with zipfile.ZipFile(archive) as zf:
+        names = {n.split("/", 1)[1] for n in zf.namelist() if "/" in n}
+    missing = [src for src in GUIDE_SOURCES if src not in names]
+    if missing:
+        raise SystemExit("the code archive lacks the guide sources: " + ", ".join(missing))
+
+
 def code_link_text(commit: str, branch: str) -> str:
     """The note for the code hand-in; it names the commit the archive was built from."""
     return (
@@ -167,11 +235,16 @@ def verify_manifest(out: Path) -> list[str]:
     return problems
 
 
-def package(out: Path, mode: str = "private") -> list[str]:
+def package(out: Path, mode: str = "private", guides: bool = False) -> list[str]:
     """Build the archive and notes for the current commit; returns the manifest lines."""
     if git("status", "--porcelain", "--untracked-files=no"):
         raise SystemExit("the working tree has uncommitted changes; commit them first")
     report = select_report(mode)  # fails first, before anything is written
+    if guides:
+        build_guides(ROOT)
+        ucids = list(private_ucids(ROOT).values()) if (ROOT / PRIVATE_INFO).is_file() else []
+        for source, (_, expect) in GUIDES.items():
+            check_guide(ROOT / GUIDE_DIR / f"{source}.pdf", expect, ucids)
     commit = git("rev-parse", "HEAD")
     branch = git("branch", "--show-current") or "(detached HEAD)"
     out.mkdir(parents=True, exist_ok=True)
@@ -191,6 +264,10 @@ def package(out: Path, mode: str = "private") -> list[str]:
         check=True,
     )
     check_code_zip(out / f"{PREFIX}_Code.zip")
+    if guides:
+        check_guide_sources(out / f"{PREFIX}_Code.zip")
+        for source, (label, _) in GUIDES.items():
+            shutil.copy2(ROOT / GUIDE_DIR / f"{source}.pdf", out / f"{PREFIX}_{label}.pdf")
     (out / f"{PREFIX}_Code_Link.txt").write_text(code_link_text(commit, branch))
     shutil.copy2(report, out / f"{PREFIX}_Final_Report.pdf")
     numbered = out / f"{PREFIX}_Presentation.pptx"
@@ -208,13 +285,22 @@ def main(argv: list[str] | None = None) -> int:
         default="private",
         help="private: report with UCIDs (D2L); public: report without (default: private)",
     )
+    parser.add_argument(
+        "--guides",
+        action="store_true",
+        help="build the Evaluation and Execution Guides from LaTeX and add them to the package",
+    )
     parser.add_argument("--verify", action="store_true", help="check an existing manifest")
     args = parser.parse_args(argv)
     if args.verify:
         problems = verify_manifest(args.out)
+        if args.guides:
+            lines = (args.out / MANIFEST).read_text().splitlines()
+            listed = {line.split("  ", 1)[1] for line in lines}
+            problems += [f"{n} (not in the manifest)" for n in guide_names() if n not in listed]
         print("manifest OK" if not problems else "mismatch: " + ", ".join(problems))
         return 1 if problems else 0
-    for line in package(args.out, args.mode):
+    for line in package(args.out, args.mode, args.guides):
         print(line)
     return 0
 

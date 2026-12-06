@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\newcommand{\GuideName}{Evaluation Guide}
+\input{guide_preamble}
+\hypersetup{pdftitle={DupHunter Evaluation Guide}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries DupHunter: Evaluation Guide}\\[4pt]
+{\large Supplementary guide for the instructor and the teaching assistant}\\[4pt]
+ENSF 612, Fall 2026, University of Calgary, Group 4\\
+Satyam Bhanot, Iesrat Jahan, Navjot Singh Shienh, Md Jubayer Khan
+\end{center}
+
+This guide tells an evaluator what was submitted, where each item is, and how to check it without contacting the
+team. The companion \emph{Execution Guide} gives the commands to run the project. Nothing here changes the report.
+
+\section{What was submitted}
+
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\small\raggedright\arraybackslash}p{0.5\linewidth} X@{}}
+\toprule
+\textnormal{File} & Content \\
+\midrule
+DupHunter\_Group4\_Final\_Report.pdf & The final report (17 pages: cover, 14 pages of body, 2 pages of references). \\
+DupHunter\_Group4\_Presentation.pptx / .pdf & The presentation (18 slides), with speaker notes in the \texttt{.pptx}. \\
+DupHunter\_Group4\_Presentation\_Appendix.pptx / .pdf & Six technical appendix slides for questions. \\
+DupHunter\_Group4\_Code.zip & All tracked source code, configurations, tests and the recorded results, without \file{data/}. \\
+DupHunter\_Group4\_Code\_Link.txt & The repository URL, the branch and the exact commit of the code archive. \\
+DupHunter\_Group4\_Data.zip & The compact data package described in Section~\ref{sec:data} (27 MB). \\
+DupHunter\_Group4\_Evaluation\_Guide.pdf, \ DupHunter\_Group4\_Execution\_Guide.pdf & This guide and the Execution Guide. \\
+SUBMISSION\_MANIFEST.sha256 & SHA-256 checksum of every file above. \\
+\bottomrule
+\end{tabularx}
+
+To check the files, run \texttt{shasum -a 256 -c SUBMISSION\_MANIFEST.sha256} in the folder that holds them.
+
+\section{Dataset Submission and Instructor-Approved Scope}
+\label{sec:data}
+
+\subsection{Why the full dataset is not included}
+
+The project uses the Stack Exchange Data Dump. The raw Stack Overflow archive is \textbf{68.9 GB}, and the
+processed Stack Overflow \texttt{python} tables that the full-scale run reads are \textbf{3.3 GB} (logical size; about
+6.6 GB with HDFS replication 2). Both are too large to hand in, and both can be recreated from a public download.
+Dr.\ Ebrahim Karami confirmed in writing that a link or reference to the dataset is enough and that neither the
+68.9 GB archive nor the 3.3 GB Parquet tables have to be uploaded.
+
+\subsection{The approved compact submission}
+
+Dr.\ Karami asked for four items. \texttt{DupHunter\_Group4\_Data.zip} (and the Code ZIP) provide them.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth} >{\raggedright\arraybackslash}p{0.31\linewidth} >{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\toprule
+\textbf{Requested item} & \textbf{Where it is} & \textbf{How to verify it} \\
+\midrule
+\endhead
+1. Download script with the dataset version and download date
+ & \file{DupHunter_Group4_Data/scripts/download_data.sh} in the Data ZIP, and \file{scripts/download_data.sh} in the Code ZIP
+ & The header names release \texttt{stackexchange\_20260930} and the dates. The two copies are identical:
+   \texttt{diff} them. \\
+2. The sample IDs
+ & \file{DupHunter_Group4_Data/sample_ids/} (three CSV files)
+ & \texttt{superuser\_python\_sample\_ids.csv} lists the 50,000 \texttt{post\_id} values of the processed sample.
+   \texttt{superuser\_pairs\_e1\_ids.csv} lists the 4,000 labelled pairs. \texttt{e5\_shared\_sample\_ids.csv} lists
+   the 9,650 questions of the E5 baseline comparison. \\
+3. A small processed sample that runs the code quickly
+ & \file{DupHunter_Group4_Data/sample/} (\texttt{python\_sample}, \texttt{answer\_key}, \texttt{pairs\_e1}) and
+   \file{configs/}
+ & 50,000 Super User questions, 14,639 duplicate pairs and 4,000 labelled pairs, in the same Parquet format as the
+   full tables. Execution Guide, Path~A, runs the whole pipeline on it. \\
+4. README instructions to rebuild the full processed tables
+ & \file{DupHunter_Group4_Data/README_DATA.md} (section 4), \file{data/README.md} and \file{src/etl/README.md} in the
+   Code ZIP, and Path~B of the Execution Guide
+ & Each command in the instructions starts a module that exists in the Code ZIP. \texttt{scripts/check\_readme.py}
+   checks that every \texttt{python -m src\ldots} command in the READMEs answers \texttt{-{}-help}. The Super User rebuild
+   (Path~B, steps B1 to B4) was rerun from the submitted Code ZIP and reproduced the submitted sample IDs exactly. The
+   Stack Overflow rebuild (68.9 GB) was not rerun. \\
+\bottomrule
+\end{longtable}
+
+Every file in the Data ZIP is also listed with its SHA-256 in \file{MANIFEST.sha256} inside it:
+
+\begin{lstlisting}
+unzip DupHunter_Group4_Data.zip
+cd DupHunter_Group4_Data
+shasum -a 256 -c MANIFEST.sha256      # every line should end in OK
+\end{lstlisting}
+
+\subsection{Two different dates}
+
+\begin{itemize}
+\item \textbf{Dataset snapshot: September 30, 2026.} The release is called \texttt{stackexchange\_20260930} on the
+  Internet Archive. It identifies which version of the data we used.
+\item \textbf{Download date: November 12, 2026.} This is when the team downloaded the archives
+  (the Super User archive and the Stack Overflow archive; the latter on cluster Laptop A).
+\end{itemize}
+
+\subsection{How the compact sample supports a quick evaluation}
+
+The sample is the Super User site, the development set of the project, so it is not a Stack Overflow subset. It lets
+you run shingling, MinHash, LSH, evaluation and error analysis in a few minutes on a laptop (the optional E1 study takes
+longer), with the same code and settings as the full run ($n = 128$ hashes, $b = 32$ bands, $r = 4$ rows). The sample reproduces the
+\emph{method}. It does not reproduce the Stack Overflow numbers in the report: those need the full tables (Execution
+Guide, Paths~B and~C), and the sample numbers are different. E5 also needs the full Super User tables, because only
+43\% of its 9,650 questions lie inside the 50,000-question sample.
+
+\subsection{What the approval does not cover}
+
+The instructor's message settles \emph{what to submit}. It says nothing about the licence of the data. The Internet
+Archive item page states no licence and the team did not verify the licence terms of this release, so the Data ZIP
+contains a processed sample of Super User posts but the team makes no claim about redistribution rights. Check the
+current Stack Exchange terms before reusing the data.
+
+\section{Requirement-to-evidence map}
+
+The twelve items of the project guidelines (section 8), with the report page (PDF page, cover = 1), the presentation
+slide (the number printed on the slide; the PDF page is one more) and the repository evidence.
+
+{\small
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{0.2\linewidth} l l >{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+\textbf{\#} & \textbf{Requirement} & \textbf{Report} & \textbf{Slides} & \textbf{Evidence in the Code ZIP} \\
+\midrule
+\endhead
+1 & Problem and motivation & 2 & Title, 1 & \file{README.md}, \file{results/dataset_stats.md} \\
+2 & Dataset & 3 & 2 & \file{data/README.md}, \file{results/dataset/}, Section~\ref{sec:data} \\
+3 & Data preprocessing & 3 & 2, 5 & \file{src/etl/}, \file{results/e1_representation/} \\
+4 & Methodology & 4 to 6 & 3 to 7 & \file{src/similarity/}, \file{docs/CONTRACTS.md} \\
+5 & Algorithms & 4, 5 & 4 to 7, 9, 10 & \file{src/similarity/}, \file{src/verification/}, \file{src/blocking/son.py} \\
+6 & System and implementation & 6 & 4, 8, 11 & \file{scripts/cluster/}, \file{configs/cluster/}, \file{docs/cluster_setup.md} \\
+7 & Experimental design & 7 & 3, 7, 12, 13 & \file{configs/}, \file{src/evaluation/README.md} \\
+8 & Results & 8 to 10 & 5 to 13 & \file{results/} (table below) \\
+9 & Analysis & 11 to 13 & 5 to 10, 12, 13, 15 & \file{results/error_analysis/README.md} \\
+10 & Challenges and limitations & 13, 14 & 8, 12, 14, 15 & \file{docs/e8_runbook.md}, Section~\ref{sec:limits} \\
+11 & Conclusions and future work & 14 & 16 & \file{results/metrics.csv} \\
+12 & Individual contributions & 15 & 17 & \file{docs/work_plan.md}, git history \\
+\bottomrule
+\end{longtable}}
+
+\section{Experiments, workstreams and code origin}
+
+Four workstreams (WS1 Satyam Bhanot: data, evaluation, scaling analysis; WS2 Iesrat Jahan: similarity engine; WS3 Navjot
+Singh Shienh: verification and blocking; WS4 Md Jubayer Khan: cluster, baselines, full-scale runs).
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth} >{\raggedright\arraybackslash}p{0.07\linewidth} >{\raggedright\arraybackslash}p{0.27\linewidth} >{\raggedright\arraybackslash}p{0.26\linewidth} >{\raggedright\arraybackslash}p{0.06\linewidth} >{\raggedright\arraybackslash}p{0.06\linewidth}@{}}
+\toprule
+\textbf{Exp.} & \textbf{WS} & \textbf{Code} (\file{src/}) & \textbf{Recorded result} (\file{results/}) & \textbf{Report} & \textbf{Slide} \\
+\midrule
+\endhead
+E1 shingles & WS2 & \file{similarity/representation_study.py} & \file{e1_representation/} & 8 & 5 \\
+E2 signature length & WS2 & \file{similarity/minhash.py}, \file{minhash_study.py} & \file{e2_signature/} & 8 & 6 \\
+E3 LSH settings & WS2 & \file{similarity/lsh.py}, \file{lsh_measure.py} & \file{e3_lsh_real/}, \file{e3_lsh_stackoverflow/} & 8, 9 & 7 \\
+E4 verify and rank & WS3 & \file{verification/verify.py}, \file{rerank.py} & \file{e4_verification/} & 9 & 10 \\
+E5 baselines & WS4 & \file{baselines/} & \file{e5_baselines/} & 10 & 12 \\
+E6 tag blocking & WS3 & \file{blocking/son.py}, \file{blocking.py} & \file{e6_blocking/} & 9, 10 & 9 \\
+E7 big buckets & WS3 & \file{verification/buckets.py} & \file{e7_buckets/} & 9 & 8 \\
+E8 scaling & WS1, WS4 & \file{scaling/}, \file{scripts/run_scaling.sh} & \file{e8_scaling/} & 10 & 13 \\
+Full-scale run & WS4 & \file{scripts/cluster/} & \file{core_pipeline_summary.md}, \file{metrics.csv} & 10 & 11 \\
+Error analysis & WS1 & \file{evaluation/errors.py} & \file{error_analysis/} & 10, 13 & 15 \\
+\bottomrule
+\end{longtable}}
+
+Each module has its own README with the command and the meaning of the result. The commands are in the Execution Guide, Section~6.
+
+\subsection{Our own code and external libraries}
+
+\begin{itemize}
+\item \textbf{Our own code:} the ETL (parsing and streaming), shingling, MinHash, LSH banding, candidate verification and
+  re-ranking (exact Jaccard, TF-IDF cosine), the big-bucket policies, SON frequent itemsets, the exact baseline, the evaluation
+  metrics and error analysis, and the scaling scripts. They run on Spark DataFrames, so Spark executes them.
+\item \textbf{Libraries used as they are:} Apache Spark and HDFS (execution and storage), pandas, NumPy and Matplotlib
+  (analysis, fits and plots), PyArrow (Parquet), and the external tool \texttt{7z} (reading the archive).
+\item \textbf{Library used only for comparison:} Spark \texttt{MinHashLSH} (the E5 library baseline) and Spark
+  \texttt{FPGrowth} (a check of our SON).
+\end{itemize}
+
+\Needspace{5\baselineskip}
+\section{Testing and validation}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.6\linewidth}@{}}
+\toprule
+\textbf{Check} & \textbf{What it covers} \\
+\midrule
+\endhead
+\texttt{pytest} & Unit and integration tests of every module (more than 440 tests), most on small local Spark sessions. \texttt{pytest -m slow} also reads the real Super User archive. \\
+\texttt{ruff check .} & Lint of the Python code. \\
+\texttt{python scripts/check\_readme.py} & Every \texttt{python -m src\ldots} command in the READMEs exists and answers \texttt{-{}-help}. \\
+\texttt{python scripts/check\_submission.py} & Required files, file sizes, checklist locations, links and the report page count. \\
+\texttt{python scripts/package\_submission.py -{}-verify} & Every file of the hand-in matches \texttt{SUBMISSION\_MANIFEST.sha256}. \\
+Clean-environment run & The two submitted ZIP files were unzipped in an empty folder and run; see Execution Guide, Section A5a. \\
+Continuous integration & GitHub Actions runs \texttt{ruff check}, \texttt{ruff format -{}-check} and \texttt{pytest -m "not slow"} on every pull request and push. \\
+\bottomrule
+\end{longtable}
+
+\section{Main results, for orientation}
+
+All numbers are from the committed files in \file{results/} and are explained in the report.
+
+\begin{itemize}
+\item \textbf{Full-scale run:} 2,204,200 Stack Overflow \texttt{python} questions on two laptops, 77 minutes in total (shingles and MinHash, then candidates and evaluation).
+  LSH kept 740 million of $2.43\times10^{12}$ possible pairs (a reduction of 99.97\%) and reached a macro
+  Recall@10 of 3.78\%.
+\item \textbf{Why recall is low:} 71.3\% of the 102,878 labelled duplicate pairs have a title similarity below 0.2,
+  where LSH rarely makes a pair a candidate. For pairs with similarity 0.8 or more, 96.2\% reach the top ten.
+\item \textbf{Theory matches measurements:} the MinHash spread and the LSH S-curves agree with theory within 1 to 3
+  percentage points.
+\item \textbf{Scaling:} 3.47 times faster on 8 cores than on 1, 2.01 times faster on two laptops than on one, and
+  6.09 times the run time for 10 times the data.
+\end{itemize}
+
+\section{Limits an evaluator should know about}
+\label{sec:limits}
+
+\begin{itemize}
+\item The full Stack Overflow tables and the raw archives are not in the Data ZIP, as approved. Rebuilding them takes
+  a download of 68.9 GB, a long ETL run, and a two-laptop cluster for the full-scale run (Execution Guide, Paths~B
+  and~C).
+\item Precision is only a lower bound, because moderators never linked many real duplicates.
+\item The time for all 24 million Stack Overflow questions (about 11 hours) is an estimate, not a measurement.
+\item The recall cost of the bucket size limit at full scale was not measured.
+\item The licence and redistribution terms of the data were not verified (Section~\ref{sec:data}).
+\end{itemize}
+
+\end{document}

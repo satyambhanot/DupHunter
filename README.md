@@ -79,6 +79,10 @@ pytest                                 # unit tests; they start a small local Sp
 ./scripts/download_data.sh superuser   # small site (about 1.4 GB) for development
 ```
 
+To run the whole pipeline on the submitted compact sample without any download (about 2.5 minutes), unzip
+`DupHunter_Group4_Data.zip` into `data/` and run `bash scripts/run_sample.sh` (`--help` lists the options; `--with-e1`
+adds the slow, optional E1 study).
+
 ## Reproducing the results
 
 Every script takes its input, output and Spark master as arguments (see [docs/dev_setup.md](docs/dev_setup.md)),
@@ -137,3 +141,15 @@ The stages, in order:
 
 Stack Exchange Data Dump, release 2026-09-30, from the Internet Archive
 (<https://archive.org/details/stackexchange_20260930>). The item page states no licence and we did not verify the licence terms of this release, so check Stack Exchange's current terms before reusing the data.
+
+The dataset **snapshot** is September 30, 2026, and the team downloaded the archives on November 12, 2026
+(`scripts/download_data.sh` records both). The instructor confirmed in writing that a link or reference to the dataset
+is sufficient, so the 68.9 GB raw Stack Overflow archive and the 3.3 GB processed tables are not part of the hand-in.
+A compact Data ZIP carries the download script, the sample IDs, a 50,000-question Super User sample that runs the whole
+pipeline in a few minutes, and the rebuild instructions ([data/README.md](data/README.md),
+[docs/data_submission.md](docs/data_submission.md)). That approval does not cover the dataset licence or
+redistribution terms.
+
+Two supplementary guides, written in LaTeX in [docs/guides/](docs/guides/) and built with `bash scripts/build_guides.sh`:
+the **Evaluation Guide** (what was submitted and how to check it) and the **Execution Guide** (Path A: run the sample;
+Path B: rebuild the full tables on one computer; Path C: the two-computer Spark and HDFS cluster).

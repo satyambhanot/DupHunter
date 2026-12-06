@@ -44,3 +44,6 @@ results/e8_scaling/run_metrics/
 docs/report/private_info.tex
 docs/report/main_submission.tex
 docs/report/main_submission.*
+
+# Supplementary guides are build outputs generated from the .tex sources.
+docs/guides/*.pdf
