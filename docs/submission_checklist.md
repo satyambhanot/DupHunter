@@ -13,32 +13,32 @@ Evaluation Guide, whose Section 3 maps the guideline's twelve report items to pa
 
 **Status words.** *Implemented* means the code, files or text exist. *Evidence checked* means the location was
 compared with the compiled PDF and the repository on December 6, 2026 by the person who prepared this table. That is
-not an independent read: *cross-read pending* means a teammate who did not write the item has not yet posted that
-they read it (issue #124). *Team confirmation pending*, *recording pending* and *submission pending* name what is
-still needed from the team or at the D2L Dropbox.
+not an independent read, so *cross-read by* names a teammate who did not write the item and posted that they read it
+(issues #124 and #135). *Recording pending* and *submission pending* name what is still needed from the team or at
+the D2L Dropbox.
 
 | # | Item | Where it is satisfied | Status |
 |---|---|---|---|
-| 1 | Problem clearly defined | Report section 1, p. 2; `docs/proposal/ENSF612_Project_Proposal_v3.pdf` | Implemented; evidence checked; cross-read pending |
-| 2 | Motivation and application described | Report section 1, p. 2 | Implemented; evidence checked; cross-read pending |
-| 3 | Dataset identified and described | Report section 3, p. 3; `results/dataset_stats.md`; `data/README.md`; `docs/data_submission.md` (licence terms unverified) | Implemented; evidence checked; cross-read pending |
-| 4 | Data preprocessing explained | Report section 3, p. 3; `src/etl/README.md` | Implemented; evidence checked; cross-read pending |
-| 5 | Selected algorithms explained | Report section 4, pp. 4 to 6; `src/similarity/README.md`, `src/blocking/README.md` | Implemented; evidence checked; cross-read pending |
-| 6 | Technical and system design details provided | Report section 5, pp. 6 to 7; `docs/cluster_setup.md`; `docs/CONTRACTS.md` | Implemented; evidence checked; cross-read pending |
-| 7 | Proposed approach implemented | `src/`; repository link in report section 5, p. 7; full test suite and CI pass on `dev` | Implemented; tests and CI verified; cross-read pending |
-| 8 | Meaningful experiments conducted | Report section 7, pp. 8 to 10 (E1 to E8); `results/e1_*` to `results/e8_*`; `configs/` | Implemented; evidence checked; cross-read pending |
-| 9 | Appropriate evaluation metrics reported | Report section 6, p. 7 (metrics) and section 7; `src/evaluation/README.md`; `results/metrics.csv` | Implemented; evidence checked; cross-read pending |
-| 10 | Relevant methods or baselines compared | Report section 7.3, p. 10 (E5) and section 8.3, p. 13; `src/baselines/`; `results/e5_baselines/` (E5 ran on Super User) | Implemented; evidence checked; cross-read pending |
-| 11 | Computational cost and scalability analyzed | Report sections 4.4 (p. 6), 7.4 (p. 10, E8) and 8.3 (p. 13); `results/e8_scaling/` | Implemented; evidence checked; cross-read pending |
-| 12 | Limitations discussed | Report section 8.4, p. 13 and section 9, p. 14; Evaluation Guide section 7 | Implemented; evidence checked; cross-read pending |
-| 13 | Individual contributions reported | Report section 10, p. 15; `docs/work_plan.md` | Team confirmation pending: credit for the E1 to E3 study scripts (#123) and Md Jubayer Khan's confirmation of his paragraph (#123) |
-| 14 | Appropriate references included | `docs/report/refs.bib`; References, pp. 15 to 17 | Implemented; evidence checked; cross-read pending |
-| 15 | Source code and run instructions included or linked | `README.md` (Getting started and Reproducing the results); module READMEs; `scripts/run_sample.sh`; Execution Guide; code link in report section 5, p. 7 | Implemented; compact-sample run verified from the final ZIPs; Stack Overflow rebuild and cluster path not retested; cross-read pending |
+| 1 | Problem clearly defined | Report section 1, p. 2; `docs/proposal/ENSF612_Project_Proposal_v3.pdf` | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 2 | Motivation and application described | Report section 1, p. 2 | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 3 | Dataset identified and described | Report section 3, pp. 3 to 4; `results/dataset_stats.md`; `data/README.md`; `docs/data_submission.md` (licence terms unverified) | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 4 | Data preprocessing explained | Report section 3, pp. 3 to 4; `src/etl/README.md` | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 5 | Selected algorithms explained | Report section 4, pp. 4 to 6; `src/similarity/README.md`, `src/blocking/README.md` | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 6 | Technical and system design details provided | Report section 5, pp. 6 to 7; `docs/cluster_setup.md`; `docs/CONTRACTS.md` | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 7 | Proposed approach implemented | `src/`; repository link in report section 5, p. 7; full test suite and CI pass on `dev` | Implemented; tests and CI verified; cross-read by Navjot Singh Shienh (#124, #135) |
+| 8 | Meaningful experiments conducted | Report section 7, pp. 8 to 11 (E1 to E8); `results/e1_*` to `results/e8_*`; `configs/` | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 9 | Appropriate evaluation metrics reported | Report section 6, p. 7 (metrics) and section 7; `src/evaluation/README.md`; `results/metrics.csv` | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 10 | Relevant methods or baselines compared | Report section 7.3, p. 10 (E5) and section 8.3, p. 13; `src/baselines/`; `results/e5_baselines/` (E5 ran on Super User) | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 11 | Computational cost and scalability analyzed | Report sections 4.4 (p. 6), 7.4 (pp. 10 to 11, E8), 8.3 (p. 13) and 8.4 (scalability, pp. 13 to 14); `results/e8_scaling/` | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 12 | Limitations discussed | Report section 8.4, pp. 13 to 14 and section 9, pp. 14 to 15; Evaluation Guide section 7 | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 13 | Individual contributions reported | Report section 10, p. 15; `docs/work_plan.md` | Implemented; wording confirmed by the team as it stands (issue #123, PR #136 removed the two open source comments); cross-read by Navjot Singh Shienh (#124, #135) |
+| 14 | Appropriate references included | `docs/report/refs.bib`; References, pp. 15 to 17 | Implemented; evidence checked; cross-read by Navjot Singh Shienh (#124, #135) |
+| 15 | Source code and run instructions included or linked | `README.md` (Getting started and Reproducing the results); module READMEs; `scripts/run_sample.sh`; Execution Guide; code link in report section 5, p. 7 | Implemented; compact-sample run verified; Stack Overflow rebuild and cluster path not retested; cross-read by Navjot Singh Shienh (#124, #135) |
 | 16 | Presentation prepared | `docs/presentation/deck.pptx`, `docs/presentation/speaker_scripts.md`, the appendix deck | Implemented; recording pending (timed rehearsal not done, #122) |
 | 17 | Final report submitted in the required format | `docs/report/main_submission.pdf` (private build; `docs/report/main.pdf` is the public one; both from `docs/report/main.tex`, see `docs/report/README_BUILD.md`): 17 PDF pages, of which 14 are body pages (limit 10 to 15, without cover and references) | Format checked by `scripts/check_submission.py`; submission pending (no D2L receipt) |
 
-A row is marked as independently verified only after a teammate who did not write it posts, in #124, which rows
-they read. Until then no row is marked `done`. Rows 13, 16 and 17 also depend on the items under Hand-in below.
+Rows 1 to 15 were read independently by Navjot Singh Shienh, who posted his row-by-row cross-read in #124 and #135.
+Rows 16 and 17 also depend on the items under Hand-in below.
 
 ## Hand-in (due December 4)
 
