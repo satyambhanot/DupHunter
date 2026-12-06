@@ -43,15 +43,33 @@ Path B, Stack Overflow, and Path C & \notok{} in this guide. They are the comman
 \bottomrule
 \end{tabularx}
 
-\section{Requirements (all paths)}
+\section{Requirements and resources}
 
 \begin{itemize}
-\item Python 3.10 or newer, and Java 17 (Spark 3.5.3 runs on it; the clean-environment check below used a newer Java).
-\item About 8 GB of RAM for Path~A. Path~B on Super User needs about 6 GB for Spark.
+\item Python 3.10 or newer and Java 17 (Spark 3.5.3 runs on it; the clean-environment check below used a newer Java). The
+  Python packages are in \file{requirements.txt} (\file{requirements-dev.txt} adds the test tools).
 \item \texttt{7z} for Path~B (\texttt{brew install p7zip} on macOS, \texttt{sudo apt install p7zip-full} on Ubuntu or
   WSL2). On Windows, use WSL2 and keep the project inside the WSL file system.
 \item Internet access for \texttt{pip install}, and for Paths~B and~C.
 \end{itemize}
+
+\begin{tabularx}{\linewidth}{@{}l X X X@{}}
+\toprule
+ & \textbf{Path A (sample)} & \textbf{Path B, Super User} & \textbf{Path B, Stack Overflow; Path C} \\
+\midrule
+Memory & 8 GB (driver 3g) & 8 GB or more (driver 6g) & 16 GB per laptop; the recorded run used two laptops \\
+Disk & under 200 MB (ZIPs, sample, output) & about 2 GB for B3 and B4 (measured), more for B5 & 68.9 GB archive plus 3.3 GB tables (6.6 GB at replication 2) \\
+Download & none & 1.4 GB & 68.9 GB \\
+Time & about 2.5 minutes (E1: +17) & about 2 minutes for B3, B4 & about 77 minutes for the full run on two laptops \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Using another computer}
+
+Nothing in the code or the scripts depends on the machine that made the submission: every path is relative to the unzipped
+\file{DupHunter_Group4_Code/} folder, and \texttt{MASTER\_IP} (Path~C) is something you set. To run on another computer, copy
+the two ZIP files there and follow Path~A; for Paths~B and~C use the same commands on that machine. Linux, macOS and Windows
+with WSL2 work; a native Windows shell does not.
 
 \section{Path A: quick execution with the submitted sample}
 \label{sec:pathA}
@@ -185,6 +203,8 @@ its IDs can be reproduced from the download.
 \begin{lstlisting}
 pip install -r requirements-dev.txt
 pytest                  # takes a few minutes; starts small local Spark sessions
+ruff check .            # lint
+python scripts/check_readme.py   # every README command exists and answers --help
 \end{lstlisting}
 
 The unit tests do not need the Data ZIP. The last test (\texttt{pytest -m slow}) reads the full Super User
@@ -403,11 +423,11 @@ python scripts/parse_eventlogs.py --help      # turns the event logs into runs.c
 python scripts/cluster/validate_runs.py --runs results/e8_scaling/runs.csv
 \end{lstlisting}
 
-\texttt{scripts/run\_scaling.sh --test A --dry-run} prints every command of a test without running it. The meaning of
+\texttt{scripts/run\_scaling.sh -{}-test A -{}-dry-run} prints every command of a test without running it. The meaning of
 each test (A: cores, B: machines, C: data size) and the dropped runs are in \file{src/scaling/README.md} and
-\file{docs/e8_runbook.md}. The commands there use the \texttt{--app-arg} paths shown above. In the recorded runs the
+\file{docs/e8_runbook.md}. The commands there use the \texttt{-{}-app-arg} paths shown above. In the recorded runs the
 HDFS data directory was \file{/data/stackoverflow/} and not the path in \file{configs/full_run.json}, so set the
-\texttt{--app-arg} paths to wherever you put the tables in C5.
+\texttt{-{}-app-arg} paths to wherever you put the tables in C5.
 
 \subsection{C8. What was verified in November 2026, and what was not}
 
@@ -426,12 +446,64 @@ Open observation & The HDFS NameNode page showed 7,106 under-replicated blocks w
 \bottomrule
 \end{longtable}
 
+\section{Scripts and individual experiments}
+\label{sec:experiments}
+
+\subsection*{Script inventory}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+\toprule
+\textbf{Script} & \textbf{Purpose} \\
+\midrule
+\endhead
+\multicolumn{2}{@{}l}{\textit{Set up and data}} \\
+\texttt{pip install -r requirements.txt} & Environment (the project has no setup script of its own; see A2). \\
+\file{scripts/download_data.sh} & Downloads \texttt{superuser} or \texttt{stackoverflow} from release \texttt{stackexchange\_20260930} into \file{data/raw/} (resumes). \\
+\file{scripts/cluster/verify_archive.py} & Checks the size of the Stack Overflow archive (68,929,051,847 bytes). \\
+\texttt{python -m src.etl.\{parse\_posts, parse\_links, profile, answer\_key, exports\}} & Preprocessing: Parquet tables, dataset profile, answer key, sample exports (B3). \\
+\file{scripts/cluster/run_etl_full.sh} & The Stack Overflow ETL on the cluster. \\
+\multicolumn{2}{@{}l}{\textit{Run on one computer}} \\
+\file{scripts/run_sample.sh} & Quick start on the submitted sample (Path A). \\
+\texttt{python -m src.similarity.\{shingles, minhash, lsh\}}, \texttt{src.evaluation.\{evaluate, errors\}} & The pipeline stages, used by every path. \\
+\multicolumn{2}{@{}l}{\textit{Run on the two-computer cluster}} \\
+\file{scripts/cluster/cluster_helpers.py}, \file{format_namenode.sh}, \file{start_cluster.sh}, \file{stop_cluster.sh}, \file{check_cluster.sh}, \file{smoke_test_cluster.sh} & Configure, format, start, stop and check HDFS and Spark (C2 to C4). \\
+\file{scripts/cluster/run_core.sh}, \file{stages.py} & The full-scale pipeline on the cluster (C6). \\
+\file{scripts/run_scaling.sh}, \file{scripts/parse_eventlogs.py}, \file{scripts/cluster/validate_runs.py} & E8 scaling runs, their event-log table, and its check (C7). \\
+\multicolumn{2}{@{}l}{\textit{Tests, checks and the hand-in}} \\
+\texttt{pytest}, \texttt{ruff check .}, \file{scripts/check_readme.py} & Tests, lint and README command check (A6). \\
+\file{scripts/build_report.sh}, \file{check_report.py}, \file{build_presentation.py}, \file{build_presentation_charts.py}, \file{plot_dataset_stats.py} & Build and check the report, the slides and their figures. \\
+\file{scripts/build_guides.sh}, \file{check_submission.py}, \file{package_submission.py} & Build these guides, check the repository, and assemble the hand-in folder with its checksum manifest. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{The experiments E1 to E8}
+
+All commands run from \file{DupHunter_Group4_Code/}. Paths in the READMEs write into \file{results/}; use another
+\texttt{-{}-out} to keep the recorded results. Only E1 was rerun on the sample (step 6); the others were not rerun for this
+guide, and E5 to E8 need the full tables or the cluster.
+
+\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{0.43\linewidth} >{\raggedright\arraybackslash}p{0.25\linewidth} l@{}}
+\toprule
+\textbf{Exp.} & \textbf{Command (the module README lists every option)} & \textbf{Recorded result} & \textbf{Input} \\
+\midrule
+\endhead
+E1 & \texttt{python -m src.similarity.representation\_study -{}-pairs\ldots} & \file{results/e1_representation/} & sample or Path B \\
+E2 & \texttt{python -m src.similarity.minhash\_study -{}-pairs\ldots -{}-posts\ldots} & \file{results/e2_signature/} & sample or Path B \\
+E3 & \texttt{python -m src.similarity.lsh\_measure -{}-pairs\ldots -{}-answer-key\ldots} & \file{results/e3_lsh_real/} & sample or Path B \\
+E4 & \texttt{python -m src.verification.verify -{}-input\ldots -{}-shingles\ldots} & \file{results/e4_verification/} & candidates from B5 \\
+E5 & \texttt{python -m src.baselines.compare -{}-posts\ldots} & \file{results/e5_baselines/} & full Super User (B3) \\
+E6 & \texttt{python -m src.blocking.son}, \texttt{src.blocking.blocking} & \file{results/e6_blocking/} & full tables, cluster \\
+E7 & \texttt{python -m src.verification.buckets -{}-posts\ldots} & \file{results/e7_buckets/} & full tables, cluster \\
+E8 & \texttt{bash scripts/run\_scaling.sh -{}-test\ldots} (C7) & \file{results/e8_scaling/} & cluster \\
+\bottomrule
+\end{longtable}
+
 \section{Troubleshooting}
 
 \begin{itemize}
 \item \textbf{\texttt{ModuleNotFoundError: src}}: run commands as modules from the \file{DupHunter_Group4_Code/} folder
   (\texttt{python -m src.\ldots}), not as \texttt{python src/\ldots.py}.
-\item \textbf{Spark runs out of memory}: raise \texttt{--driver-memory} in \texttt{PYSPARK\_SUBMIT\_ARGS} (3g for Path~A,
+\item \textbf{Spark runs out of memory}: raise \texttt{-{}-driver-memory} in \texttt{PYSPARK\_SUBMIT\_ARGS} (3g for Path~A,
   6g for the full Super User site).
 \item \textbf{Spark cannot bind an address on macOS}: \texttt{export SPARK\_LOCAL\_IP=127.0.0.1}.
 \item \textbf{\texttt{7z} not found}: install \texttt{p7zip} (Path~B).

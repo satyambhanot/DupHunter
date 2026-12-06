@@ -135,3 +135,103 @@ def test_code_zip_with_private_content_fails(tmp_path, files, message):
     root = _root(tmp_path)
     with pytest.raises(SystemExit, match=message):
         ps.check_code_zip(_zip(tmp_path / "bad.zip", files), root)
+
+
+# ---- supplementary guides (--guides) ----------------------------------------------------------
+
+
+def _guide_text(monkeypatch, text):
+    monkeypatch.setattr(ps, "pdf_text", lambda path: text)
+
+
+def test_guide_names_are_the_two_hand_in_files():
+    assert ps.guide_names() == [
+        "DupHunter_Group4_Evaluation_Guide.pdf",
+        "DupHunter_Group4_Execution_Guide.pdf",
+    ]
+
+
+def test_clean_guide_passes(tmp_path, monkeypatch):
+    pdf = tmp_path / "g.pdf"
+    pdf.write_bytes(b"%PDF")
+    _guide_text(monkeypatch, "DupHunter: Evaluation Guide\nuse <MASTER_IP> and data/raw")
+    ps.check_guide(pdf, "Evaluation Guide", ["11111111"])
+
+
+@pytest.mark.parametrize(
+    ("text", "message"),
+    [
+        ("DupHunter: Execution Guide", "title not found"),
+        ("Evaluation Guide student 11111111", "contains a UCID"),
+        ("Evaluation Guide at 192.168.50.10", "private network address"),
+        ("Evaluation Guide at 10.0.3.7", "private network address"),
+        ("Evaluation Guide in /Users/someone/work", "machine path"),
+    ],
+)
+def test_bad_guide_content_is_refused(tmp_path, monkeypatch, text, message):
+    pdf = tmp_path / "g.pdf"
+    pdf.write_bytes(b"%PDF")
+    _guide_text(monkeypatch, text)
+    with pytest.raises(SystemExit, match=message):
+        ps.check_guide(pdf, "Evaluation Guide", ["11111111"])
+
+
+def test_missing_or_empty_guide_is_refused(tmp_path):
+    with pytest.raises(SystemExit, match="missing or empty"):
+        ps.check_guide(tmp_path / "none.pdf", "Evaluation Guide")
+    (tmp_path / "empty.pdf").write_bytes(b"")
+    with pytest.raises(SystemExit, match="missing or empty"):
+        ps.check_guide(tmp_path / "empty.pdf", "Evaluation Guide")
+
+
+def test_damaged_guide_is_refused(tmp_path):
+    pdf = tmp_path / "g.pdf"
+    pdf.write_bytes(b"this is not a pdf")
+    with pytest.raises(SystemExit, match="not a readable PDF"):
+        ps.check_guide(pdf, "Evaluation Guide")
+
+
+def test_build_failure_is_reported(tmp_path):
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "build_guides.sh").write_text("echo no latex engine >&2\nexit 3\n")
+    with pytest.raises(SystemExit, match="building the supplementary guides failed"):
+        ps.build_guides(tmp_path)
+    with pytest.raises(SystemExit, match="build_guides.sh is missing"):
+        ps.build_guides(tmp_path / "elsewhere")
+
+
+def _zip_with(path, names):
+    with zipfile.ZipFile(path, "w") as zf:
+        for name in names:
+            zf.writestr(f"DupHunter_Group4_Code/{name}", "x")
+
+
+def test_code_zip_must_carry_the_guide_sources(tmp_path):
+    good = tmp_path / "good.zip"
+    _zip_with(good, ps.GUIDE_SOURCES)
+    ps.check_guide_sources(good)
+    bad = tmp_path / "bad.zip"
+    _zip_with(bad, ps.GUIDE_SOURCES[:-1])
+    with pytest.raises(SystemExit, match="lacks the guide sources: scripts/build_guides.sh"):
+        ps.check_guide_sources(bad)
+
+
+def test_guide_sources_exist_and_are_public_safe():
+    for rel in ps.GUIDE_SOURCES:
+        path = ROOT / rel
+        assert path.is_file(), rel
+        text = path.read_text()
+        assert not ps.PRIVATE_ADDRESS.search(text), rel
+        assert not ps.MACHINE_PATH.search(text), rel
+
+
+def test_verify_with_guides_needs_both_in_the_manifest(tmp_path, capsys):
+    (tmp_path / "a.txt").write_text("one")
+    ps.write_manifest(tmp_path)
+    assert ps.main(["--verify", "--out", str(tmp_path)]) == 0
+    assert ps.main(["--verify", "--guides", "--out", str(tmp_path)]) == 1
+    assert "Evaluation_Guide.pdf (not in the manifest)" in capsys.readouterr().out
+    for name in ps.guide_names():
+        (tmp_path / name).write_bytes(b"%PDF")
+    ps.write_manifest(tmp_path)
+    assert ps.main(["--verify", "--guides", "--out", str(tmp_path)]) == 0

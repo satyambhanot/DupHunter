@@ -72,7 +72,7 @@ Dr.\ Karami asked for four items. \texttt{DupHunter\_Group4\_Data.zip} (and the 
  & \file{DupHunter_Group4_Data/README_DATA.md} (section 4), \file{data/README.md} and \file{src/etl/README.md} in the
    Code ZIP, and Path~B of the Execution Guide
  & Each command in the instructions starts a module that exists in the Code ZIP. \texttt{scripts/check\_readme.py}
-   checks that every \texttt{python -m src\ldots} command in the READMEs answers \texttt{--help}. The Super User rebuild
+   checks that every \texttt{python -m src\ldots} command in the READMEs answers \texttt{-{}-help}. The Super User rebuild
    (Path~B, steps B1 to B4) was rerun from the submitted Code ZIP and reproduced the submitted sample IDs exactly. The
    Stack Overflow rebuild (68.9 GB) was not rerun. \\
 \bottomrule
@@ -111,24 +111,87 @@ Archive item page states no licence and the team did not verify the licence term
 contains a processed sample of Super User posts but the team makes no claim about redistribution rights. Check the
 current Stack Exchange terms before reusing the data.
 
-\section{Where to find the project's parts}
+\section{Requirement-to-evidence map}
 
-\begin{tabular}{@{}ll@{}}
+The twelve items of the project guidelines (section 8), with the report page (PDF page, cover = 1), the presentation
+slide (the number printed on the slide; the PDF page is one more) and the repository evidence.
+
+{\small
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{0.2\linewidth} l l >{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
 \toprule
-\textbf{Part} & \textbf{Location in the Code ZIP} \\
+\textbf{\#} & \textbf{Requirement} & \textbf{Report} & \textbf{Slides} & \textbf{Evidence in the Code ZIP} \\
 \midrule
-Data preparation (ETL, answer key) & \file{src/etl/} \\
-Shingles, MinHash, LSH & \file{src/similarity/} \\
-Verification, re-ranking, big buckets & \file{src/verification/} \\
-SON and tag blocking & \file{src/blocking/} \\
-Evaluation and error analysis & \file{src/evaluation/} \\
-Baselines (exact search, Spark \texttt{MinHashLSH}) & \file{src/baselines/} \\
-Scaling tests and event-log parser & \file{src/scaling/}, \file{scripts/} \\
-Cluster scripts and configuration & \file{scripts/cluster/}, \file{configs/cluster/} \\
-Recorded results, one folder per experiment & \file{results/} \\
-Unit tests & \file{tests/} \\
+\endhead
+1 & Problem and motivation & 2 & Title, 1 & \file{README.md}, \file{results/dataset_stats.md} \\
+2 & Dataset & 3 & 2 & \file{data/README.md}, \file{results/dataset/}, Section~\ref{sec:data} \\
+3 & Data preprocessing & 3 & 2, 5 & \file{src/etl/}, \file{results/e1_representation/} \\
+4 & Methodology & 4 to 6 & 3 to 7 & \file{src/similarity/}, \file{docs/CONTRACTS.md} \\
+5 & Algorithms & 4, 5 & 4 to 7, 9, 10 & \file{src/similarity/}, \file{src/verification/}, \file{src/blocking/son.py} \\
+6 & System and implementation & 6 & 4, 8, 11 & \file{scripts/cluster/}, \file{configs/cluster/}, \file{docs/cluster_setup.md} \\
+7 & Experimental design & 7 & 3, 7, 12, 13 & \file{configs/}, \file{src/evaluation/README.md} \\
+8 & Results & 8 to 10 & 5 to 13 & \file{results/} (table below) \\
+9 & Analysis & 11 to 13 & 5 to 10, 12, 13, 15 & \file{results/error_analysis/README.md} \\
+10 & Challenges and limitations & 13, 14 & 8, 12, 14, 15 & \file{docs/e8_runbook.md}, Section~\ref{sec:limits} \\
+11 & Conclusions and future work & 14 & 16 & \file{results/metrics.csv} \\
+12 & Individual contributions & 15 & 17 & \file{docs/work_plan.md}, git history \\
 \bottomrule
-\end{tabular}
+\end{longtable}}
+
+\section{Experiments, workstreams and code origin}
+
+Four workstreams (WS1 Satyam Bhanot: data, evaluation, scaling analysis; WS2 Iesrat Jahan: similarity engine; WS3 Navjot
+Singh Shienh: verification and blocking; WS4 Md Jubayer Khan: cluster, baselines, full-scale runs).
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth} >{\raggedright\arraybackslash}p{0.09\linewidth} >{\raggedright\arraybackslash}p{0.3\linewidth} >{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.07\linewidth} >{\raggedright\arraybackslash}p{0.06\linewidth}@{}}
+\toprule
+\textbf{Exp.} & \textbf{WS} & \textbf{Code} (\file{src/}) & \textbf{Recorded result} (\file{results/}) & \textbf{Report} & \textbf{Slide} \\
+\midrule
+\endhead
+E1 shingles & WS2 & \file{similarity/representation_study.py} & \file{e1_representation/} & 8 & 5 \\
+E2 signature length & WS2 & \file{similarity/minhash.py}, \file{minhash_study.py} & \file{e2_signature/} & 8 & 6 \\
+E3 LSH settings & WS2 & \file{similarity/lsh.py}, \file{lsh_measure.py} & \file{e3_lsh_real/}, \file{e3_lsh_stackoverflow/} & 8, 9 & 7 \\
+E4 verify and rank & WS3 & \file{verification/verify.py}, \file{rerank.py} & \file{e4_verification/} & 9 & 10 \\
+E5 baselines & WS4 & \file{baselines/} & \file{e5_baselines/} & 10 & 12 \\
+E6 tag blocking & WS3 & \file{blocking/son.py}, \file{blocking.py} & \file{e6_blocking/} & 9, 10 & 9 \\
+E7 big buckets & WS3 & \file{verification/buckets.py} & \file{e7_buckets/} & 9 & 8 \\
+E8 scaling & WS1, WS4 & \file{scaling/}, \file{scripts/run_scaling.sh} & \file{e8_scaling/} & 10 & 13 \\
+Full-scale run & WS4 & \file{scripts/cluster/} & \file{core_pipeline_summary.md}, \file{metrics.csv} & 10 & 11 \\
+Error analysis & WS1 & \file{evaluation/errors.py} & \file{error_analysis/} & 10, 13 & 15 \\
+\bottomrule
+\end{longtable}}
+
+Each module has its own README with the command and the meaning of the result. The commands are in the Execution
+Guide, Section~\ref{sec:experiments}.
+
+\subsection{Our own code and external libraries}
+
+\begin{itemize}
+\item \textbf{Our own code:} the ETL (parsing and streaming), shingling, MinHash, LSH banding, candidate verification and
+  re-ranking (exact Jaccard, TF-IDF cosine), the big-bucket policies, SON frequent itemsets, the exact baseline, the evaluation
+  metrics and error analysis, and the scaling scripts. They run on Spark DataFrames, so Spark executes them.
+\item \textbf{Libraries used as they are:} Apache Spark and HDFS (execution and storage), pandas, NumPy and Matplotlib
+  (analysis, fits and plots), PyArrow (Parquet), and the external tool \texttt{7z} (reading the archive).
+\item \textbf{Library used only for comparison:} Spark \texttt{MinHashLSH} (the E5 library baseline) and Spark
+  \texttt{FPGrowth} (a check of our SON).
+\end{itemize}
+
+\section{Testing and validation}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.6\linewidth}@{}}
+\toprule
+\textbf{Check} & \textbf{What it covers} \\
+\midrule
+\endhead
+\texttt{pytest} & Unit and integration tests of every module (more than 440 tests), most on small local Spark sessions. \texttt{pytest -m slow} also reads the real Super User archive. \\
+\texttt{ruff check .} & Lint of the Python code. \\
+\texttt{python scripts/check\_readme.py} & Every \texttt{python -m src\ldots} command in the READMEs exists and answers \texttt{-{}-help}. \\
+\texttt{python scripts/check\_submission.py} & Required files, file sizes, checklist locations, links and the report page count. \\
+\texttt{python scripts/package\_submission.py -{}-verify} & Every file of the hand-in matches \texttt{SUBMISSION\_MANIFEST.sha256}. \\
+Clean-environment run & The two submitted ZIP files were unzipped in an empty folder and run; see Execution Guide, Section A5a. \\
+Continuous integration & GitHub Actions runs \texttt{ruff check}, \texttt{ruff format -{}-check} and \texttt{pytest -m "not slow"} on every pull request and push. \\
+\bottomrule
+\end{longtable}
 
 \section{Main results, for orientation}
 
@@ -147,6 +210,7 @@ All numbers are from the committed files in \file{results/} and are explained in
 \end{itemize}
 
 \section{Limits an evaluator should know about}
+\label{sec:limits}
 
 \begin{itemize}
 \item The full Stack Overflow tables and the raw archives are not in the Data ZIP, as approved. Rebuilding them takes
